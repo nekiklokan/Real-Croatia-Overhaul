@@ -199,7 +199,7 @@ All previews come from RCO's own textures and models, not from game screenshots.
 
    The installer checks that `vise_core.dll` is in the target, refuses to run while the game is open, then asks **Install [I] or Uninstall [U]** (Enter = Install).
 4. **Choose I.** If Real Florida Overhaul (RFO) is installed, the installer disables the RFO files that clash with RCO and records them in the manifest.
-5. **Start the game** as usual (`Pokreni Suspect.bat` or your launcher). Press **F9** for the next optional 3D landmark.
+5. **Start the game** the way you normally do (VODKA, Suspect Native or your own launcher script). Press **F9** for the next optional 3D landmark.
 
 The installer copies into `<target>`:
 

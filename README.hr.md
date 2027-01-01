@@ -199,7 +199,7 @@ Svi pregledi generirani su iz RCO tekstura i modela — nema snimki iz igre. Kli
 
    Instalater provjeri je li `vise_core.dll` u odabranoj mapi, ne dopušta rad dok je igra otvorena, a zatim pita **Install [I] ili Uninstall [U]** (Enter = Install).
 4. **Odaberi I.** Ako je instaliran Real Florida Overhaul (RFO), instalater isključuje RFO datoteke koje se sukobljavaju s RCO-om i bilježi ih u manifest.
-5. **Pokreni igru** kao inače (`Pokreni Suspect.bat` ili svoj launcher). **F9** postavlja sljedeću opcionalnu 3D znamenitost.
+5. **Pokreni igru** kao inače (VODKA, Suspect Native ili svoj launcher). **F9** postavlja sljedeću opcionalnu 3D znamenitost.
 
 Instalater kopira u `<target>`:
 
