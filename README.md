@@ -288,14 +288,14 @@ Takedowns and credit corrections: open an issue on [GitHub](https://github.com/n
 | Repository | <https://github.com/nekiklokan/Real-Croatia-Overhaul> |
 | Releases / download | <https://github.com/nekiklokan/Real-Croatia-Overhaul/releases> |
 | Issues & feedback | <https://github.com/nekiklokan/Real-Croatia-Overhaul/issues> |
-| Website | [docs/index.html](docs/index.html): static GitHub Pages site (Croatian) |
+| Website | [docs/index.html](docs/index.html) (English) · [docs/hr.html](docs/hr.html) (Croatian): static GitHub Pages site |
 | Croatian README | [README.hr.md](README.hr.md) |
 | Credits | [CREDITS.md](CREDITS.md) · [LICENSE](LICENSE) · [DISCLAIMER.md](DISCLAIMER.md) |
 | Changelog & audit | [CHANGELOG.md](CHANGELOG.md) · [AUDIT.md](AUDIT.md) |
 
 ## For developers
 
-- `docs/index.html` is a single static page: inline CSS, no JavaScript, no external fonts or CDNs. It works from `file://` or GitHub Pages (`/docs` on `main`, `.nojekyll` included). [docs/README-dev.md](docs/README-dev.md) lists where each preview in `docs/assets/` comes from.
+- `docs/index.html` (English) and `docs/hr.html` (Croatian) are single static pages sharing the same inline CSS, assets and anchors, linked by a language switch: no JavaScript, no external fonts or CDNs. They work from `file://` or GitHub Pages (`/docs` on `main`, `.nojekyll` included). [docs/README-dev.md](docs/README-dev.md) lists where each preview in `docs/assets/` comes from.
 - `Install.ps1` accepts `-Target <folder>`, `-Uninstall` and `-NoPause`.
 - Per-category switches live in `scripts\lib\user_real_croatia.luau` (kept across upgrades). Landmark event: `vise.events.emit("real_croatia_landmarks:spawn", { model = "arena_pula" })`; models: `arena_pula`, `zagreb_katedrala`, `dioklecijanova_palaca`, `sv_marko`.
 - **Source code (MIT):** everything RCO runs or was built with is in this repository: the four Luau scripts, `Install.cmd` / `Install.ps1`, the site in `docs/`, and the Python generators in `tools/` (`build/`, `hr/`, `3d/landmarks/`). Not in the repository: third-party assets (game files, brand logos, photos, fonts) and generated previews. The textures and models themselves are in `mods/`. See [tools/README.md](tools/README.md) and [AUDIT.md](AUDIT.md).

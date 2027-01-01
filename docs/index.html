@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="hr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Real Croatia Overhaul — Leonida govori hrvatski · GTA VI / VISE</title>
-<meta name="description" content="Real Croatia Overhaul (RCO) v0.1 — fan-made VISE paket za GTA VI 1.0.2.1: 392 hrvatska naziva mjesta, 1.070 tekstura u 12 kategorija i četiri opcionalne 3D znamenitosti. Instalacija jednim dvoklikom, bez diranja .rpf datoteka.">
+<title>Real Croatia Overhaul — Leonida speaks Croatian · GTA VI / VISE</title>
+<meta name="description" content="Real Croatia Overhaul (RCO) v0.1 — a fan-made VISE package for GTA VI 1.0.2.1: 392 Croatian place names, 1,070 textures in 12 categories and four optional 3D landmarks. One double-click install, without touching .rpf files.">
 <meta name="color-scheme" content="light">
-<meta property="og:title" content="Real Croatia Overhaul — Leonida govori hrvatski">
-<meta property="og:description" content="392 hrvatska imena, 1.070 tekstura i 4 opcionalne 3D znamenitosti u GTA VI — preko VISE-a, bez diranja arhiva igre.">
+<meta property="og:title" content="Real Croatia Overhaul — Leonida speaks Croatian">
+<meta property="og:description" content="392 Croatian names, 1,070 textures and 4 optional 3D landmarks in GTA VI — through VISE, without touching the game files.">
 <meta property="og:type" content="website">
 <style>
   :root{
@@ -61,6 +61,12 @@
   .nav a:hover{color:var(--navy-900);border-bottom-color:var(--red)}
   .nav a.gh{background:var(--navy-900);color:#fff;padding:7px 13px;border-radius:3px;border:0;font-weight:700}
   .nav a.gh:hover{background:var(--red);color:#fff}
+  .lang{display:inline-flex;align-items:stretch;flex:none;border:1px solid var(--line-2);border-radius:3px;overflow:hidden;background:var(--card)}
+  .nav .lang a{padding:4px 9px;font:700 .69rem/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);border:0;border-radius:0}
+  .nav .lang a + a{border-left:1px solid var(--line-2)}
+  .nav .lang a:hover{background:rgba(8,29,56,.06);color:var(--navy-900)}
+  .nav .lang a[aria-current="page"]{background:var(--navy-900);color:#fff}
+  .nav .lang a[aria-current="page"]:hover{background:var(--navy-900);color:#fff}
 
   /* ---------- hero ---------- */
   .hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 520px at 88% 6%,rgba(200,16,46,.40),transparent 62%),radial-gradient(760px 500px at 2% 100%,rgba(30,92,175,.42),transparent 62%),linear-gradient(158deg,var(--navy-900) 0%,var(--navy-950) 58%,#071a33 100%)}
@@ -250,6 +256,7 @@
   .footnav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:14px 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
   .footnav a{color:#e7edf6;text-decoration:none;font-weight:600;font-size:.84rem}
   .footnav a:hover{color:#fff;text-decoration:underline}
+  .footnav a[aria-current="page"]{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--red-300)}
   .fine{margin:0;color:#8fa3c0;font-size:.78rem;line-height:1.65;max-width:92ch}
 
   /* ---------- responsive ---------- */
@@ -312,23 +319,27 @@
   </defs>
 </svg>
 
-<a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
+<a class="skip" href="#sadrzaj">Skip to content</a>
 
 <header class="top">
   <div class="flag" aria-hidden="true"></div>
   <div class="wrap topin">
-    <a class="brand" href="#vrh" aria-label="Real Croatia Overhaul — početak stranice">
+    <a class="brand" href="#vrh" aria-label="Real Croatia Overhaul — back to top">
       <svg class="crest" aria-hidden="true"><use href="#rco-crest"/></svg>
       <span><b>Real Croatia Overhaul</b><small>RCO · v0.1</small></span>
     </a>
-    <nav class="nav" aria-label="Glavna navigacija">
-      <a href="#mapa">Mapa</a>
-      <a href="#mijenja">Što mijenja</a>
-      <a href="#galerija">Galerija</a>
-      <a href="#instalacija">Instalacija</a>
-      <a href="#krediti">Krediti</a>
-      <a href="#odricanje">Odricanje</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#mapa">Map</a>
+      <a href="#mijenja">What changes</a>
+      <a href="#galerija">Gallery</a>
+      <a href="#instalacija">Install</a>
+      <a href="#krediti">Credits</a>
+      <a href="#odricanje">Disclaimer</a>
       <a class="gh" href="https://github.com/nekiklokan/Real-Croatia-Overhaul">GitHub ↗</a>
+      <span class="lang" role="group" aria-label="Language">
+        <a href="index.html" lang="en" hreflang="en" aria-current="page">English</a>
+        <a href="hr.html" lang="hr" hreflang="hr">Hrvatski</a>
+      </span>
     </nav>
   </div>
 </header>
@@ -339,35 +350,35 @@
   <section class="hero" aria-label="Real Croatia Overhaul">
     <div class="wrap">
       <div>
-        <p class="eyebrow">Fan-made VISE paket · GTA VI 1.0.2.1 · v0.1</p>
+        <p class="eyebrow">Fan-made VISE package · GTA VI 1.0.2.1 · v0.1</p>
         <h1 class="wordmark">Real Croatia <span>Overhaul</span></h1>
-        <p class="tagline">Leonida govori hrvatski.</p>
-        <p class="lead"><strong>RCO</strong> je fan-made VISE paket koji GTA VI pretvara u prilagođenu Hrvatsku: 392 hrvatska naziva mjesta, 1.070 zamjenskih tekstura u 12 kategorija i četiri opcionalne 3D znamenitosti. Instalira se u VISE mapu jednim dvoklikom — bez diranja ijedne <code>.rpf</code> ili <code>.ttpf</code> datoteke.</p>
+        <p class="tagline">Leonida speaks Croatian.</p>
+        <p class="lead"><strong>RCO</strong> is a fan-made VISE package that turns GTA VI into a custom Croatia: 392 Croatian place names, 1,070 replacement textures in 12 categories and four optional 3D landmarks. It installs into the VISE folder with a single double-click — without touching a single <code>.rpf</code> or <code>.ttpf</code> file.</p>
         <div class="actions">
-          <a class="btn btn-red" href="https://github.com/nekiklokan/Real-Croatia-Overhaul/releases/latest">Preuzmi v0.1</a>
-          <a class="btn btn-ghost" href="#instalacija">Kako instalirati</a>
+          <a class="btn btn-red" href="https://github.com/nekiklokan/Real-Croatia-Overhaul/releases/latest">Download v0.1</a>
+          <a class="btn btn-ghost" href="#instalacija">How to install</a>
           <a class="btn btn-line" href="https://github.com/nekiklokan/Real-Croatia-Overhaul">GitHub</a>
         </div>
-        <ul class="meta" aria-label="Ključni podaci">
+        <ul class="meta" aria-label="Key facts">
           <li>GTA VI 1.0.2.1</li>
           <li>VISE 1.2.6</li>
           <li>Suspect Native 3.3.0</li>
-          <li>Kod: MIT</li>
-          <li>Umjetnost: CC BY-SA 4.0</li>
-          <li>Fan-made · nekomercijalno</li>
+          <li>Code: MIT</li>
+          <li>Artwork: CC BY-SA 4.0</li>
+          <li>Fan-made · non-commercial</li>
         </ul>
       </div>
 
-      <aside class="pass" aria-label="RCO u brojkama">
-        <div class="pass-top"><span>Republika Hrvatska · Leonida</span><b>v0.1</b></div>
+      <aside class="pass" aria-label="RCO in numbers">
+        <div class="pass-top"><span>Republic of Croatia · Leonida</span><b>v0.1</b></div>
         <svg class="crest pass-crest" aria-hidden="true"><use href="#rco-crest"/></svg>
         <p class="pass-name">Real Croatia<br>Overhaul</p>
-        <p class="pass-sub">Leonida · Hrvatska</p>
+        <p class="pass-sub">Leonida · Croatia</p>
         <dl class="pass-stats">
-          <div><dt>392</dt><dd>imena · 589 labela</dd></div>
-          <div><dt>1.070</dt><dd>tekstura · 12 kategorija</dd></div>
-          <div><dt>4</dt><dd>3D znamenitosti · F9</dd></div>
-          <div><dt>0</dt><dd>diranih .rpf datoteka</dd></div>
+          <div><dt>392</dt><dd>names · 589 labels</dd></div>
+          <div><dt>1,070</dt><dd>textures · 12 categories</dd></div>
+          <div><dt>4</dt><dd>3D landmarks · F9</dd></div>
+          <div><dt>0</dt><dd>.rpf files touched</dd></div>
         </dl>
         <div class="pass-foot" aria-hidden="true"></div>
         <div class="stamp" aria-hidden="true"><span><b>v0.1</b><small>fan-made</small></span></div>
@@ -375,26 +386,26 @@
     </div>
   </section>
 
-  <!-- ================= MAPA ================= -->
+  <!-- ================= MAP ================= -->
   <section class="sec" id="mapa">
     <div class="wrap">
       <div class="sechead">
-        <p class="kicker"><span class="no">01</span> Mapa <span class="en">The map</span></p>
-        <h2>Leonida ostaje poluotok. <em>Hrvatska je u njemu.</em></h2>
-        <p class="sub">RCO ne preslikava geografiju 1:1: imena se dijele po veličini, ulozi i položaju. Svih 16 županijskih oznaka u modu nosi imena stvarnih hrvatskih županija — 13 županija i Grad Zagreb.</p>
+        <p class="kicker"><span class="no">01</span> Map <span class="en">Karta</span></p>
+        <h2>Leonida stays a peninsula. <em>Croatia is inside it.</em></h2>
+        <p class="sub">RCO does not copy geography 1:1: names are assigned by size, role and position. All 16 county label slots in the mod carry the names of real Croatian counties — 13 counties and the City of Zagreb.</p>
       </div>
 
       <div class="mapgrid">
         <figure class="mapfig">
-          <a href="assets/map.png"><img src="assets/map.png" width="924" height="2000" loading="lazy" decoding="async" alt="Koncept karta: Leonida preimenovana u Hrvatsku sa županijskim pločama Varaždinska, Zadarska, Primorsko-goranska, Splitsko-dalmatinska i Dubrovačko-neretvanska, gradovima od Zagreba i Rijeke do Splita i Dubrovnika, otocima i autocestama A1–A11."></a>
-          <figcaption><b>Koncept karta</b> — županijske ploče nose stvarne hrvatske županije (Varaždinska, Zadarska, Primorsko-goranska, Splitsko-dalmatinska, Dubrovačko-neretvanska); svih 16 županijskih oznaka u modu nosi stvarne županije (13 županija i Grad Zagreb). Klik za punu veličinu.</figcaption>
+          <a href="assets/map.png"><img src="assets/map.png" width="924" height="2000" loading="lazy" decoding="async" alt="Concept map: Leonida renamed as Croatia with county plates Varaždinska, Zadarska, Primorsko-goranska, Splitsko-dalmatinska and Dubrovačko-neretvanska, cities from Zagreb and Rijeka to Split and Dubrovnik, islands and highways A1–A11."></a>
+          <figcaption><b>Concept map</b> — the county plates carry real Croatian counties (Varaždinska, Zadarska, Primorsko-goranska, Splitsko-dalmatinska, Dubrovačko-neretvanska); all 16 county label slots in the mod carry real counties (13 counties and the City of Zagreb). Click for full size.</figcaption>
         </figure>
 
         <div class="mapmain">
-          <h3>Od Vice Cityja do Millporta</h3>
-          <p>Obala postaje Dalmacija, unutrašnjost je Zagreb, a istok Slavonija i Podravina. Valuta je euro (€), kao u Hrvatskoj od 2023.</p>
+          <h3>From Vice City to Millport</h3>
+          <p>The coast becomes Dalmatia, the interior is Zagreb, and the east is Slavonia and Podravina. The currency is the euro (€), as in Croatia since 2023.</p>
 
-          <ul class="counties" aria-label="Hrvatske županije u modu: 13 županija i Grad Zagreb">
+          <ul class="counties" aria-label="Croatian counties in the mod: 13 counties and the City of Zagreb">
             <li>Splitsko-dalmatinska</li>
             <li>Dubrovačko-neretvanska</li>
             <li>Šibensko-kninska</li>
@@ -412,367 +423,367 @@
           </ul>
 
           <ul class="maplist">
-            <li><span class="from">Vice City</span><span class="arr" aria-hidden="true">→</span><span class="to">Split</span><span class="mnote">Grad, Varoš, Gripe, Kopilica, Spinut, Bačvice, Kman, Kocunar, Plokite, Brda, Šine, Žnjan, Zenta, Marjan, Riva, Luka Split, Zračna luka Split…</span></li>
-            <li><span class="from">Ambrosia</span><span class="arr" aria-hidden="true">→</span><span class="to">Zagreb</span><span class="mnote">Unutrašnji glavni grad: Gornji i Donji grad, Maksimir, Medvednica, Ilica, Avenija Dubrovnik…</span></li>
-            <li><span class="from">Belville</span><span class="arr" aria-hidden="true">→</span><span class="to">Velika Gorica</span><span class="mnote">Jugoistočno od Zagreba, kao u Hrvatskoj.</span></li>
-            <li><span class="from">Port Gellhorn</span><span class="arr" aria-hidden="true">→</span><span class="to">Rijeka</span><span class="mnote">Korzo, luka, Kvarnerski zaljev, Rječina…</span></li>
-            <li><span class="from">Millport</span><span class="arr" aria-hidden="true">→</span><span class="to">Osijek</span><span class="mnote">Slavonija i Podravina, Osječko-baranjska županija.</span></li>
+            <li><span class="from">Vice City</span><span class="arr" aria-hidden="true">→</span><span class="to">Split</span><span class="mnote">Grad (old town), Varoš, Gripe, Kopilica, Spinut, Bačvice, Kman, Kocunar, Plokite, Brda, Šine, Žnjan, Zenta, Marjan, Riva, Port of Split, Split Airport…</span></li>
+            <li><span class="from">Ambrosia</span><span class="arr" aria-hidden="true">→</span><span class="to">Zagreb</span><span class="mnote">The inland capital: Gornji and Donji grad (Upper and Lower Town), Maksimir, Medvednica, Ilica, Avenija Dubrovnik…</span></li>
+            <li><span class="from">Belville</span><span class="arr" aria-hidden="true">→</span><span class="to">Velika Gorica</span><span class="mnote">Southeast of Zagreb, as in Croatia.</span></li>
+            <li><span class="from">Port Gellhorn</span><span class="arr" aria-hidden="true">→</span><span class="to">Rijeka</span><span class="mnote">Korzo, the port, Kvarner Bay, Rječina…</span></li>
+            <li><span class="from">Millport</span><span class="arr" aria-hidden="true">→</span><span class="to">Osijek</span><span class="mnote">Slavonia and Podravina, Osječko-baranjska County.</span></li>
           </ul>
 
           <dl class="mapfacts">
-            <div><dt>Ostali gradovi</dt><dd>Zadar, Pula, Dubrovnik, Šibenik, Varaždin, Karlovac, Sisak, Slavonski Brod, Vukovar, Čakovec, Koprivnica, Krapina, Gospić, Knin, Sinj, Makarska, Trogir, Metković, Ploče, Opatija…</dd></div>
-            <div><dt>Otoci</dt><dd>Krk, Cres, Lošinj, Rab, Pag, Brač, Hvar, Korčula, Mljet, Vis, Lastovo, Dugi Otok, Ugljan, Pašman, Šolta, Kornati, Pelješac, Brijuni, Elafiti…</dd></div>
-            <div><dt>Autoceste i mostovi</dt><dd>A1–A11, Jadranska magistrala (D8), Pelješki, Krčki, Trogirski i Šibenski most, Most Čiovo.</dd></div>
-            <div><dt>Brendovi</dt><dd>56 izmišljenih brendova → 216 POI-jeva: Konzum, INA, ZABA, PBZ, OTP, Erste, HNS, Dinamo, Hajduk, Rimac…</dd></div>
-            <div><dt>Parkovi i vode</dt><dd>Plitvička jezera, Krka, Lonjsko polje, Kopački rit, Velebit, Biokovo, Paklenica, Risnjak, Učka, Jadransko more…</dd></div>
-            <div><dt>Pristup</dt><dd>Prilagođeno, ne 1:1 — Leonida je poluotok, Hrvatska nije, pa imena prate veličinu, ulogu i položaj.</dd></div>
+            <div><dt>Other cities</dt><dd>Zadar, Pula, Dubrovnik, Šibenik, Varaždin, Karlovac, Sisak, Slavonski Brod, Vukovar, Čakovec, Koprivnica, Krapina, Gospić, Knin, Sinj, Makarska, Trogir, Metković, Ploče, Opatija…</dd></div>
+            <div><dt>Islands</dt><dd>Krk, Cres, Lošinj, Rab, Pag, Brač, Hvar, Korčula, Mljet, Vis, Lastovo, Dugi Otok, Ugljan, Pašman, Šolta, Kornati, Pelješac, Brijuni, Elafiti…</dd></div>
+            <div><dt>Highways and bridges</dt><dd>A1–A11, Jadranska magistrala (D8, the Adriatic Highway), the Pelješac, Krk, Trogir and Šibenik bridges, Čiovo Bridge.</dd></div>
+            <div><dt>Brands</dt><dd>56 fictional brands → 216 POIs: Konzum, INA, ZABA, PBZ, OTP, Erste, HNS, Dinamo, Hajduk, Rimac…</dd></div>
+            <div><dt>Parks and waters</dt><dd>Plitvice Lakes, Krka, Lonjsko polje, Kopački rit, Velebit, Biokovo, Paklenica, Risnjak, Učka, the Adriatic Sea…</dd></div>
+            <div><dt>Approach</dt><dd>Adapted, not 1:1 — Leonida is a peninsula and Croatia is not, so names follow size, role and position.</dd></div>
           </dl>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= ŠTO MIJENJA ================= -->
+  <!-- ================= WHAT CHANGES ================= -->
   <section class="sec alt" id="mijenja">
     <div class="wrap">
       <div class="sechead">
-        <p class="kicker"><span class="no">02</span> Što mijenja <span class="en">What changes</span></p>
-        <h2>Od prometnog znaka do <em>ekrana telefona.</em></h2>
-        <p class="sub">Sve ostaje unutar VISE-a: labele preko <code>VISE::_SET_TEXT_LABEL</code>, teksture preko <code>vise-textures</code> (<code>Replace</code>), a 3D znamenitosti preko <code>vise-vfs</code>. Nijedna arhiva igre, save ni tuđi mod se ne dira.</p>
+        <p class="kicker"><span class="no">02</span> What changes <span class="en">Što mijenja</span></p>
+        <h2>From a road sign to <em>a phone screen.</em></h2>
+        <p class="sub">Everything stays inside VISE: labels via <code>VISE::_SET_TEXT_LABEL</code>, textures via <code>vise-textures</code> (<code>Replace</code>), and 3D landmarks via <code>vise-vfs</code>. No game archive, save or third-party mod is touched.</p>
       </div>
 
       <div class="bento">
         <article class="bcard w4">
-          <p class="bnum">392 <span class="of">/ 589 labela</span></p>
-          <h3>Hrvatska imena mjesta</h3>
-          <p>Županije, gradovi, kvartovi, otoci, vode, parkovi, sadržaji, ulice, autoceste A1–A11, mostovi i 216 brand POI-jeva. 391 zapis je preimenovan, hrvatski i s dijakriticima.</p>
+          <p class="bnum">392 <span class="of">/ 589 labels</span></p>
+          <h3>Croatian place names</h3>
+          <p>Counties, cities, neighbourhoods, islands, waters, parks, venues, streets, highways A1–A11, bridges and 216 brand POIs. 391 entries are renamed, in Croatian with diacritics.</p>
           <p class="btags"><code>scripts\real_croatia.luau</code> <code>scripts\lib\real_croatia_places.luau</code> <code>scripts\lib\user_real_croatia.luau</code></p>
         </article>
 
         <article class="bcard">
-          <p class="bnum">1.070 <span class="of">.dgtex</span></p>
-          <h3>Teksture u 12 kategorija</h3>
-          <p>~507 MB zamjenskih tekstura. Svaka čuva isti ključ, pool, format i mipove kao stock/RFO slot, pa UV rasporedi i materijali rade bez promjena.</p>
+          <p class="bnum">1,070 <span class="of">.dgtex</span></p>
+          <h3>Textures in 12 categories</h3>
+          <p>~507 MB of replacement textures. Each keeps the same key, pool, format and mip levels as its stock/RFO slot, so UV layouts and materials work unchanged.</p>
           <p class="btags"><code>mods\textures\real-croatia\</code></p>
         </article>
 
         <article class="bcard">
-          <p class="bnum">4 <span class="of">modela</span> <span class="badge-x">eksperimentalno</span></p>
-          <h3>3D znamenitosti</h3>
-          <p>Arena Pula, Zagrebačka katedrala, Dioklecijanova palača i crkva sv. Marka. Proceduralna geometrija, LOD-ovi 0–3, teksture iz fotografija. <strong>F9</strong> postavlja sljedeću ~15 m ispred igrača.</p>
+          <p class="bnum">4 <span class="of">models</span> <span class="badge-x">experimental</span></p>
+          <h3>3D landmarks</h3>
+          <p>Arena Pula, Zagreb Cathedral, Diocletian's Palace and St. Mark's Church. Procedural geometry, LODs 0–3, textures from photos. <strong>F9</strong> places the next one about 15 m in front of the player.</p>
           <p class="btags"><code>mods\stream\real-croatia\addon\</code></p>
         </article>
 
         <article class="bcard">
-          <p class="bnum">221 <span class="of">tekstura</span></p>
-          <h3>Odjeća</h3>
-          <p>120 dresova (Hrvatska/HNS, Dinamo, Hajduk, Rijeka, Osijek, Cibona, KK Split), 95 streetwear printova (Croata, Arena, Startas, Borovo, Rimac, INA, Ožujsko…) i 6 tenisica.</p>
+          <p class="bnum">221 <span class="of">textures</span></p>
+          <h3>Clothing</h3>
+          <p>120 jerseys (Croatia/HNS, Dinamo, Hajduk, Rijeka, Osijek, Cibona, KK Split), 95 streetwear prints (Croata, Arena, Startas, Borovo, Rimac, INA, Ožujsko…) and 6 sneakers.</p>
         </article>
 
         <article class="bcard">
-          <p class="bnum">112 <span class="of">tekstura</span></p>
-          <h3>Billboardi i plakati</h3>
-          <p>52 glavna oglasa 2048×1024, 40 udaljenih LOD-ova i 20 plakata po mjeri — od HNS-a, HTZ-a i Croatia Airlinesa do Konzuma, Rimca i Cockte.</p>
+          <p class="bnum">112 <span class="of">textures</span></p>
+          <h3>Billboards and posters</h3>
+          <p>52 main ads at 2048×1024, 40 distant LODs and 20 custom posters — from HNS, HTZ and Croatia Airlines to Konzum, Rimac and Cockta.</p>
         </article>
 
         <article class="bcard w3">
-          <p class="bnum">108 <span class="of">izloga</span></p>
-          <h3>Izlozi i shop signovi</h3>
-          <p>83 prozirne izreze logotipa (Hervis, Sport Vision, dm, H&amp;M, Zara, Müller…) i 25 ploča, panoa i kolaža (Konzum, Kraš, Plodine, banke, mediji…).</p>
+          <p class="bnum">108 <span class="of">shop windows</span></p>
+          <h3>Storefronts and shop signs</h3>
+          <p>83 transparent logo cutouts (Hervis, Sport Vision, dm, H&amp;M, Zara, Müller…) and 25 boards, panels and collages (Konzum, Kraš, Plodine, banks, media…).</p>
         </article>
 
         <article class="bcard w3">
-          <p class="bnum">106 <span class="of">+ 85 za telefon</span></p>
-          <h3>Karta i telefon</h3>
-          <p>10 blipova i avatara, 96 logotipa kvartova (48 imena × base/glow), sučelje telefona, ZABA/PBZ/OTP/HNB banke, HAK, HRT, DHMZ, jadranske pozadine i iPhone 18.</p>
+          <p class="bnum">106 <span class="of">+ 85 for the phone</span></p>
+          <h3>Map and phone</h3>
+          <p>10 blips and avatars, 96 neighbourhood logos (48 names × base/glow), phone UI, ZABA/PBZ/OTP/HNB banks, HAK, HRT, DHMZ, Adriatic wallpapers and iPhone 18.</p>
         </article>
 
         <article class="bcard w3">
-          <p class="bnum">332 <span class="of">u prometu i policiji</span></p>
-          <h3>Ceste, tablice i MUP RH</h3>
-          <p>16 znakova i cesta (AUTOCESTA, Vinkovci, Karlovac, Opatija, Osijek, Plitvice, Jadranska magistrala, Split Parking), 93 HR tablice, 26 oznaka MUP-a RH i 197 tekstura policijskih vozila.</p>
+          <p class="bnum">332 <span class="of">in traffic and police</span></p>
+          <h3>Roads, plates and MUP RH</h3>
+          <p>16 signs and roads (AUTOCESTA, Vinkovci, Karlovac, Opatija, Osijek, Plitvice, Jadranska magistrala, Split Parking), 93 HR plates, 26 MUP RH insignia and 197 police vehicle textures.</p>
         </article>
 
         <article class="bcard w3">
-          <p class="bnum">0 <span class="of">diranih .rpf datoteka</span></p>
-          <h3>Instalater i deinstalacija</h3>
-          <p>Kopira u VISE mapu, provjerava <code>vise_core.dll</code>, odbija rad dok je igra otvorena, isključuje RFO datoteke koje smetaju i vraća ih pri deinstalaciji. Manifest <code>real_croatia_install.json</code> briše točno ono što je stavio.</p>
+          <p class="bnum">0 <span class="of">.rpf files touched</span></p>
+          <h3>Installer and uninstall</h3>
+          <p>Copies into the VISE folder, checks <code>vise_core.dll</code>, refuses to run while the game is open, disables conflicting RFO files and restores them on uninstall. The <code>real_croatia_install.json</code> manifest removes exactly what it added.</p>
           <p class="btags"><code>Install.cmd</code> <code>Install.ps1</code></p>
         </article>
       </div>
 
       <details class="cats">
-        <summary><span class="st">Pregled svih 12 kategorija tekstura</span><small>1.070 .dgtex · 506,8 MB · klikni za tablicu</small></summary>
+        <summary><span class="st">Overview of all 12 texture categories</span><small>1,070 .dgtex · 506.8 MB · click for the table</small></summary>
         <div class="tablewrap">
           <table>
             <thead>
-              <tr><th>Kategorija</th><th class="n">Datoteka</th><th class="n">Veličina</th><th>Što sadrži</th></tr>
+              <tr><th>Category</th><th class="n">Files</th><th class="n">Size</th><th>Contents</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>clothes</code></td><td class="n">221</td><td class="n">179,7 MB</td><td>120 dresova, 95 streetwear printova, 6 tenisica</td></tr>
-              <tr><td><code>police-cars</code></td><td class="n">197</td><td class="n">67,5 MB</td><td>Vozila, oznake, svjetla i naljepnice MUP-a RH / Policije RH</td></tr>
-              <tr><td><code>billboards</code></td><td class="n">112</td><td class="n">98,7 MB</td><td>52 glavna oglasa 2048×1024, 40 udaljenih LOD-ova, 20 plakata po mjeri</td></tr>
-              <tr><td><code>storefronts</code></td><td class="n">108</td><td class="n">54,3 MB</td><td>83 prozirne izreze logotipa + 25 ploča, panoa i kolaža</td></tr>
-              <tr><td><code>brands</code></td><td class="n">102</td><td class="n">40,4 MB</td><td>Benzinske postaje, banke i bankomati, trgovine, hrana i piće, pošta, telekom, energija, prijevoz</td></tr>
-              <tr><td><code>map</code></td><td class="n">106</td><td class="n">6,4 MB</td><td>10 blipova i avatara + 96 logotipa kvartova (48 imena × base/glow)</td></tr>
-              <tr><td><code>plates</code></td><td class="n">93</td><td class="n">8,4 MB</td><td>HR tablice (ZG, ST, RI, OS, ZD, PU, DU, ČK…) s EU trakom i grbom, tematske tablice</td></tr>
-              <tr><td><code>phone</code></td><td class="n">64</td><td class="n">11,0 MB</td><td>Sučelje telefona, ikone aplikacija, ZABA/PBZ/OTP/HNB banke, HAK, HRT, DHMZ, profili, jadranske pozadine, iPhone 18</td></tr>
-              <tr><td><code>phone2</code></td><td class="n">21</td><td class="n">1,5 MB</td><td>Ostatak ikona i ekrana iz Real Apps VI (znak €, Konzum/Tisak/dm/INA profili…)</td></tr>
-              <tr><td><code>police</code></td><td class="n">26</td><td class="n">23,9 MB</td><td>Značke, oznake, brod, helikopter i oznake vozila MUP-a RH / Policije RH</td></tr>
-              <tr><td><code>roads</code></td><td class="n">16</td><td class="n">10,1 MB</td><td>AUTOCESTA logo naplate, brojevi cesta, znakovi Vinkovci / Karlovac / Opatija / Požega / Osijek / Korčula, Plitvice, Jadranska magistrala, Split Parking (+ LOD-ovi)</td></tr>
-              <tr><td><code>landmarks</code></td><td class="n">4</td><td class="n">4,9 MB</td><td>Teksture za četiri 3D znamenitosti</td></tr>
+              <tr><td><code>clothes</code></td><td class="n">221</td><td class="n">179.7 MB</td><td>120 jerseys, 95 streetwear prints, 6 sneakers</td></tr>
+              <tr><td><code>police-cars</code></td><td class="n">197</td><td class="n">67.5 MB</td><td>Vehicles, markings, lights and decals of MUP RH / Croatian Police</td></tr>
+              <tr><td><code>billboards</code></td><td class="n">112</td><td class="n">98.7 MB</td><td>52 main ads at 2048×1024, 40 distant LODs, 20 custom posters</td></tr>
+              <tr><td><code>storefronts</code></td><td class="n">108</td><td class="n">54.3 MB</td><td>83 transparent logo cutouts + 25 boards, panels and collages</td></tr>
+              <tr><td><code>brands</code></td><td class="n">102</td><td class="n">40.4 MB</td><td>Petrol stations, banks and ATMs, shops, food and drink, post, telecom, energy, transport</td></tr>
+              <tr><td><code>map</code></td><td class="n">106</td><td class="n">6.4 MB</td><td>10 blips and avatars + 96 neighbourhood logos (48 names × base/glow)</td></tr>
+              <tr><td><code>plates</code></td><td class="n">93</td><td class="n">8.4 MB</td><td>HR plates (ZG, ST, RI, OS, ZD, PU, DU, ČK…) with EU band and coat of arms, themed plates</td></tr>
+              <tr><td><code>phone</code></td><td class="n">64</td><td class="n">11.0 MB</td><td>Phone UI, app icons, ZABA/PBZ/OTP/HNB banks, HAK, HRT, DHMZ, profiles, Adriatic wallpapers, iPhone 18</td></tr>
+              <tr><td><code>phone2</code></td><td class="n">21</td><td class="n">1.5 MB</td><td>Remaining icons and screens from Real Apps VI (€ sign, Konzum/Tisak/dm/INA profiles…)</td></tr>
+              <tr><td><code>police</code></td><td class="n">26</td><td class="n">23.9 MB</td><td>Badges, insignia, boat, helicopter and vehicle markings of MUP RH / Croatian Police</td></tr>
+              <tr><td><code>roads</code></td><td class="n">16</td><td class="n">10.1 MB</td><td>AUTOCESTA toll logo, road numbers, signs for Vinkovci / Karlovac / Opatija / Požega / Osijek / Korčula, Plitvice, Jadranska magistrala, Split Parking (+ LODs)</td></tr>
+              <tr><td><code>landmarks</code></td><td class="n">4</td><td class="n">4.9 MB</td><td>Textures for the four 3D landmarks</td></tr>
             </tbody>
             <tfoot>
-              <tr><td>Ukupno</td><td class="n">1.070</td><td class="n">506,8 MB</td><td>12 kategorija · jedinstveni ključevi · <code>action=Replace</code></td></tr>
+              <tr><td>Total</td><td class="n">1,070</td><td class="n">506.8 MB</td><td>12 categories · unique keys · <code>action=Replace</code></td></tr>
             </tfoot>
           </table>
         </div>
       </details>
 
       <div class="note warn">
-        <b>3D znamenitosti su eksperimentalne i opcionalne.</b> Sve četiri su testirane u igri (učitavanje, F9 postavljanje, vidljivost), ali kolizija je praktički nikakva (donor je kamerin objekt), pri postavljanju nema smjera pa orijentacija može biti ukrivo, modeli se postavljaju na visini igrača, a specular/bump slotovi su stock. Ako ih ne želiš, ne pritišći <kbd>F9</kbd> ili nakon instalacije obriši <code>mods\stream\real-croatia</code> i <code>mods\textures\real-croatia\landmarks</code>.
+        <b>3D landmarks are experimental and optional.</b> All four have been tested in game (loading, F9 placement, visibility), but collision is practically nonexistent (the donor is a camera object), there is no direction at placement so the orientation may be off, models spawn at the player's height, and the specular/bump slots are stock. If you don't want them, don't press <kbd>F9</kbd> or delete <code>mods\stream\real-croatia</code> and <code>mods\textures\real-croatia\landmarks</code> after installing.
       </div>
     </div>
   </section>
 
-  <!-- ================= GALERIJA ================= -->
+  <!-- ================= GALLERY ================= -->
   <section class="sec" id="galerija">
     <div class="wrap">
       <div class="sechead">
-        <p class="kicker"><span class="no">03</span> Galerija <span class="en">Gallery</span></p>
-        <h2>Pogledaj <em>izbliza.</em></h2>
-        <p class="sub">Svih 39 pregleda generirano je iz RCO tekstura i modela — nema snimki iz igre. Klik na sliku otvara je u punoj veličini. Listovi <code>roads_audit_*</code> uspoređuju RFO izvornike s RCO zamjenama (RFO © ZBGC, MIT); <code>landmarks.png</code> su softverski prikazi modela.</p>
+        <p class="kicker"><span class="no">03</span> Gallery <span class="en">Galerija</span></p>
+        <h2>Take a <em>closer look.</em></h2>
+        <p class="sub">All 39 previews were generated from RCO's textures and models — there are no in-game screenshots. Click an image to open it full size. The <code>roads_audit_*</code> sheets compare the RFO originals with the RCO replacements (RFO © ZBGC, MIT); <code>landmarks.png</code> shows software renders of the models.</p>
       </div>
 
       <div class="masonry">
 
         <figure class="gitem">
-          <a href="assets/billboards_1.png"><img src="assets/billboards_1.png" width="1920" height="1750" loading="lazy" decoding="async" alt="Glavni billboardi 1: HNS, Croatia Airlines, PBZ, Volkswagen, OTP banka, Addiko Bank, Raiffeisen, Jadrolinija, Cockta, Karlovačko, Badel 1862, Nova TV, Konzum i Petrol."></a>
-          <figcaption class="gcap"><span class="gtag">Billboardi</span><b>Glavni billboardi 1</b><p>HNS »Igramo za Hrvatsku«, Croatia Airlines (Zagreb i Dubrovnik), PBZ, Volkswagen, OTP banka, Addiko Bank, Raiffeisen, Jadrolinija, Cockta, Karlovačko, Badel 1862, Nova TV, Konzum i Petrol.</p></figcaption>
+          <a href="assets/billboards_1.png"><img src="assets/billboards_1.png" width="1920" height="1750" loading="lazy" decoding="async" alt="Main billboards 1: HNS, Croatia Airlines, PBZ, Volkswagen, OTP banka, Addiko Bank, Raiffeisen, Jadrolinija, Cockta, Karlovačko, Badel 1862, Nova TV, Konzum and Petrol."></a>
+          <figcaption class="gcap"><span class="gtag">Billboards</span><b>Main billboards 1</b><p>HNS “Igramo za Hrvatsku” (We Play for Croatia), Croatia Airlines (Zagreb and Dubrovnik), PBZ, Volkswagen, OTP banka, Addiko Bank, Raiffeisen, Jadrolinija, Cockta, Karlovačko, Badel 1862, Nova TV, Konzum and Petrol.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/storefronts_1.png"><img src="assets/storefronts_1.png" width="1720" height="930" loading="lazy" decoding="async" alt="Izlozi 1: kolaži logotipa Konzum, dm, Tisak, H&M, Müller, nama, pepco, SPAR, Plodine, Kaufland i Studenac, Hervis, Sport Vision, HNS Navijaj za Hrvatsku, hrvatska zastava i pleter."></a>
-          <figcaption class="gcap"><span class="gtag">Izlozi</span><b>Izlozi 1 — kolaži, Hervis, sport</b><p>Kolaži logotipa (Konzum, dm, Tisak, H&amp;M, Müller, nama, pepco, SPAR, Plodine, Kaufland, Studenac, Zara…), Hervis, Sport Vision, HNS »Navijaj za Hrvatsku« te hrvatska zastava i pleter.</p></figcaption>
+          <a href="assets/storefronts_1.png"><img src="assets/storefronts_1.png" width="1720" height="930" loading="lazy" decoding="async" alt="Storefronts 1: logo collages of Konzum, dm, Tisak, H&amp;M, Müller, nama, pepco, SPAR, Plodine, Kaufland and Studenac, Hervis, Sport Vision, HNS Navijaj za Hrvatsku, the Croatian flag and pleter."></a>
+          <figcaption class="gcap"><span class="gtag">Storefronts</span><b>Storefronts 1 — collages, Hervis, sport</b><p>Logo collages (Konzum, dm, Tisak, H&amp;M, Müller, nama, pepco, SPAR, Plodine, Kaufland, Studenac, Zara…), Hervis, Sport Vision, HNS “Navijaj za Hrvatsku” (Cheer for Croatia), and the Croatian flag with the pleter interlace.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/brands_1.png"><img src="assets/brands_1.png" width="1760" height="1300" loading="lazy" decoding="async" alt="Brendovi 1: INA nadstrešnica, znakovi i pumpa, Petrol, Tifon, Lukoil Hrvatska, Tisak, Studenac i Zagrebačka banka."></a>
-          <figcaption class="gcap"><span class="gtag">Brendovi</span><b>Brendovi 1 — gorivo i dućani</b><p>INA (nadstrešnica, znakovi, pumpa, cjenik), Petrol, Tifon, Lukoil Hrvatska, Tisak, Studenac i Zagrebačka banka (ZABA).</p></figcaption>
+          <a href="assets/brands_1.png"><img src="assets/brands_1.png" width="1760" height="1300" loading="lazy" decoding="async" alt="Brands 1: INA canopy, signs and pump, Petrol, Tifon, Lukoil Hrvatska, Tisak, Studenac and Zagrebačka banka."></a>
+          <figcaption class="gcap"><span class="gtag">Brands</span><b>Brands 1 — fuel and shops</b><p>INA (canopy, signs, pump, price board), Petrol, Tifon, Lukoil Hrvatska, Tisak, Studenac and Zagrebačka banka (ZABA).</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/clothes_jerseys_1.png"><img src="assets/clothes_jerseys_1.png" width="1840" height="2240" loading="lazy" decoding="async" alt="Dresovi 1: Hrvatska/HNS, Dinamo Zagreb, Hajduk Split, HNK Rijeka, NK Osijek, KK Split, Cibona, sponzorski logotipi i šahovnica."></a>
-          <figcaption class="gcap"><span class="gtag">Odjeća</span><b>Dresovi 1</b><p>Hrvatska/HNS (Petriković 9, Modrić 10, Rakitić 7…), Dinamo Zagreb, Hajduk Split, HNK Rijeka, NK Osijek, KK Split, Cibona, sponzorski logotipi i šahovnica.</p></figcaption>
+          <a href="assets/clothes_jerseys_1.png"><img src="assets/clothes_jerseys_1.png" width="1840" height="2240" loading="lazy" decoding="async" alt="Jerseys 1: Croatia/HNS, Dinamo Zagreb, Hajduk Split, HNK Rijeka, NK Osijek, KK Split, Cibona, sponsor logos and the checkerboard."></a>
+          <figcaption class="gcap"><span class="gtag">Clothing</span><b>Jerseys 1</b><p>Croatia/HNS (Petriković 9, Modrić 10, Rakitić 7…), Dinamo Zagreb, Hajduk Split, HNK Rijeka, NK Osijek, KK Split, Cibona, sponsor logos and the checkerboard.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/roads_audit_2.png"><img src="assets/roads_audit_2.png" width="1520" height="940" loading="lazy" decoding="async" alt="Ceste — usporedba 2: RFO Homestead naspram RCO Karlovca, zidna slova, Karlovac Shopping Centar i opatijski mural."></a>
-          <figcaption class="gcap"><span class="gtag">Ceste</span><b>Ceste 2 — Karlovac i Opatija</b><p>RFO Homestead → RCO Karlovac: ploča »Napustate grad / Dobro došli u Karlovac«, zidna slova, Karlovac Shopping Centar i opatijski mural dobrodošlice.</p></figcaption>
+          <a href="assets/roads_audit_2.png"><img src="assets/roads_audit_2.png" width="1520" height="940" loading="lazy" decoding="async" alt="Roads — comparison 2: RFO Homestead versus RCO Karlovac, wall lettering, Karlovac Shopping Centar and the Opatija mural."></a>
+          <figcaption class="gcap"><span class="gtag">Roads</span><b>Roads 2 — Karlovac and Opatija</b><p>RFO Homestead → RCO Karlovac: the “Leaving the city / Welcome to Karlovac” sign, wall lettering, Karlovac Shopping Centar and the Opatija welcome mural.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/billboards_2.png"><img src="assets/billboards_2.png" width="1920" height="1750" loading="lazy" decoding="async" alt="Glavni billboardi 2: Rimac Nevera, Toyota RAV4, Škoda, INA, HTZ Plitvice, HPB, Hyundai, HZJZ, dm, MUP RH, SPAR, Telemach, Hajduk, RTL i Cedevita."></a>
-          <figcaption class="gcap"><span class="gtag">Billboardi</span><b>Glavni billboardi 2</b><p>Rimac Nevera, Toyota RAV4, Škoda, INA, HTZ Plitvice, HPB, Hyundai, HZJZ, dm, MUP RH, SPAR, Telemach, HNK Hajduk, RTL i Cedevita.</p></figcaption>
+          <a href="assets/billboards_2.png"><img src="assets/billboards_2.png" width="1920" height="1750" loading="lazy" decoding="async" alt="Main billboards 2: Rimac Nevera, Toyota RAV4, Škoda, INA, HTZ Plitvice, HPB, Hyundai, HZJZ, dm, MUP RH, SPAR, Telemach, Hajduk, RTL and Cedevita."></a>
+          <figcaption class="gcap"><span class="gtag">Billboards</span><b>Main billboards 2</b><p>Rimac Nevera, Toyota RAV4, Škoda, INA, HTZ Plitvice, HPB, Hyundai, HZJZ, dm, MUP RH, SPAR, Telemach, HNK Hajduk, RTL and Cedevita.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/landmarks.png"><img src="assets/landmarks.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Softverski prikazi četiriju 3D modela: Arena Pula, Zagrebačka katedrala, Dioklecijanova palača i crkva sv. Marka."></a>
-          <figcaption class="gcap"><span class="gtag">3D znamenitosti</span><b>Četiri modela (eksperimentalno)</b><p>Arena Pula, Zagrebačka katedrala, Dioklecijanova palača i crkva sv. Marka. Softverski prikazi modela (nisu snimke iz igre); sve četiri su testirane u igri, opcionalno uz <strong>F9</strong>.</p></figcaption>
+          <a href="assets/landmarks.png"><img src="assets/landmarks.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Software renders of the four 3D models: Arena Pula, Zagreb Cathedral, Diocletian's Palace and St. Mark's Church."></a>
+          <figcaption class="gcap"><span class="gtag">3D landmarks</span><b>Four models (experimental)</b><p>Arena Pula, Zagreb Cathedral, Diocletian's Palace and St. Mark's Church. Software renders of the models (not in-game screenshots); all four have been tested in game, optional via <strong>F9</strong>.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/storefronts_2.png"><img src="assets/storefronts_2.png" width="1720" height="930" loading="lazy" decoding="async" alt="Izlozi 2: Hervis, Jadrolinija, Plodine, Zara, H&M, Sport Vision, Harvey Norman, Tommy, Telemach i kolaž medija HRT, Nova TV, RTL, A1, Tisak i HEP."></a>
-          <figcaption class="gcap"><span class="gtag">Izlozi</span><b>Izlozi 2 — trgovine i mediji</b><p>Hervis, Jadrolinija, Plodine, Zara, H&amp;M, Sport Vision, Harvey Norman, Tommy, Telemach i kolaž medija (HRT, Nova TV, RTL, A1, Tisak, HEP…).</p></figcaption>
+          <a href="assets/storefronts_2.png"><img src="assets/storefronts_2.png" width="1720" height="930" loading="lazy" decoding="async" alt="Storefronts 2: Hervis, Jadrolinija, Plodine, Zara, H&amp;M, Sport Vision, Harvey Norman, Tommy, Telemach and a media collage with HRT, Nova TV, RTL, A1, Tisak and HEP."></a>
+          <figcaption class="gcap"><span class="gtag">Storefronts</span><b>Storefronts 2 — shops and media</b><p>Hervis, Jadrolinija, Plodine, Zara, H&amp;M, Sport Vision, Harvey Norman, Tommy, Telemach and a media collage (HRT, Nova TV, RTL, A1, Tisak, HEP…).</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/brands_2.png"><img src="assets/brands_2.png" width="1760" height="1300" loading="lazy" decoding="async" alt="Brendovi 2: ZABA, PBZ, Erste, OTP, Raiffeisen Bank International, HPB, Addiko Bank i Imex banka — zaglavlja, izbornici i ekrani bankomata."></a>
-          <figcaption class="gcap"><span class="gtag">Brendovi</span><b>Brendovi 2 — banke i bankomati</b><p>ZABA, PBZ, Erste, OTP, Raiffeisen Bank International, HPB, Addiko Bank i Imex banka — zaglavlja, izbornici i ekrani bankomata.</p></figcaption>
+          <a href="assets/brands_2.png"><img src="assets/brands_2.png" width="1760" height="1300" loading="lazy" decoding="async" alt="Brands 2: ZABA, PBZ, Erste, OTP, Raiffeisen Bank International, HPB, Addiko Bank and Imex banka — headers, menus and ATM screens."></a>
+          <figcaption class="gcap"><span class="gtag">Brands</span><b>Brands 2 — banks and ATMs</b><p>ZABA, PBZ, Erste, OTP, Raiffeisen Bank International, HPB, Addiko Bank and Imex banka — headers, menus and ATM screens.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/clothes_streetwear_1.png"><img src="assets/clothes_streetwear_1.png" width="1600" height="1728" loading="lazy" decoding="async" alt="Streetwear 1: Arena Centar, Croata, Ožujsko, INA, Karlovačko, Osijek, Vatreni, Rimac Nevera, Cockta, KK Split, Cibona, HR, ACI Marina, Jadrolinija, GNK Dinamo, Startas, Podravka i Zagreb."></a>
-          <figcaption class="gcap"><span class="gtag">Odjeća</span><b>Streetwear 1</b><p>Arena Centar, Croata, Ožujsko, INA, Karlovačko, Osijek, Vatreni, Rimac Nevera, Cockta, KK Split, Cibona, HR, ACI Marina, Jadrolinija, GNK Dinamo, Startas, Podravka i Zagreb.</p></figcaption>
+          <a href="assets/clothes_streetwear_1.png"><img src="assets/clothes_streetwear_1.png" width="1600" height="1728" loading="lazy" decoding="async" alt="Streetwear 1: Arena Centar, Croata, Ožujsko, INA, Karlovačko, Osijek, Vatreni, Rimac Nevera, Cockta, KK Split, Cibona, HR, ACI Marina, Jadrolinija, GNK Dinamo, Startas, Podravka and Zagreb."></a>
+          <figcaption class="gcap"><span class="gtag">Clothing</span><b>Streetwear 1</b><p>Arena Centar, Croata, Ožujsko, INA, Karlovačko, Osijek, Vatreni, Rimac Nevera, Cockta, KK Split, Cibona, HR, ACI Marina, Jadrolinija, GNK Dinamo, Startas, Podravka and Zagreb.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/roads_karlovac.png"><img src="assets/roads_karlovac.png" width="1024" height="1024" loading="lazy" decoding="async" alt="Zidna ploča GRAD KARLOVAC 1579 s grbom i fotografijom Karlovca."></a>
-          <figcaption class="gcap"><span class="gtag">Ceste</span><b>GRAD KARLOVAC · 1579</b><p>Zidna ploča s grbom i fotografijom Karlovca.</p></figcaption>
+          <a href="assets/roads_karlovac.png"><img src="assets/roads_karlovac.png" width="1024" height="1024" loading="lazy" decoding="async" alt="Wall plaque GRAD KARLOVAC 1579 with coat of arms and a photo of Karlovac."></a>
+          <figcaption class="gcap"><span class="gtag">Roads</span><b>GRAD KARLOVAC · 1579</b><p>Wall plaque with the coat of arms and a photo of Karlovac.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/map.png"><img src="assets/map.png" width="924" height="2000" loading="lazy" decoding="async" alt="Koncept karta: županijske ploče Varaždinska, Zadarska, Primorsko-goranska, Splitsko-dalmatinska i Dubrovačko-neretvanska, gradovi od Zagreba do Dubrovnika, otoci i autoceste A1–A11."></a>
-          <figcaption class="gcap"><span class="gtag">Karta</span><b>Hrvatska u Leonidi</b><p>Županijske ploče nose stvarne hrvatske županije (Varaždinska, Zadarska, Primorsko-goranska, Splitsko-dalmatinska, Dubrovačko-neretvanska); u modu svih 16 županijskih oznaka nosi stvarne županije (13 županija i Grad Zagreb) — gradovi od Zagreba do Dubrovnika, otoci i autoceste A1–A11.</p></figcaption>
+          <a href="assets/map.png"><img src="assets/map.png" width="924" height="2000" loading="lazy" decoding="async" alt="Concept map: county plates Varaždinska, Zadarska, Primorsko-goranska, Splitsko-dalmatinska and Dubrovačko-neretvanska, cities from Zagreb to Dubrovnik, islands and highways A1–A11."></a>
+          <figcaption class="gcap"><span class="gtag">Map</span><b>Croatia in Leonida</b><p>The county plates carry real Croatian counties (Varaždinska, Zadarska, Primorsko-goranska, Splitsko-dalmatinska, Dubrovačko-neretvanska); in the mod all 16 county label slots carry real counties (13 counties and the City of Zagreb) — cities from Zagreb to Dubrovnik, islands and highways A1–A11.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/billboards_3.png"><img src="assets/billboards_3.png" width="1920" height="1750" loading="lazy" decoding="async" alt="Glavni billboardi 3: MUP RH Postanite policajac, Hrvatska pošta, HTZ Zlatni rat i Dubrovnik, Dinamo, HOO, Podravka, Zvijezda, Vindija, Dukat, Porsche, Studenac, Lidl, Jamnica i Franck."></a>
-          <figcaption class="gcap"><span class="gtag">Billboardi</span><b>Glavni billboardi 3</b><p>MUP RH »Postanite policajac«, Hrvatska pošta, HTZ Zlatni rat i Dubrovnik, GNK Dinamo, HOO, Podravka, Zvijezda, Vindija, Dukat, Porsche, Studenac, Lidl, Jamnica i Franck.</p></figcaption>
+          <a href="assets/billboards_3.png"><img src="assets/billboards_3.png" width="1920" height="1750" loading="lazy" decoding="async" alt="Main billboards 3: MUP RH Postanite policajac, Hrvatska pošta, HTZ Zlatni rat and Dubrovnik, Dinamo, HOO, Podravka, Zvijezda, Vindija, Dukat, Porsche, Studenac, Lidl, Jamnica and Franck."></a>
+          <figcaption class="gcap"><span class="gtag">Billboards</span><b>Main billboards 3</b><p>MUP RH “Postanite policajac” (Become a Police Officer), Hrvatska pošta, HTZ Zlatni rat and Dubrovnik, GNK Dinamo, HOO, Podravka, Zvijezda, Vindija, Dukat, Porsche, Studenac, Lidl, Jamnica and Franck.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/storefronts_3.png"><img src="assets/storefronts_3.png" width="1720" height="930" loading="lazy" decoding="async" alt="Izlozi 3: Müller Dobrodošli, Hervis i Sport Vision, Hervis, Studenac uzorak, Kraš Slatki trenutak, pepco, Harvey Norman, HNS ploča, nama i Tommy."></a>
-          <figcaption class="gcap"><span class="gtag">Izlozi</span><b>Izlozi 3 — Müller, Kraš, Studenac</b><p>Müller »Dobrodošli«, Hervis i Sport Vision, Kraš »Slatki trenutak«, pepco, Harvey Norman, nama, Tommy te HNS-ova crvena ploča.</p></figcaption>
+          <a href="assets/storefronts_3.png"><img src="assets/storefronts_3.png" width="1720" height="930" loading="lazy" decoding="async" alt="Storefronts 3: Müller Dobrodošli, Hervis and Sport Vision, Hervis, Studenac pattern, Kraš Slatki trenutak, pepco, Harvey Norman, HNS board, nama and Tommy."></a>
+          <figcaption class="gcap"><span class="gtag">Storefronts</span><b>Storefronts 3 — Müller, Kraš, Studenac</b><p>Müller “Dobrodošli” (Welcome), Hervis and Sport Vision, Kraš “Slatki trenutak” (A Sweet Moment), pepco, Harvey Norman, nama, Tommy and the red HNS board.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/brands_3.png"><img src="assets/brands_3.png" width="1760" height="1300" loading="lazy" decoding="async" alt="Brendovi 3: Agram Banka, Konzum, Lidl, Plodine, Kaufland, SPAR, Tommy, dm, nama, emmezeta, Lesnina, Cockta, Jamnica, Cedevita, Ožujsko i Karlovačko."></a>
-          <figcaption class="gcap"><span class="gtag">Brendovi</span><b>Brendovi 3 — trgovine i pića</b><p>Agram Banka, Konzum, Lidl, Plodine, Kaufland, SPAR, Tommy, dm, nama, emmezeta, Lesnina, Cockta, Jamnica, Cedevita, Ožujsko i Karlovačko.</p></figcaption>
+          <a href="assets/brands_3.png"><img src="assets/brands_3.png" width="1760" height="1300" loading="lazy" decoding="async" alt="Brands 3: Agram Banka, Konzum, Lidl, Plodine, Kaufland, SPAR, Tommy, dm, nama, emmezeta, Lesnina, Cockta, Jamnica, Cedevita, Ožujsko and Karlovačko."></a>
+          <figcaption class="gcap"><span class="gtag">Brands</span><b>Brands 3 — shops and drinks</b><p>Agram Banka, Konzum, Lidl, Plodine, Kaufland, SPAR, Tommy, dm, nama, emmezeta, Lesnina, Cockta, Jamnica, Cedevita, Ožujsko and Karlovačko.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/clothes_jerseys_2.png"><img src="assets/clothes_jerseys_2.png" width="1840" height="1968" loading="lazy" decoding="async" alt="Dresovi 2: KK Split, Dinamo, Kukoč, Cibona, Vatreni, Hrvatska, Osijek, Hajduk, Split, Croatia, košarkaški dresovi i šahovnica."></a>
-          <figcaption class="gcap"><span class="gtag">Odjeća</span><b>Dresovi 2</b><p>KK Split, Dinamo, Kukoč, Cibona, Vatreni, Hrvatska, Osijek, Hajduk, Split, Croatia, košarkaški dresovi i šahovnica.</p></figcaption>
+          <a href="assets/clothes_jerseys_2.png"><img src="assets/clothes_jerseys_2.png" width="1840" height="1968" loading="lazy" decoding="async" alt="Jerseys 2: KK Split, Dinamo, Kukoč, Cibona, Vatreni, Hrvatska, Osijek, Hajduk, Split, Croatia, basketball jerseys and the checkerboard."></a>
+          <figcaption class="gcap"><span class="gtag">Clothing</span><b>Jerseys 2</b><p>KK Split, Dinamo, Kukoč, Cibona, Vatreni, Hrvatska, Osijek, Hajduk, Split, Croatia, basketball jerseys and the checkerboard.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/roads_audit_1.png"><img src="assets/roads_audit_1.png" width="1520" height="940" loading="lazy" decoding="async" alt="Ceste — usporedba 1: RFO atlas autocesta naspram hrvatskog obrisa, SunPass naspram AUTOCESTA logo naplate, brojevi cesta i Clewiston naspram Vinkovaca."></a>
-          <figcaption class="gcap"><span class="gtag">Ceste</span><b>Ceste 1 — RFO → RCO</b><p>RFO autocestovni atlas → hrvatski obris, SunPass → AUTOCESTA logo naplate, brojevi cesta i Clewiston → »Dobro došli u Vinkovce« (»Najslađi grad Hrvatske«).</p></figcaption>
+          <a href="assets/roads_audit_1.png"><img src="assets/roads_audit_1.png" width="1520" height="940" loading="lazy" decoding="async" alt="Roads — comparison 1: RFO highway atlas versus Croatian outline, SunPass versus AUTOCESTA toll logo, road numbers and Clewiston versus Vinkovci."></a>
+          <figcaption class="gcap"><span class="gtag">Roads</span><b>Roads 1 — RFO → RCO</b><p>RFO highway atlas → Croatian outline, SunPass → AUTOCESTA toll logo, road numbers and Clewiston → “Dobro došli u Vinkovce” (“Welcome to Vinkovci”, “The Sweetest Town in Croatia”).</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/phone_wallpapers.png"><img src="assets/phone_wallpapers.png" width="1552" height="1052" loading="lazy" decoding="async" alt="Dvanaest pozadina za telefon: Jadransko more, Zlatni rat, Hvar, Krčki most, Zadar Pozdrav Suncu, Splitska Riva, Dubrovnik, Rijeka Korzo, Korčula, Hvar, Vis i Mljet."></a>
-          <figcaption class="gcap"><span class="gtag">Telefon</span><b>Pozadine za telefon</b><p>12 pozadina: Jadransko more, Zlatni rat, Hvar, Krčki most, Zadar »Pozdrav Suncu«, Splitska Riva, Dubrovnik, Rijeka, Korčula, Hvar, Vis i Mljet (8 Real Apps + 4 iPhone 18).</p></figcaption>
+          <a href="assets/phone_wallpapers.png"><img src="assets/phone_wallpapers.png" width="1552" height="1052" loading="lazy" decoding="async" alt="Twelve phone wallpapers: Adriatic Sea, Zlatni rat, Hvar, Krk Bridge, Zadar Greeting to the Sun, Split Riva, Dubrovnik, Rijeka Korzo, Korčula, Hvar, Vis and Mljet."></a>
+          <figcaption class="gcap"><span class="gtag">Phone</span><b>Phone wallpapers</b><p>12 wallpapers: Adriatic Sea, Zlatni rat, Hvar, Krk Bridge, Zadar “Pozdrav Suncu” (Greeting to the Sun), Split Riva, Dubrovnik, Rijeka, Korčula, Hvar, Vis and Mljet (8 Real Apps + 4 iPhone 18).</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/billboards_custom_1.png"><img src="assets/billboards_custom_1.png" width="1920" height="1720" loading="lazy" decoding="async" alt="Plakati po mjeri: Ljekarna, Kraš, HNS, Ledo, Croatia osiguranje, HŽPP, Gavrilović, Cedevita, Autodrom Grobnik, Ožujsko, INA i HTZ Hvar."></a>
-          <figcaption class="gcap"><span class="gtag">Billboardi</span><b>Plakati i oglasi po mjeri</b><p>Kvadratni i ulični formati: Ljekarna, Kraš, HNS, Ledo, Croatia osiguranje, HŽPP, Gavrilović, Cedevita, Autodrom Grobnik, Ožujsko, INA i HTZ Hvar.</p></figcaption>
+          <a href="assets/billboards_custom_1.png"><img src="assets/billboards_custom_1.png" width="1920" height="1720" loading="lazy" decoding="async" alt="Custom posters: Ljekarna, Kraš, HNS, Ledo, Croatia osiguranje, HŽPP, Gavrilović, Cedevita, Autodrom Grobnik, Ožujsko, INA and HTZ Hvar."></a>
+          <figcaption class="gcap"><span class="gtag">Billboards</span><b>Custom posters and ads</b><p>Square and street formats: Ljekarna, Kraš, HNS, Ledo, Croatia osiguranje, HŽPP, Gavrilović, Cedevita, Autodrom Grobnik, Ožujsko, INA and HTZ Hvar.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/storefronts_4.png"><img src="assets/storefronts_4.png" width="1720" height="930" loading="lazy" decoding="async" alt="Izlozi 4: Studenac, Sport Vision, Lesnina, Konzum radno vrijeme, Müller, adidas, H&M, Franck, Tommy, Zara, SPAR i mješoviti kolaž."></a>
-          <figcaption class="gcap"><span class="gtag">Izlozi</span><b>Izlozi 4 — sport i namještaj</b><p>Studenac, Sport Vision, Lesnina, Konzumovo radno vrijeme, Müller, adidas, H&amp;M, Franck, Tommy, Zara i SPAR.</p></figcaption>
+          <a href="assets/storefronts_4.png"><img src="assets/storefronts_4.png" width="1720" height="930" loading="lazy" decoding="async" alt="Storefronts 4: Studenac, Sport Vision, Lesnina, Konzum opening hours, Müller, adidas, H&amp;M, Franck, Tommy, Zara, SPAR and a mixed collage."></a>
+          <figcaption class="gcap"><span class="gtag">Storefronts</span><b>Storefronts 4 — sport and furniture</b><p>Studenac, Sport Vision, Lesnina, Konzum opening hours, Müller, adidas, H&amp;M, Franck, Tommy, Zara and SPAR.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/brands_4.png"><img src="assets/brands_4.png" width="1760" height="1300" loading="lazy" decoding="async" alt="Brendovi 4: Vindija, Badel 1862, Podravka, Vegeta, Zvijezda, Kraš, Hrvatska pošta, HEP, Hrvatski Telekom, A1, Croatia Airlines, HŽ Putnički prijevoz, ZET i Luka Rijeka."></a>
-          <figcaption class="gcap"><span class="gtag">Brendovi</span><b>Brendovi 4 — hrana, pošta, energija</b><p>Vindija, Badel 1862, Podravka, Vegeta, Zvijezda, Kraš, Hrvatska pošta, HEP, Hrvatski Telekom, A1, Croatia Airlines, HŽ Putnički prijevoz, ZET i Luka Rijeka.</p></figcaption>
+          <a href="assets/brands_4.png"><img src="assets/brands_4.png" width="1760" height="1300" loading="lazy" decoding="async" alt="Brands 4: Vindija, Badel 1862, Podravka, Vegeta, Zvijezda, Kraš, Hrvatska pošta, HEP, Hrvatski Telekom, A1, Croatia Airlines, HŽ Putnički prijevoz, ZET and Luka Rijeka."></a>
+          <figcaption class="gcap"><span class="gtag">Brands</span><b>Brands 4 — food, post, energy</b><p>Vindija, Badel 1862, Podravka, Vegeta, Zvijezda, Kraš, Hrvatska pošta, HEP, Hrvatski Telekom, A1, Croatia Airlines, HŽ Putnički prijevoz, ZET and Luka Rijeka.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/clothes_streetwear_2.png"><img src="assets/clothes_streetwear_2.png" width="1600" height="864" loading="lazy" decoding="async" alt="Streetwear 2: Osijek, Cedevita, Cibona, Arena Centar, Split, Rijeka, Croata, Konzum, Rimac, Kraš, Borovo Vukovar 1931, Vatreni, Badel 1862 i šahovnica."></a>
-          <figcaption class="gcap"><span class="gtag">Odjeća</span><b>Streetwear 2</b><p>Osijek, Cedevita, Cibona, Arena Centar, Split, Rijeka, Croata, Konzum, Rimac, Kraš, Borovo Vukovar 1931, Vatreni, Badel 1862 i šahovnica.</p></figcaption>
+          <a href="assets/clothes_streetwear_2.png"><img src="assets/clothes_streetwear_2.png" width="1600" height="864" loading="lazy" decoding="async" alt="Streetwear 2: Osijek, Cedevita, Cibona, Arena Centar, Split, Rijeka, Croata, Konzum, Rimac, Kraš, Borovo Vukovar 1931, Vatreni, Badel 1862 and the checkerboard."></a>
+          <figcaption class="gcap"><span class="gtag">Clothing</span><b>Streetwear 2</b><p>Osijek, Cedevita, Cibona, Arena Centar, Split, Rijeka, Croata, Konzum, Rimac, Kraš, Borovo Vukovar 1931, Vatreni, Badel 1862 and the checkerboard.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/roads_vinkovci.png"><img src="assets/roads_vinkovci.png" width="1024" height="512" loading="lazy" decoding="async" alt="Znak dobrodošlice: Dobro došli u Vinkovce — Najslađi grad Hrvatske."></a>
-          <figcaption class="gcap"><span class="gtag">Ceste</span><b>Dobro došli u Vinkovce</b><p>»Dobro došli u Vinkovce — Najslađi grad Hrvatske«.</p></figcaption>
+          <a href="assets/roads_vinkovci.png"><img src="assets/roads_vinkovci.png" width="1024" height="512" loading="lazy" decoding="async" alt="Welcome sign: Dobro došli u Vinkovce — Najslađi grad Hrvatske (Welcome to Vinkovci — The Sweetest Town in Croatia)."></a>
+          <figcaption class="gcap"><span class="gtag">Roads</span><b>Dobro došli u Vinkovce</b><p>“Dobro došli u Vinkovce — Najslađi grad Hrvatske” (“Welcome to Vinkovci — The Sweetest Town in Croatia”).</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/billboards_4.png"><img src="assets/billboards_4.png" width="1920" height="1050" loading="lazy" decoding="async" alt="Glavni billboardi 4: Hrvatski Crveni križ, Erste banka, HRT, premium automobili Audi, Porsche, Volvo, Volkswagen, auto salon Kia, Ford, Peugeot, Opel, Tommy i Končar."></a>
-          <figcaption class="gcap"><span class="gtag">Billboardi</span><b>Glavni billboardi 4</b><p>Hrvatski Crveni križ, Erste banka, HRT, premium automobili (Audi, Porsche, Volvo, VW), auto salon (Kia, Ford, Peugeot, Opel), Tommy i Končar.</p></figcaption>
+          <a href="assets/billboards_4.png"><img src="assets/billboards_4.png" width="1920" height="1050" loading="lazy" decoding="async" alt="Main billboards 4: Croatian Red Cross, Erste banka, HRT, premium cars Audi, Porsche, Volvo, Volkswagen, car dealership Kia, Ford, Peugeot, Opel, Tommy and Končar."></a>
+          <figcaption class="gcap"><span class="gtag">Billboards</span><b>Main billboards 4</b><p>Croatian Red Cross, Erste banka, HRT, premium cars (Audi, Porsche, Volvo, VW), car dealership (Kia, Ford, Peugeot, Opel), Tommy and Končar.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/storefronts_5.png"><img src="assets/storefronts_5.png" width="1720" height="930" loading="lazy" decoding="async" alt="Izlozi 5: Zara i H&M, Lesnina, kolaž pića Ožujsko, Karlovačko, Cockta, Jamnica, Cedevita i Ledo, Hervis, pepco, A1, Ledo, Müller, Harvey Norman, dm i Studenac."></a>
-          <figcaption class="gcap"><span class="gtag">Izlozi</span><b>Izlozi 5 — hrana i piće</b><p>Zara i H&amp;M, Lesnina, kolaž pića (Ožujsko, Karlovačko, Cockta, Jamnica, Cedevita, Ledo), Hervis, pepco, A1, Ledo, Müller, Harvey Norman, dm i Studenac.</p></figcaption>
+          <a href="assets/storefronts_5.png"><img src="assets/storefronts_5.png" width="1720" height="930" loading="lazy" decoding="async" alt="Storefronts 5: Zara and H&amp;M, Lesnina, drinks collage Ožujsko, Karlovačko, Cockta, Jamnica, Cedevita and Ledo, Hervis, pepco, A1, Ledo, Müller, Harvey Norman, dm and Studenac."></a>
+          <figcaption class="gcap"><span class="gtag">Storefronts</span><b>Storefronts 5 — food and drink</b><p>Zara and H&amp;M, Lesnina, drinks collage (Ožujsko, Karlovačko, Cockta, Jamnica, Cedevita, Ledo), Hervis, pepco, A1, Ledo, Müller, Harvey Norman, dm and Studenac.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/roads_opatija.png"><img src="assets/roads_opatija.png" width="1024" height="1024" loading="lazy" decoding="async" alt="Opatijski mural dobrodošlice s grbom Grada Opatije i palmom."></a>
-          <figcaption class="gcap"><span class="gtag">Ceste</span><b>Opatija</b><p>Mural »Opatija — dobro došli u našu Opatiju!« s grbom Grada Opatije i palmom.</p></figcaption>
+          <a href="assets/roads_opatija.png"><img src="assets/roads_opatija.png" width="1024" height="1024" loading="lazy" decoding="async" alt="Opatija welcome mural with the City of Opatija coat of arms and a palm tree."></a>
+          <figcaption class="gcap"><span class="gtag">Roads</span><b>Opatija</b><p>Mural “Opatija — dobro došli u našu Opatiju!” (“Opatija — welcome to our Opatija!”) with the City of Opatija coat of arms and a palm tree.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/billboards_custom_2.png"><img src="assets/billboards_custom_2.png" width="1920" height="430" loading="lazy" decoding="async" alt="Manji znakovi i okviri: Tisak, Viro, HEP i Alma Quattro."></a>
-          <figcaption class="gcap"><span class="gtag">Billboardi</span><b>Manji znakovi i okviri</b><p>Tisak, Viro, HEP i Alma Quattro — četiri manja formata za ulične i okvirne pozicije.</p></figcaption>
+          <a href="assets/billboards_custom_2.png"><img src="assets/billboards_custom_2.png" width="1920" height="430" loading="lazy" decoding="async" alt="Smaller signs and frames: Tisak, Viro, HEP and Alma Quattro."></a>
+          <figcaption class="gcap"><span class="gtag">Billboards</span><b>Smaller signs and frames</b><p>Tisak, Viro, HEP and Alma Quattro — four smaller formats for street and framed positions.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/storefronts_7.png"><img src="assets/storefronts_7.png" width="1720" height="930" loading="lazy" decoding="async" alt="Izlozi 7: Hervis, Rimac Hrvatska budućnost, H&M sniženja, mix logotipa, Müller, Sport Vision, Tommy, emmezeta, sportski par, Hervis i Zara Nova kolekcija."></a>
-          <figcaption class="gcap"><span class="gtag">Izlozi</span><b>Izlozi 7 — Hervis, Rimac, Tommy</b><p>Hervis, Rimac »Hrvatska budućnost«, H&amp;M sniženja, mix logotipa, Müller, Sport Vision, Tommy, emmezeta, Zara i sportski par.</p></figcaption>
+          <a href="assets/storefronts_7.png"><img src="assets/storefronts_7.png" width="1720" height="930" loading="lazy" decoding="async" alt="Storefronts 7: Hervis, Rimac Hrvatska budućnost, H&amp;M sale, logo mix, Müller, Sport Vision, Tommy, emmezeta, sports pair, Hervis and Zara New Collection."></a>
+          <figcaption class="gcap"><span class="gtag">Storefronts</span><b>Storefronts 7 — Hervis, Rimac, Tommy</b><p>Hervis, Rimac “Hrvatska budućnost” (Croatian Future), H&amp;M sale, logo mix, Müller, Sport Vision, Tommy, emmezeta, Zara and a sports pair.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/roads_osijek.png"><img src="assets/roads_osijek.png" width="1024" height="1024" loading="lazy" decoding="async" alt="Zlatni pečat Grada Osijeka, Osječko-baranjske županije."></a>
-          <figcaption class="gcap"><span class="gtag">Ceste</span><b>GRAD OSIJEK</b><p>Zlatni pečat Grada Osijeka, Osječko-baranjske županije.</p></figcaption>
+          <a href="assets/roads_osijek.png"><img src="assets/roads_osijek.png" width="1024" height="1024" loading="lazy" decoding="async" alt="Golden seal of the City of Osijek, Osječko-baranjska County."></a>
+          <figcaption class="gcap"><span class="gtag">Roads</span><b>GRAD OSIJEK</b><p>Golden seal of the City of Osijek, Osječko-baranjska County.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/billboards_far.png"><img src="assets/billboards_far.png" width="1920" height="750" loading="lazy" decoding="async" alt="Billboardi iz daljine: 40 pojednostavljenih LOD verzija glavnih billboarda."></a>
-          <figcaption class="gcap"><span class="gtag">Billboardi</span><b>Billboardi iz daljine (LOD)</b><p>40 pojednostavljenih LOD verzija glavnih billboarda za velike udaljenosti.</p></figcaption>
+          <a href="assets/billboards_far.png"><img src="assets/billboards_far.png" width="1920" height="750" loading="lazy" decoding="async" alt="Distant billboards: 40 simplified LOD versions of the main billboards."></a>
+          <figcaption class="gcap"><span class="gtag">Billboards</span><b>Distant billboards (LOD)</b><p>40 simplified LOD versions of the main billboards for long distances.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/storefronts_8.png"><img src="assets/storefronts_8.png" width="1720" height="930" loading="lazy" decoding="async" alt="Izlozi 8: hrvatski pleter, A1, nama, Cockta, Rimac, Zara, Dinamo Navijaj za Dinamo, PEPCO, mix logotipa, Sport Vision, H&M sniženja i pleter."></a>
-          <figcaption class="gcap"><span class="gtag">Izlozi</span><b>Izlozi 8 — pleter i navijači</b><p>Hrvatski pleter, A1, nama, Cockta, Rimac, Zara, Dinamo »Navijaj za Dinamo«, PEPCO, mix logotipa, Sport Vision i H&amp;M.</p></figcaption>
+          <a href="assets/storefronts_8.png"><img src="assets/storefronts_8.png" width="1720" height="930" loading="lazy" decoding="async" alt="Storefronts 8: Croatian pleter, A1, nama, Cockta, Rimac, Zara, Dinamo Navijaj za Dinamo, PEPCO, logo mix, Sport Vision, H&amp;M sale and pleter."></a>
+          <figcaption class="gcap"><span class="gtag">Storefronts</span><b>Storefronts 8 — pleter and fans</b><p>Croatian pleter, A1, nama, Cockta, Rimac, Zara, Dinamo “Navijaj za Dinamo” (Cheer for Dinamo), PEPCO, logo mix, Sport Vision and H&amp;M.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/roads_plitvice.png"><img src="assets/roads_plitvice.png" width="512" height="256" loading="lazy" decoding="async" alt="Info znak Plitvička jezera — dobro došli, info centar."></a>
-          <figcaption class="gcap"><span class="gtag">Ceste</span><b>Plitvička jezera</b><p>Info znak »Plitvička jezera — dobro došli, info centar«.</p></figcaption>
+          <a href="assets/roads_plitvice.png"><img src="assets/roads_plitvice.png" width="512" height="256" loading="lazy" decoding="async" alt="Info sign Plitvička jezera — welcome, info centre."></a>
+          <figcaption class="gcap"><span class="gtag">Roads</span><b>Plitvice Lakes</b><p>Info sign “Plitvička jezera — dobro došli, info centar” (“Plitvice Lakes — welcome, info centre”).</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/clothes_shoes.png"><img src="assets/clothes_shoes.png" width="1560" height="276" loading="lazy" decoding="async" alt="Šest modela tenisica: Startas, šahovnica, Borovo i hrvatske boje."></a>
-          <figcaption class="gcap"><span class="gtag">Odjeća</span><b>Tenisice</b><p>Šest modela tenisica: Startas, šahovnica, Borovo i hrvatske boje.</p></figcaption>
+          <a href="assets/clothes_shoes.png"><img src="assets/clothes_shoes.png" width="1560" height="276" loading="lazy" decoding="async" alt="Six sneaker models: Startas, checkerboard, Borovo and Croatian colours."></a>
+          <figcaption class="gcap"><span class="gtag">Clothing</span><b>Sneakers</b><p>Six sneaker models: Startas, checkerboard, Borovo and Croatian colours.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/storefronts_6.png"><img src="assets/storefronts_6.png" width="1720" height="930" loading="lazy" decoding="async" alt="Izlozi 6: Kraš, hrvatska zastava s pleterom, dm, Plodine, H&M, kolaž banaka ZABA, PBZ, OTP, Raiffeisen, HPB i Addiko, Konzumov uzorak, nama, Tommy, Hervis i Studenac."></a>
-          <figcaption class="gcap"><span class="gtag">Izlozi</span><b>Izlozi 6 — banke i brendovi</b><p>Kraš, hrvatska zastava s pleterom, dm, Plodine, H&amp;M, kolaž banaka (ZABA, PBZ, OTP, Raiffeisen, HPB, Addiko), Konzumov uzorak, nama, Tommy, Hervis i Studenac.</p></figcaption>
+          <a href="assets/storefronts_6.png"><img src="assets/storefronts_6.png" width="1720" height="930" loading="lazy" decoding="async" alt="Storefronts 6: Kraš, Croatian flag with pleter, dm, Plodine, H&amp;M, bank collage ZABA, PBZ, OTP, Raiffeisen, HPB and Addiko, Konzum pattern, nama, Tommy, Hervis and Studenac."></a>
+          <figcaption class="gcap"><span class="gtag">Storefronts</span><b>Storefronts 6 — banks and brands</b><p>Kraš, Croatian flag with pleter, dm, Plodine, H&amp;M, bank collage (ZABA, PBZ, OTP, Raiffeisen, HPB, Addiko), Konzum pattern, nama, Tommy, Hervis and Studenac.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/roads_audit_3.png"><img src="assets/roads_audit_3.png" width="1520" height="940" loading="lazy" decoding="async" alt="Ceste — usporedba 3: RFO znakovi Pahokee, Ocala i Key Largo naspram RCO murala Požega, pečata GRAD OSIJEK, pokrovitelja Korčule i info znaka Plitvička jezera."></a>
-          <figcaption class="gcap"><span class="gtag">Ceste</span><b>Ceste 3 — Požega, Osijek, Korčula</b><p>RFO Pahokee, Ocala i Key Largo → RCO mural Požega, pečat GRAD OSIJEK, pokrovitelji Korčule i info znak Plitvička jezera.</p></figcaption>
+          <a href="assets/roads_audit_3.png"><img src="assets/roads_audit_3.png" width="1520" height="940" loading="lazy" decoding="async" alt="Roads — comparison 3: RFO Pahokee, Ocala and Key Largo signs versus RCO Požega mural, GRAD OSIJEK seal, Korčula sponsors and Plitvička jezera info sign."></a>
+          <figcaption class="gcap"><span class="gtag">Roads</span><b>Roads 3 — Požega, Osijek, Korčula</b><p>RFO Pahokee, Ocala and Key Largo → RCO Požega mural, GRAD OSIJEK seal, Korčula sponsors and Plitvička jezera info sign.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/storefronts_9.png"><img src="assets/storefronts_9.png" width="1720" height="930" loading="lazy" decoding="async" alt="Izlozi 9: kolaži medija i telekoma HRT, Nova TV, RTL, Telemach, A1, Tisak, HEP i Hrvatska pošta, Jadrolinija, Audi, Kraš, Zara, Tisak, Tommy i Konzum."></a>
-          <figcaption class="gcap"><span class="gtag">Izlozi</span><b>Izlozi 9 — mediji, telekom i auto</b><p>Kolaži medija i telekoma (HRT, Nova TV, RTL, Telemach, A1, Tisak, HEP, Hrvatska pošta), Jadrolinija, Audi, Kraš, Zara, Tisak, Tommy, Konzum i mix logotipa.</p></figcaption>
+          <a href="assets/storefronts_9.png"><img src="assets/storefronts_9.png" width="1720" height="930" loading="lazy" decoding="async" alt="Storefronts 9: media and telecom collages HRT, Nova TV, RTL, Telemach, A1, Tisak, HEP and Hrvatska pošta, Jadrolinija, Audi, Kraš, Zara, Tisak, Tommy and Konzum."></a>
+          <figcaption class="gcap"><span class="gtag">Storefronts</span><b>Storefronts 9 — media, telecom and cars</b><p>Media and telecom collages (HRT, Nova TV, RTL, Telemach, A1, Tisak, HEP, Hrvatska pošta), Jadrolinija, Audi, Kraš, Zara, Tisak, Tommy, Konzum and logo mix.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/roads_jadranska.png"><img src="assets/roads_jadranska.png" width="512" height="256" loading="lazy" decoding="async" alt="Plavi znak Split / Riva — Hrvatska, Jadranska magistrala."></a>
-          <figcaption class="gcap"><span class="gtag">Ceste</span><b>Jadranska magistrala</b><p>Plavi znak »Split / Riva · Hrvatska — Jadranska magistrala«.</p></figcaption>
+          <a href="assets/roads_jadranska.png"><img src="assets/roads_jadranska.png" width="512" height="256" loading="lazy" decoding="async" alt="Blue sign Split / Riva — Hrvatska, Jadranska magistrala (Adriatic Highway)."></a>
+          <figcaption class="gcap"><span class="gtag">Roads</span><b>Adriatic Highway (Jadranska magistrala)</b><p>Blue sign “Split / Riva · Hrvatska — Jadranska magistrala”.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/roads_audit_4.png"><img src="assets/roads_audit_4.png" width="1520" height="940" loading="lazy" decoding="async" alt="Ceste — usporedba 4: RFO Miami Riverwalk i Miami Parking naspram RCO znaka Jadranske magistrale, Split Parkinga i njegovih LOD-ova."></a>
-          <figcaption class="gcap"><span class="gtag">Ceste</span><b>Ceste 4 — Jadranska magistrala i Split Parking</b><p>RFO Miami Riverwalk i Miami Parking → RCO znak Jadranske magistrale, Split Parking i njegovi LOD-ovi.</p></figcaption>
+          <a href="assets/roads_audit_4.png"><img src="assets/roads_audit_4.png" width="1520" height="940" loading="lazy" decoding="async" alt="Roads — comparison 4: RFO Miami Riverwalk and Miami Parking versus RCO Jadranska magistrala sign, Split Parking and its LODs."></a>
+          <figcaption class="gcap"><span class="gtag">Roads</span><b>Roads 4 — Adriatic Highway and Split Parking</b><p>RFO Miami Riverwalk and Miami Parking → RCO Jadranska magistrala sign, Split Parking and its LODs.</p></figcaption>
         </figure>
 
         <figure class="gitem">
-          <a href="assets/roads_split_parking.png"><img src="assets/roads_split_parking.png" width="512" height="512" loading="lazy" decoding="async" alt="Kružni znak Split Parking — Grad Split s bijelim P na plavom i žutom polju."></a>
-          <figcaption class="gcap"><span class="gtag">Ceste</span><b>Split Parking</b><p>Kružni znak »Split Parking — Grad Split« s bijelim P na plavom i žutom polju.</p></figcaption>
+          <a href="assets/roads_split_parking.png"><img src="assets/roads_split_parking.png" width="512" height="512" loading="lazy" decoding="async" alt="Round Split Parking sign — Grad Split with a white P on blue and yellow fields."></a>
+          <figcaption class="gcap"><span class="gtag">Roads</span><b>Split Parking</b><p>Round “Split Parking — Grad Split” sign with a white P on blue and yellow fields.</p></figcaption>
         </figure>
 
       </div>
     </div>
   </section>
 
-  <!-- ================= INSTALACIJA ================= -->
+  <!-- ================= INSTALL ================= -->
   <section class="sec alt" id="instalacija">
     <div class="wrap">
       <div class="sechead">
-        <p class="kicker"><span class="no">04</span> Kako instalirati <span class="en">How to install</span></p>
-        <h2>Instaliraj u <em>četiri koraka.</em></h2>
-        <p class="sub">Jedan dvoklik, jedan manifest i nula diranih arhiva igre. Postupak je isti za svježu instalaciju i za nadogradnju.</p>
+        <p class="kicker"><span class="no">04</span> How to install <span class="en">Kako instalirati</span></p>
+        <h2>Install in <em>four steps.</em></h2>
+        <p class="sub">One double-click, one manifest and zero game archives touched. The procedure is the same for a fresh install and for an upgrade.</p>
       </div>
 
       <div class="instgrid">
         <div>
           <ol class="steps">
-            <li><b>Zatvori igru.</b> Instalater staje ako je pokrenut bilo koji podržani proces igre (Suspect Native, VODKA, Tequila, larp…).</li>
-            <li><b>Raspakiraj</b> release zip <code>Real-Croatia-Overhaul-v0.1.zip</code> bilo gdje.</li>
-            <li><b>Pokreni <code>Install.cmd</code></b> — dvoklikom ili iz terminala:
+            <li><b>Close the game.</b> The installer stops if any supported game process is running (Suspect Native, VODKA, Tequila, larp…).</li>
+            <li><b>Unpack</b> the release zip <code>Real-Croatia-Overhaul-v0.1.zip</code> anywhere.</li>
+            <li><b>Run <code>Install.cmd</code></b> — by double-clicking it or from a terminal:
               <ul>
-                <li>zadana mapa <code>E:\suspect\native</code>: <code>Install.cmd</code></li>
-                <li>druga VISE mapa: <code>Install.cmd "D:\putanja\do\native"</code> ili <code>powershell -ExecutionPolicy Bypass -File Install.ps1 -Target "D:\putanja\do\native"</code></li>
+                <li>default folder <code>E:\suspect\native</code>: <code>Install.cmd</code></li>
+                <li>another VISE folder: <code>Install.cmd "D:\path\to\native"</code> or <code>powershell -ExecutionPolicy Bypass -File Install.ps1 -Target "D:\path\to\native"</code></li>
               </ul>
-              Instalater provjeri je li <code>vise_core.dll</code> u mapi, ne dopušta rad dok je igra otvorena, a zatim pita <b>Install [I] ili Uninstall [U]</b> (Enter = Install).</li>
-            <li><b>Odaberi I i pokreni igru</b> kao inače (VODKA, Suspect Native ili svoj launcher). Ako je instaliran RFO, instalater prije kopiranja isključuje RFO datoteke koje se sukobljavaju. <kbd>F9</kbd> u igri postavlja sljedeću opcionalnu 3D znamenitost.</li>
+              The installer checks that <code>vise_core.dll</code> is in the folder, refuses to run while the game is open, then asks <b>Install [I] or Uninstall [U]</b> (Enter = Install).</li>
+            <li><b>Choose I and launch the game</b> as usual (VODKA, Suspect Native or your own launcher). If RFO is installed, the installer disables conflicting RFO files before copying. <kbd>F9</kbd> in game places the next optional 3D landmark.</li>
           </ol>
-          <p class="small">Instalater kopira četiri skripte (<code>scripts\real_croatia.luau</code>, <code>scripts\real_croatia_landmarks.luau</code>, <code>scripts\lib\real_croatia_places.luau</code>, <code>scripts\lib\user_real_croatia.luau</code>), 12 mapa s 1.070 tekstura, četiri addona (<code>.zdr</code> + <code>.ztyp</code>), README i CREDITS za referencu te manifest <code>real_croatia_install.json</code>. Ne dira <code>.rpf</code>/<code>.ttpf</code> arhive, saveove ni druge modove. Ako se imena ne promijene odmah, pričekaj nekoliko sekundi nakon učitavanja svijeta i provjeri <code>vise.log</code> (<code>[RealCroatia]</code>).</p>
+          <p class="small">The installer copies four scripts (<code>scripts\real_croatia.luau</code>, <code>scripts\real_croatia_landmarks.luau</code>, <code>scripts\lib\real_croatia_places.luau</code>, <code>scripts\lib\user_real_croatia.luau</code>), 12 folders with 1,070 textures, four add-ons (<code>.zdr</code> + <code>.ztyp</code>), README and CREDITS for reference, and the manifest <code>real_croatia_install.json</code>. It does not touch <code>.rpf</code>/<code>.ttpf</code> archives, saves or other mods. If names don't change right away, wait a few seconds after the world loads and check <code>vise.log</code> (<code>[RealCroatia]</code>).</p>
 
           <details class="tweaks">
-            <summary><span class="st">Opcionalne prilagodbe</span><small>kategorije, event, uklanjanje znamenitosti</small></summary>
+            <summary><span class="st">Optional tweaks</span><small>categories, event, removing landmarks</small></summary>
             <div class="tweakbody">
-              <p>Kategorije imena uključuješ i isključuješ u <code>scripts\lib\user_real_croatia.luau</code> (datoteka se čuva preko nadogradnji):</p>
+              <p>You can turn name categories on and off in <code>scripts\lib\user_real_croatia.luau</code> (the file is preserved across upgrades):</p>
               <pre><code>local UserCfg = {
     enabled = {
         map_descriptions = false,
@@ -780,131 +791,131 @@
     },
 }
 return UserCfg</code></pre>
-              <p>Znamenitost možeš postaviti i iz druge skripte (ili pritiskom na <kbd>F9</kbd>):</p>
+              <p>You can also place a landmark from another script (or by pressing <kbd>F9</kbd>):</p>
               <pre><code>vise.events.emit("real_croatia_landmarks:spawn", { model = "arena_pula" })
 -- modeli: arena_pula, zagreb_katedrala, dioklecijanova_palaca, sv_marko</code></pre>
-              <p>Ne želiš eksperimentalne znamenitosti? Obriši <code>mods\stream\real-croatia</code> i <code>mods\textures\real-croatia\landmarks</code> nakon instalacije (ili jednostavno ne pritišći <kbd>F9</kbd>). Isto tako možeš obrisati bilo koju mapu kategorije tekstura koja ti ne treba.</p>
+              <p>Don't want the experimental landmarks? Delete <code>mods\stream\real-croatia</code> and <code>mods\textures\real-croatia\landmarks</code> after installing (or simply don't press <kbd>F9</kbd>). You can likewise delete any texture category folder you don't need.</p>
             </div>
           </details>
 
           <details class="tweaks">
-            <summary><span class="st">Ručna instalacija (bez instalatera)</span><small>kopiraj datoteke sam</small></summary>
+            <summary><span class="st">Manual install (without the installer)</span><small>copy the files yourself</small></summary>
             <div class="tweakbody">
-              <p>Ako ne želiš pokrenuti <code>Install.cmd</code>, kopiraj datoteke iz zipa ručno u svoju VISE mapu (npr. <code>E:\suspect\native</code>):</p>
+              <p>If you'd rather not run <code>Install.cmd</code>, copy the files from the zip manually into your VISE folder (e.g. <code>E:\suspect\native</code>):</p>
               <ol>
-                <li><code>scripts\real_croatia.luau</code> i <code>scripts\real_croatia_landmarks.luau</code> → <code>&lt;target&gt;\scripts\</code></li>
-                <li><code>scripts\lib\real_croatia_places.luau</code> i <code>scripts\lib\user_real_croatia.luau</code> → <code>&lt;target&gt;\scripts\lib\</code></li>
-                <li><code>mods\textures\real-croatia\</code> → <code>&lt;target&gt;\mods\textures\real-croatia\</code> (12 mapa, 1.070 <code>.dgtex</code>)</li>
-                <li><code>mods\stream\real-croatia\</code> → <code>&lt;target&gt;\mods\stream\real-croatia\</code> (4 addona, <code>.zdr</code> + <code>.ztyp</code>)</li>
+                <li><code>scripts\real_croatia.luau</code> and <code>scripts\real_croatia_landmarks.luau</code> → <code>&lt;target&gt;\scripts\</code></li>
+                <li><code>scripts\lib\real_croatia_places.luau</code> and <code>scripts\lib\user_real_croatia.luau</code> → <code>&lt;target&gt;\scripts\lib\</code></li>
+                <li><code>mods\textures\real-croatia\</code> → <code>&lt;target&gt;\mods\textures\real-croatia\</code> (12 folders, 1,070 <code>.dgtex</code>)</li>
+                <li><code>mods\stream\real-croatia\</code> → <code>&lt;target&gt;\mods\stream\real-croatia\</code> (4 add-ons, <code>.zdr</code> + <code>.ztyp</code>)</li>
               </ol>
-              <p>Manifest nije potreban; VISE čita mape direktno. Ako je instaliran RFO, prije kopiranja ukloni ili premjesti RFO <code>.dgtex</code> datoteke s istim keyevima i <code>&lt;target&gt;\scripts\real_south_florida.luau</code> (instalater to radi automatski). Ručna deinstalacija: obriši te četiri skripte i mape <code>mods\textures\real-croatia</code> te <code>mods\stream\real-croatia</code>.</p>
+              <p>No manifest is needed; VISE reads the folders directly. If RFO is installed, remove or move RFO <code>.dgtex</code> files with the same keys and <code>&lt;target&gt;\scripts\real_south_florida.luau</code> before copying (the installer does this automatically). Manual uninstall: delete those four scripts and the folders <code>mods\textures\real-croatia</code> and <code>mods\stream\real-croatia</code>.</p>
             </div>
           </details>
         </div>
 
         <div class="instside">
           <div class="panel">
-            <h3>Preduvjeti</h3>
+            <h3>Requirements</h3>
             <ul class="req">
-              <li>GTA VI <b>1.0.2.1</b>, samo offline story mode</li>
-              <li><b>VISE 1.2.6</b> (u praksi radi od 1.2.2; RCO je građen i testiran na 1.2.6)</li>
-              <li><b>Suspect Native 3.0+</b> — testirano na <b>Suspect Native 3.3.0 + VISE 1.2.6</b></li>
-              <li>Radi na svakom launcheru s VISE-om 1.2.6 (VODKA, Tequila, larp, LMB…), ali testirana je samo kombinacija Suspect Native 3.3.0 + VISE 1.2.6</li>
-              <li><code>vise.ini</code>: tvorničke postavke VISE-a 1.2.6 su dovoljne (<code>1024</code>, <code>256</code>); čista instalacija učitala je svih 589 labela, 0 neuspjelih</li>
-              <li>~520 MB slobodnog prostora i Windows PowerShell 5.1</li>
+              <li>GTA VI <b>1.0.2.1</b>, offline story mode only</li>
+              <li><b>VISE 1.2.6</b> (in practice it works from 1.2.2; RCO was built and tested on 1.2.6)</li>
+              <li><b>Suspect Native 3.0+</b> — tested on <b>Suspect Native 3.3.0 + VISE 1.2.6</b></li>
+              <li>Works on any launcher with VISE 1.2.6 (VODKA, Tequila, larp, LMB…), but only the Suspect Native 3.3.0 + VISE 1.2.6 combination was tested</li>
+              <li><code>vise.ini</code>: VISE 1.2.6 stock settings are enough (<code>1024</code>, <code>256</code>); a clean install loaded all 589 labels with 0 failures</li>
+              <li>~520 MB free disk space and Windows PowerShell 5.1</li>
             </ul>
           </div>
 
           <div class="panel warn">
-            <h3>RFO i ostali overhaulovi</h3>
-            <p>RCO koristi iste hash-eve labela i ključeve tekstura kao Real Florida Overhaul. Ne drži oba moda uključena: imena i teksture dobiva onaj koji se zadnji učita, pa nastane mješavina američkog i hrvatskog svijeta.</p>
-            <p>RCO instalater sam isključuje RFO datoteke koje se sukobljavaju i vraća ih kad deinstaliraš RCO. Ostali modovi koji mijenjaju iste labele ili teksture sukobljavaju se na isti način; modovi u zasebnim mapama s vlastitim ključevima (npr. Vice Living) nemaju problema.</p>
+            <h3>RFO and other overhauls</h3>
+            <p>RCO uses the same label hashes and texture keys as Real Florida Overhaul. Don't run both mods at once: whichever loads last wins for names and textures, leaving a mix of the American and Croatian worlds.</p>
+            <p>The RCO installer disables conflicting RFO files on its own and restores them when you uninstall RCO. Other mods that change the same labels or textures conflict the same way; mods in separate folders with their own keys (e.g. Vice Living) have no problems.</p>
           </div>
 
           <div class="panel ok">
-            <h3>Deinstalacija</h3>
-            <p>Pokreni <code>Install.cmd</code> ponovno i odaberi <b>U</b> (ili <code>Install.ps1 -Uninstall -Target "&lt;mapa&gt;"</code>). Deinstalater pročita <code>real_croatia_install.json</code>, obriše samo datoteke i prazne mape koje je RCO stvorio i vrati RFO datoteke koje je instalater isključio. Stock GTA VI je odmah natrag.</p>
+            <h3>Uninstall</h3>
+            <p>Run <code>Install.cmd</code> again and choose <b>U</b> (or <code>Install.ps1 -Uninstall -Target "&lt;folder&gt;"</code>). The uninstaller reads <code>real_croatia_install.json</code>, deletes only the files and empty folders that RCO created, and restores the RFO files the installer disabled. Stock GTA VI is back immediately.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= KREDITI ================= -->
+  <!-- ================= CREDITS ================= -->
   <section class="sec" id="krediti">
     <div class="wrap">
       <div class="sechead">
-        <p class="kicker"><span class="no">05</span> Krediti <span class="en">Credits</span></p>
-        <h2>Na ramenima <em>drugih.</em></h2>
-        <p class="sub">RCO ne bi postojao bez Real Florida Overhaula, VISE-a i fotografa s Wikimedia Commonsa. Puna atribucija, izvori i licence po fotografiji su u <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/CREDITS.md">CREDITS.md</a>.</p>
+        <p class="kicker"><span class="no">05</span> Credits <span class="en">Krediti</span></p>
+        <h2>On the shoulders of <em>others.</em></h2>
+        <p class="sub">RCO would not exist without Real Florida Overhaul, VISE and the photographers from Wikimedia Commons. Full attribution, sources and per-photo licences are in <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/CREDITS.md">CREDITS.md</a>.</p>
       </div>
 
       <div class="creditgrid">
         <article class="ccard">
           <h3>Real Florida Overhaul <span>ZBGC · MIT</span></h3>
-          <p>Izvorni model i tehnički temelj RCO-a: hash-evi labela, struktura configa, ključevi i recordi tekstura te uzorak instalatera. I moduli Real South Florida, Real Brands VI, Real Apps VI, Real iPhone i Real Miami Signage.</p>
+          <p>The original model and technical foundation of RCO: label hashes, config structure, texture keys and records, and the installer pattern. Also the Real South Florida, Real Brands VI, Real Apps VI, Real iPhone and Real Miami Signage modules.</p>
           <p><a href="https://github.com/ZBGC/Real-Florida-Overhaul">github.com/ZBGC/Real-Florida-Overhaul</a></p>
         </article>
 
         <article class="ccard">
           <h3>VISE <span>letilav0 · MIT</span></h3>
-          <p>Mod loader, Luau, <code>vise-textures</code> i <code>vise-vfs</code> te alati <code>stream_texture.py</code> i <code>stream_prop.py</code> kojima su građene teksture i znamenitosti. Nije u paketu.</p>
+          <p>Mod loader, Luau, <code>vise-textures</code> and <code>vise-vfs</code>, and the <code>stream_texture.py</code> and <code>stream_prop.py</code> tools used to build the textures and landmarks. Not included in the package.</p>
           <p><a href="https://github.com/letilav0/VISE">github.com/letilav0/VISE</a></p>
         </article>
 
         <article class="ccard">
-          <h3>OpenRAGE <span>Two-Play · GPL-3.0 · samo alat</span></h3>
-          <p>Korišten isključivo kao alat za čitanje vlastitog dumpa igre i izvoz stock donora. Nije u paketu i kod nije linkan u RCO.</p>
+          <h3>OpenRAGE <span>Two-Play · GPL-3.0 · tool only</span></h3>
+          <p>Used solely as a tool to read our own game dump and export stock donors. Not included in the package, and none of its code is linked into RCO.</p>
           <p><a href="https://github.com/Two-Play/openRAGE">github.com/Two-Play/openRAGE</a></p>
         </article>
 
         <article class="ccard">
-          <h3>Vice Living <span>pictoe · samo kontekst</span></h3>
-          <p>Kompatibilnost: RCO je složen tako da može živjeti uz Vice Living (zasebne mape, zaseban label store, bez zajedničkih ključeva). Ništa iz Vice Livinga nije preuzeto.</p>
+          <h3>Vice Living <span>pictoe · context only</span></h3>
+          <p>Compatibility: RCO is built so it can live alongside Vice Living (separate folders, separate label store, no shared keys). Nothing from Vice Living was taken.</p>
         </article>
 
         <article class="ccard">
-          <h3>Wikimedia Commons fotografi <span>24 fotografije</span></h3>
-          <p>Fotografije u teksturama koriste se pod CC BY-SA, CC BY, CC0 i javnim dobrom — Diego Delso, Larisa Uhryn, Koreanovsky, Paula Borkovic, TimeTravelRome, Jazzmaster1997, dronepicr, Silverije, Thomas Dahlstrøm Nielsen, Chensiyuan/Bammesk, Julia, Bukovacka, Predrag Ivankovic Pjer, Sergei Gussev, Zoran Knez, Marie Thérèse Hébert &amp; Jean Robert Thibault, Szeder László, Tomasz Chralowicz, Andvladimir, Shawabunga. Popis po fotografiji: <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/CREDITS.md">CREDITS.md</a>.</p>
+          <h3>Wikimedia Commons photographers <span>24 photos</span></h3>
+          <p>Photos in the textures are used under CC BY-SA, CC BY, CC0 and public domain — Diego Delso, Larisa Uhryn, Koreanovsky, Paula Borkovic, TimeTravelRome, Jazzmaster1997, dronepicr, Silverije, Thomas Dahlstrøm Nielsen, Chensiyuan/Bammesk, Julia, Bukovacka, Predrag Ivankovic Pjer, Sergei Gussev, Zoran Knez, Marie Thérèse Hébert &amp; Jean Robert Thibault, Szeder László, Tomasz Chralowicz, Andvladimir, Shawabunga. Per-photo list: <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/CREDITS.md">CREDITS.md</a>.</p>
         </article>
 
         <article class="ccard">
-          <h3>Zaštitni znakovi i OpenStreetMap <span>nominativna uporaba</span></h3>
-          <p>Svi brendovi, logotipi, grbovi klubova i oznake agencija (Konzum, INA, ZABA, HEP, HNS, Dinamo, Hajduk, Rimac…) vlasništvo su svojih vlasnika i korišteni su nominativno, bez povezanosti ili odobrenja. OSM podataka u v0.1 nema — geometrija znamenitosti je 100 % proceduralna.</p>
+          <h3>Trademarks and OpenStreetMap <span>nominative use</span></h3>
+          <p>All brands, logos, club crests and agency marks (Konzum, INA, ZABA, HEP, HNS, Dinamo, Hajduk, Rimac…) are the property of their owners and are used nominatively, without affiliation or endorsement. There is no OSM data in v0.1 — landmark geometry is 100% procedural.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ================= ODRICANJE ================= -->
+  <!-- ================= DISCLAIMER ================= -->
   <section class="sec alt" id="odricanje">
     <div class="wrap">
       <div class="sechead">
-        <p class="kicker"><span class="no">06</span> Odricanje <span class="en">Disclaimer</span></p>
-        <h2>Fan-made projekt — <em>pročitaj prije instalacije.</em></h2>
+        <p class="kicker"><span class="no">06</span> Disclaimer <span class="en">Odricanje</span></p>
+        <h2>A fan-made project — <em>read before installing.</em></h2>
       </div>
 
       <div class="disc">
-        <p class="big"><strong>Fan-made, nekomercijalno, samo za offline single-player.</strong> Ne prodaj RCO i ne stavljaj ga iza paywalla; ne koristi ga u online igri.</p>
+        <p class="big"><strong>Fan-made, non-commercial, offline single-player only.</strong> Don't sell RCO or put it behind a paywall; don't use it in online play.</p>
         <div class="discgrid">
           <div>
-            <h3>Nema povezanosti</h3>
-            <p>RCO nije povezan s Rockstar Games, Take-Two Interactive, ZBGC-om, letilav0, Two-Play, pictoe, nijednim launcherima (Suspect Native, VODKA, Tequila, larp, LMB…) ni brendovima, klubovima, bankama, agencijama ili osobama koje se spominju, niti ih oni podržavaju.</p>
+            <h3>No affiliation</h3>
+            <p>RCO is not affiliated with Rockstar Games, Take-Two Interactive, ZBGC, letilav0, Two-Play, pictoe, any launchers (Suspect Native, VODKA, Tequila, larp, LMB…) or the brands, clubs, banks, agencies or people mentioned, nor endorsed by them.</p>
           </div>
           <div>
-            <h3>Nema datoteka igre</h3>
-            <p>U paketu nema izvornih GTA VI datoteka i ne mijenja se nijedna <code>.rpf</code>/<code>.ttpf</code> arhiva ni save. Trebaš vlastitu kopiju GTA VI (1.0.2.1).</p>
+            <h3>No game files</h3>
+            <p>The package contains no original GTA VI files and does not modify any <code>.rpf</code>/<code>.ttpf</code> archive or save. You need your own copy of GTA VI (1.0.2.1).</p>
           </div>
           <div>
-            <h3>Licence</h3>
-            <p>Kod (Luau skripte, instalater): MIT. Originalna umjetnost (teksture, geometrija znamenitosti, dokumentacija): CC BY-SA 4.0. Zaštitni znakovi, non-free logotipi i građa iz igre nisu licencirani ovim projektom.</p>
+            <h3>Licences</h3>
+            <p>Code (Luau scripts, installer): MIT. Original artwork (textures, landmark geometry, documentation): CC BY-SA 4.0. Trademarks, non-free logos and game-derived material are not licensed by this project.</p>
           </div>
           <div>
-            <h3>Uklanjanje i ispravci zahvala</h3>
-            <p>Vlasnici prava (fotografi, brendovi, klubovi, agencije, autori) mogu otvoriti <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/issues">issue na GitHubu</a>; sporne datoteke uklanjamo ili ispravljamo zahvale u sljedećem izdanju. Paket je „takav kakav je”, bez jamstva — koristi ga na vlastitu odgovornost.</p>
+            <h3>Takedowns and credit fixes</h3>
+            <p>Rights holders (photographers, brands, clubs, agencies, authors) can open an <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/issues">issue on GitHub</a>; we remove disputed files or fix credits in the next release. The package is provided “as is”, without warranty — use it at your own risk.</p>
           </div>
         </div>
-        <p class="discfoot">Puni tekst: <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/DISCLAIMER.md">DISCLAIMER.md</a> · <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/LICENSE">LICENSE</a> · <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/CREDITS.md">CREDITS.md</a></p>
+        <p class="discfoot">Full text: <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/DISCLAIMER.md">DISCLAIMER.md</a> · <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/LICENSE">LICENSE</a> · <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/CREDITS.md">CREDITS.md</a></p>
       </div>
     </div>
   </section>
@@ -918,20 +929,22 @@ return UserCfg</code></pre>
       <svg class="crest" aria-hidden="true"><use href="#rco-crest"/></svg>
       <div>
         <b>Real Croatia Overhaul</b>
-        <span>Leonida govori hrvatski · v0.1 · siječanj 2027.</span>
+        <span>Leonida speaks Croatian · v0.1 · January 2027</span>
       </div>
     </div>
-    <nav class="footnav" aria-label="Poveznice na projektu">
+    <nav class="footnav" aria-label="Project links">
+      <a href="index.html" lang="en" hreflang="en" aria-current="page">English</a>
+      <a href="hr.html" lang="hr" hreflang="hr">Hrvatski</a>
       <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul">GitHub</a>
-      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/releases">Izdanja</a>
-      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/issues">Prijave</a>
+      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/releases">Releases</a>
+      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/issues">Issues</a>
       <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/README.hr.md">README (HR)</a>
       <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/README.md">README (EN)</a>
-      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/CREDITS.md">Krediti</a>
-      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/LICENSE">Licenca</a>
-      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/DISCLAIMER.md">Odricanje</a>
+      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/CREDITS.md">Credits</a>
+      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/LICENSE">License</a>
+      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/DISCLAIMER.md">Disclaimer</a>
     </nav>
-    <p class="fine">© 2027 RCO contributors · Kod: MIT · Umjetnost: CC BY-SA 4.0 · Fan-made, nekomercijalno, offline single-player. Nije povezano s Rockstar Games, Take-Two Interactive, ZBGC-om ni letilav0. GTA VI je zaštitni znak tvrtke Take-Two Interactive.</p>
+    <p class="fine">© 2027 RCO contributors · Code: MIT · Artwork: CC BY-SA 4.0 · Fan-made, non-commercial, offline single-player. Not affiliated with Rockstar Games, Take-Two Interactive, ZBGC or letilav0. GTA VI is a trademark of Take-Two Interactive.</p>
   </div>
 </footer>
 

@@ -70,7 +70,9 @@ Suspect Native 3.3.0).
   the automatic installer and a manual copy install/uninstall.
 - Build source code published in the repository under `tools/` (`build/`, `hr/`,
   `3d/landmarks/`, MIT) next to the Luau scripts and installer.
-- GitHub Pages site in `docs/` (static, self-contained, no JS, no external fonts).
+- GitHub Pages site in `docs/`: `index.html` (English, primary) and `hr.html`
+  (Croatian), sharing the same CSS, assets and anchors, with an English / Hrvatski
+  language switch (static, self-contained, no JS, no external fonts).
 
 ### Fixed
 

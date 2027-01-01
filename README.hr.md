@@ -4,7 +4,7 @@
 
 `v0.1` · `GTA VI 1.0.2.1` · `VISE 1.2.6` · `Suspect Native 3.3.0 (testirano)` · `Kod: MIT` · `Umjetnost: CC BY-SA 4.0` · `Fan-made · nekomercijalno · offline`
 
-**[English →](README.md)** · **[Web stranica →](docs/index.html)** · **[Preuzmi v0.1 →](https://github.com/nekiklokan/Real-Croatia-Overhaul/releases/latest)**
+**[English →](README.md)** · **[Web stranica →](docs/hr.html)** · **[Preuzmi v0.1 →](https://github.com/nekiklokan/Real-Croatia-Overhaul/releases/latest)**
 
 ## Sadržaj
 
@@ -96,7 +96,7 @@ Potpuni dokument mapiranja (na hrvatskom) je `PRIJEDLOG.md` / `mapiranje.csv` u 
 
 ## Galerija
 
-Svi pregledi generirani su iz RCO tekstura i modela — nema snimki iz igre. Klik na sliku otvara je u punoj veličini. Listovi `roads_audit_*` uspoređuju izvornike Real Florida Overhaula s RCO zamjenama (RFO © ZBGC, MIT). **Cijela galerija — svih 39 pregleda u masonry rasporedu** — je u [docs/index.html](docs/index.html).
+Svi pregledi generirani su iz RCO tekstura i modela — nema snimki iz igre. Klik na sliku otvara je u punoj veličini. Listovi `roads_audit_*` uspoređuju izvornike Real Florida Overhaula s RCO zamjenama (RFO © ZBGC, MIT). **Cijela galerija — svih 39 pregleda u masonry rasporedu** — je u [docs/hr.html](docs/hr.html).
 
 <table>
 <tr>
@@ -288,14 +288,14 @@ Zahtjevi za uklanjanje i ispravke zahvala: otvori issue na [GitHubu](https://git
 | Repozitorij | <https://github.com/nekiklokan/Real-Croatia-Overhaul> |
 | Izdanja / preuzimanje | <https://github.com/nekiklokan/Real-Croatia-Overhaul/releases> |
 | Prijave i povratne informacije | <https://github.com/nekiklokan/Real-Croatia-Overhaul/issues> |
-| Web stranica | [docs/index.html](docs/index.html) — statična GitHub Pages stranica |
+| Web stranica | [docs/hr.html](docs/hr.html) — hrvatska inačica; engleska: [docs/index.html](docs/index.html) (statična GitHub Pages stranica) |
 | Engleski README | [README.md](README.md) |
 | Krediti | [CREDITS.md](CREDITS.md) · [LICENSE](LICENSE) · [DISCLAIMER.md](DISCLAIMER.md) |
 | Promjene i audit | [CHANGELOG.md](CHANGELOG.md) · [AUDIT.md](AUDIT.md) |
 
 ## Za developere
 
-- `docs/index.html` je jedna statična stranica: inline CSS, bez JavaScripta, bez vanjskih fontova i CDN-ova; radi iz `file://` i na GitHub Pagesu (`/docs` na `main`, uključen `.nojekyll`). [docs/README-dev.md](docs/README-dev.md) navodi odakle dolazi svaki pregled u `docs/assets/`.
+- `docs/index.html` (engleski) i `docs/hr.html` (hrvatski) dvije su statične stranice s istim inline CSS-om, slikama i sidrima, povezane preklopnikom jezika: bez JavaScripta, bez vanjskih fontova i CDN-ova. Rade iz `file://` i na GitHub Pagesu (`/docs` na `main`, uključen `.nojekyll`). [docs/README-dev.md](docs/README-dev.md) navodi odakle dolazi svaki pregled u `docs/assets/`.
 - `Install.ps1` prima `-Target <mapa>`, `-Uninstall` i `-NoPause`.
 - Kategorije se uključuju i isključuju u `scripts\lib\user_real_croatia.luau` (ostaje preko nadogradnji). Event za znamenitosti: `vise.events.emit("real_croatia_landmarks:spawn", { model = "arena_pula" })`; modeli: `arena_pula`, `zagreb_katedrala`, `dioklecijanova_palaca`, `sv_marko`.
 - **Izvorni kod (MIT):** sve s čime RCO radi ili je građen je u ovom repozitoriju: četiri Luau skripte, `Install.cmd` / `Install.ps1`, stranica u `docs/` i Python generatori u `tools/` (`build/`, `hr/`, `3d/landmarks/`). U repozitoriju nisu: tuđe datoteke (igra, logotipi brendova, fotografije, fontovi) ni generirani pregledi. Same teksture i modeli su u `mods/`. Vidi [tools/README.md](tools/README.md) i [AUDIT.md](AUDIT.md).
