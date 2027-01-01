@@ -1,306 +1,287 @@
-# Real Croatia Overhaul (RCO) v0.1
+# Real Croatia Overhaul
 
-**Leonida becomes Croatia.** A fan-made VISE pack for GTA VI (1.0.2.1): Croatian place names, brands, billboards, storefronts, road signs, license plates, police, phone apps and wallpapers, clothes, and four 3D landmarks — installed into `Suspect Native` (or any VISE launcher) without touching a single `.rpf` or `.ttpf` file.
+**Leonida speaks Croatian.** RCO is a fan-made VISE pack that gives GTA VI (build 1.0.2.1) an adapted Croatia: 392 Croatian place names, 1,070 replacement textures in 12 categories and four optional 3D landmarks — installed with one script, without touching a single `.rpf` or `.ttpf` file.
 
-`GTA VI 1.0.2.1` · `VISE 1.2.6` · `Suspect Native 3.0+` · `v0.1` · `Code: MIT` · `Artwork: CC BY-SA 4.0` · `Fan-made, non-commercial`
+`v0.1` · `GTA VI 1.0.2.1` · `VISE 1.2.6` · `Suspect Native 3.3.0 (tested)` · `Code: MIT` · `Artwork: CC BY-SA 4.0` · `Fan-made · non-commercial · offline`
 
-![Real Croatia Overhaul map — Leonida renamed to Croatia](docs/assets/map.png)
-
----
+**[Hrvatski →](README.hr.md)** · **[Website →](docs/index.html)** · **[Download v0.1 →](https://github.com/nekiklokan/Real-Croatia-Overhaul/releases/latest)**
 
 ## Contents
 
-- [What is Real Croatia Overhaul?](#what-is-real-croatia-overhaul)
-- [Screenshots](#screenshots)
-- [Features](#features)
-- [Leonida → Croatia mapping](#leonida--croatia-mapping)
+- [Quick start](#quick-start)
+- [What changes](#what-changes)
+- [The map](#the-map)
+- [Gallery](#gallery)
+- [How to install](#how-to-install)
 - [Requirements](#requirements)
-- [Installation](#installation)
-- [Uninstall](#uninstall)
-- [File layout](#file-layout)
-- [Configuration](#configuration)
-- [Known limitations](#known-limitations)
+- [Known limits](#known-limits)
 - [Credits](#credits)
 - [License](#license)
 - [Disclaimer](#disclaimer)
-- [Reporting bugs, feedback & takedowns](#reporting-bugs-feedback--takedowns)
-- [Hrvatski](#hrvatski)
+- [Links](#links)
 - [For developers](#for-developers)
 
----
+## Quick start
 
-## What is Real Croatia Overhaul?
+1. **Close the game.**
+2. Download [`Real-Croatia-Overhaul-v0.1.zip`](https://github.com/nekiklokan/Real-Croatia-Overhaul/releases/latest) and extract it anywhere.
+3. Double-click **`Install.cmd`** (default VISE folder: `E:\suspect\native`; pass another folder as the first argument).
+4. Choose **Install [I]** (Enter = Install). If Real Florida Overhaul (RFO) is installed, the installer disables its conflicting files and restores them on uninstall.
+5. Start the game. Press **F9** in game to place the next optional 3D landmark.
 
-Real Croatia Overhaul (RCO) is a Croatian counterpart to [Real Florida Overhaul](https://github.com/ZBGC/Real-Florida-Overhaul) (RFO). Instead of Miami and South Florida, the map of Leonida is re-skinned as an adapted Croatia: **Split** takes the place of Vice City, **Zagreb** sits in the inland capital region (Ambrosia), **Velika Gorica** becomes Belville, **Rijeka** is Port Gellhorn and **Osijek** is Millport — with counties, islands, rivers, parks, highways A1–A11, 56 Croatian brands, 1,070 replacement textures and four hand-built 3D landmarks.
+**Uninstall:** run `Install.cmd` again and choose **Uninstall [U]** — only what RCO installed is removed, and any disabled RFO files come back.
 
-RCO only uses VISE's own mechanisms:
+## What changes
 
-- **text labels** via `VISE::_SET_TEXT_LABEL` with `vise.gameui.text_override` fallback (same approach as RFO, no memory scanning);
-- **textures** via `vise-textures` — `.dgtex` `Replace` files keyed to the same stock texture slots RFO uses;
-- **3D addons** via `vise-vfs` — `.zdr` + `.ztyp` in `mods\stream\real-croatia\addon`;
-- **Luau scripts** via `vise-luau`.
+| Part | Count | What you get |
+|---|---:|---|
+| **Place names** | 392 entries · 589 label hashes | Counties, cities, neighbourhoods, islands, waters, parks, venues, streets, highways A1–A11, bridges and 216 brand POIs — 391 entries renamed, in Croatian with diacritics |
+| **Textures** | 1,070 `.dgtex` · ~507 MB · 12 categories | Croatian brands, billboards, storefronts, clothes, plates, map, phone and road signs |
+| **3D landmarks** *(experimental, optional)* | 4 models + 4 textures | Arena Pula, Zagreb Cathedral, Diocletian's Palace, St. Mark's Church — press **F9** |
+| **Installer** | 1 manifest · 0 archive edits | Copies into the VISE folder, checks `vise_core.dll`, refuses to run while the game is open, handles RFO conflicts, removes exactly what it installed |
 
-No `.rpf`/`.ttpf` archive, save file or existing mod is modified. The installer writes a manifest and the uninstaller removes exactly what was installed.
+Every texture keeps the stock/RFO key, pool, size and format (BC1/BC3/BC7, same mip count), so UV layouts and materials work unchanged. Nothing is written into `.rpf`/`.ttpf` archives, saves or other mods.
 
-> **v0.1 status:** names, 2D textures and installer are usable. The four 3D landmarks are **experimental and optional** — read [Known limitations](#known-limitations) before spawning them.
+### Texture categories
 
----
+All under `mods\textures\real-croatia\` — 1,070 `.dgtex`, 506.8 MB.
 
-## Screenshots
-
-All images are generated previews of RCO's textures and models (no game screenshots). The four `roads_audit_*` sheets also show the RFO originals next to RCO's replacements for comparison (RFO by ZBGC, MIT — see [CREDITS.md](CREDITS.md)). More in the [gallery on the GitHub Pages site](docs/index.html) — `docs/index.html` can be opened locally.
-
-| | |
-|---|---|
-| ![Billboards](docs/assets/billboards_1.png) **Billboards** — 52 main 2048×1024 ads + 40 far LODs (HNS, Croatia Airlines, HTZ, Konzum, INA, Rimac, Podravka…) | ![Storefronts](docs/assets/storefronts_1.png) **Storefronts** — 108 shop-window signs and logo cut-outs (Konzum, dm, H&M, Zara, SPAR, Hervis, Sport Vision…) |
-| ![Jerseys](docs/assets/clothes_jerseys_1.png) **Clothes** — 221 textures: 120 jerseys, 95 streetwear prints, 6 sneakers (Croatia, Dinamo, Hajduk, Rijeka, Osijek, Cibona, KK Split, Croata, Borovo, Startas…) | ![Road signs](docs/assets/roads_audit_1.png) **Road signs & town welcomes** — 16 textures (AUTOCESTA toll logo, Vinkovci, Karlovac, Opatija, Požega, Osijek, Korčula, Plitvice, Split Parking…) |
-| ![Landmarks](docs/assets/landmarks.png) **3D landmarks (experimental)** — Arena Pula, Zagreb Cathedral, Diocletian's Palace, St. Mark's Church | ![Phone wallpapers](docs/assets/phone_wallpapers.png) **Phone & wallpapers** — Croatian wallpapers, ZABA/PBZ/OTP/HNB banking apps, HAK, HRT, DHMZ, Konzum/Karlovačko/Jamnica profiles |
-
-More previews: [brands](docs/assets/brands_1.png) · [more billboards](docs/assets/billboards_2.png) · [more storefronts](docs/assets/storefronts_3.png) · [streetwear](docs/assets/clothes_streetwear_1.png) · [sneakers](docs/assets/clothes_shoes.png) · [welcome signs](docs/assets/roads_karlovac.png).
-
----
-
-## Features
-
-| Feature | What it does | Count | Where it lives |
-|---|---|---:|---|
-| **Croatian place names** | Counties, cities, neighbourhoods, islands, waters, parks, venues, streets, highways A1–A11, bridges and brand POIs, in Croatian with diacritics | **392 entries / 589 label hashes** (391 renamed, 1 left as-is) | `scripts\real_croatia.luau`, `scripts\lib\real_croatia_places.luau`, `scripts\lib\user_real_croatia.luau` |
-| **Textures** | Croatian replacements for stock/RFO texture slots via `vise-textures` `Replace` | **1,070 `.dgtex`** (~507 MB) in **12 categories** | `mods\textures\real-croatia\<category>\` |
-| **3D landmarks** (experimental, optional) | Four addon props with procedural geometry, LODs and photo-based textures; **F9** spawns the next one ~15 m in front of the player, or emit the VISE event `real_croatia_landmarks:spawn` with `{ model = "arena_pula" }` | **4 models** (`.zdr` + `.ztyp`) + **4 landmark textures** | `mods\stream\real-croatia\addon\`, `mods\textures\real-croatia\landmarks\`, `scripts\real_croatia_landmarks.luau` |
-| **Installer** | Copies files to `<target>` (default `E:\suspect\native`), refuses to run while the game is open, writes `real_croatia_install.json`; `-Uninstall` removes only what it installed | 1 manifest, 0 archive edits | `Install.cmd`, `Install.ps1` |
-
-### Texture categories (1,070 `.dgtex`, ~507 MB)
-
-| Category | Files | Size | What it covers |
+| Category | Files | Size | What's inside |
 |---|---:|---:|---|
-| `clothes` | 221 | 179.7 MB | 120 jerseys (Croatia/HNS, Dinamo, Hajduk, Rijeka, Osijek, Cibona, KK Split, Vatreni), 95 streetwear prints (Croata, Arena, Startas, Borovo, Rimac, INA, Ožujsko, Karlovačko, Kraš, Podravka, Konzum, Jadrolinija, ACI Marina, city prints…), 6 sneakers (Startas, checkerboard, Borovo) |
+| `clothes` | 221 | 179.7 MB | 120 jerseys (Croatia/HNS, Dinamo, Hajduk, Rijeka, Osijek, Cibona, KK Split), 95 streetwear prints (Croata, Arena, Startas, Borovo, Rimac, INA, Ožujsko, Karlovačko, Kraš, Podravka, Konzum, Jadrolinija, ACI Marina…), 6 sneakers |
 | `police-cars` | 197 | 67.5 MB | MUP RH / Policija RH vehicle liveries, markings, lightbars and decals |
-| `billboards` | 112 | 98.7 MB | 52 main 2048×1024 billboards (HNS, Croatia Airlines, HTZ photo ads, ZABA, PBZ, Erste, OTP, Addiko, Raiffeisen, HPB, INA, Konzum, Lidl, SPAR, Plodine, Studenac, dm, Petrol, Cockta, Karlovačko, Badel 1862, Jamnica, Podravka, Rimac Nevera, Volkswagen, Toyota, Škoda, Hyundai, Porsche, HOO, Dinamo, Hajduk, MUP RH, HZJZ, HRT, Nova TV, RTL, Hrvatski Crveni križ, Končar…) + 40 far LODs |
-| `storefronts` | 108 | 54.3 MB | 83 transparent logo cut-outs + 25 opaque shop signs / brand boards / collages |
-| `brands` | 102 | 40.4 MB | Gas stations (INA, Lukoil, Petrol, Tifon, Shell), banks & ATMs (ZABA, PBZ, Erste, OTP, Addiko, Raiffeisen, HPB…), shops, food & drink, post/telecom/energy, transport, billboard-size brand signs |
+| `billboards` | 112 | 98.7 MB | 52 main 2048×1024 ads (HNS, Croatia Airlines, HTZ, ZABA, PBZ, Erste, OTP, Addiko, Raiffeisen, HPB, INA, Konzum, Lidl, SPAR, Plodine, Studenac, dm, Petrol, Cockta, Karlovačko, Badel 1862, Jamnica, Podravka, Rimac Nevera, Toyota, Škoda, Hyundai, Porsche, HOO, Dinamo, Hajduk, MUP RH, HZJZ, HRT, Nova TV, RTL, Hrvatski Crveni križ, Končar…), 40 far LODs and 20 custom posters |
+| `storefronts` | 108 | 54.3 MB | 83 transparent logo cut-outs + 25 opaque shop signs, brand boards and collages |
+| `brands` | 102 | 40.4 MB | Gas stations (INA, Lukoil, Petrol, Tifon, Shell), banks and ATMs (ZABA, PBZ, Erste, OTP, Addiko, Raiffeisen, HPB, Ågram, Imex), shops, food and drink, post, telecom, energy, transport |
 | `map` | 106 | 6.4 MB | 10 map blips/avatars (Split Armory, Split PD badge, Klub Riva, Klub Bačvice, Poljud, KBC Split, Spaladium Arena…) + 96 district name logos (48 names × base/glow) |
-| `plates` | 93 | 8.4 MB | Standard HR plates (ZG, ST, RI, OS, ZD, PU, DU, ČK… with EU band and coat of arms) and themed plates |
+| `plates` | 93 | 8.4 MB | HR plates (ZG, ST, RI, OS, ZD, PU, DU, ČK… with EU band and coat of arms) and themed plates |
 | `phone` | 64 | 11.0 MB | Phone UI, app icons, ZABA/PBZ/OTP/HNB banking apps, HAK, HRT, DHMZ, profiles, Adriatic wallpapers, iPhone 18 wallpapers |
-| `phone2` | 21 | 1.5 MB | Remaining Real Apps VI icons/screens (e.g. € glyph, Konzum/Tisak/dm/INA profiles) |
-| `police` | 26 | 23.9 MB | MUP RH / Policija RH badges, patches, boat/helicopter/vehicle markings |
-| `roads` | 16 | 10.1 MB | AUTOCESTA toll logo, road digits, Vinkovci / Karlovac / Opatija / Požega / Osijek / Korčula town signs, Plitvice info sign, Jadranska magistrala sign, Split Parking sign (+ LODs) |
-| `landmarks` | 4 | 4.9 MB | Textures for the four 3D landmarks (Arena Pula 2048², Zagreb Cathedral, Diocletian's Palace, St. Mark's Church) |
-| **Total** | **1,070** | **506.8 MB** | all verified: unique keys, `action=Replace`, key/pool/record identical to the RFO source |
-
-Every texture keeps the RFO/stock key, pool and format (BC1/BC3/BC7, same mip count) so the game's UV layouts and materials work unchanged.
+| `phone2` | 21 | 1.5 MB | Remaining Real Apps VI icons and screens (€ glyph, Konzum/Tisak/dm/INA profiles…) |
+| `police` | 26 | 23.9 MB | MUP RH / Policija RH badges, patches, boat, helicopter and vehicle markings |
+| `roads` | 16 | 10.1 MB | AUTOCESTA toll logo, road digits, Vinkovci / Karlovac / Opatija / Požega / Osijek / Korčula town signs, Plitvice info sign, Jadranska magistrala, Split Parking (+ LODs) |
+| `landmarks` | 4 | 4.9 MB | Textures for the four 3D landmarks |
+| **Total** | **1,070** | **506.8 MB** | |
 
 ### 3D landmarks (experimental, optional)
 
-| Model | Landmark | LOD0 tris | Size in game | Notes |
-|---|---|---:|---|---|
-| `arena_pula` | Arena Pula — amphitheatre 132 × 104 m, 72 arches × 2 tiers, attic, cavea | 18,296 | ~132 × 105 × 30 m | 2048² photo+procedural texture; painted arcade strip for far LODs |
-| `zagreb_katedrala` | Zagreb Cathedral — twin spires, 108 m towers, rose window, apse, sacristy | 4,864 | ~52 × 84 × 113 m | limestone from Commons photos, procedural roof, stained glass, gold |
-| `dioklecijanova_palaca` | Diocletian's Palace (Split) — 120 × 100 m walls, 4 gates, 14 towers, peristyle, vestibule, mausoleum, Jupiter's temple | 6,564 | ~132 × 112 × 24 m | stone/tiles from Commons photos, procedural marble |
-| `sv_marko` | St. Mark's Church (Zagreb) — glazed tile roof with coats of arms, 41 m bell tower | 1,147 | ~36 × 43 × 41 m | roof cropped directly from a Commons photo |
+| Model | Landmark | LOD0 triangles | Size in game |
+|---|---|---:|---|
+| `arena_pula` | Arena Pula — amphitheatre, 72 arches × 2 tiers | 18,296 | ~132 × 105 × 30 m |
+| `zagreb_katedrala` | Zagreb Cathedral — twin spires, rose window, apse | 4,864 | ~52 × 84 × 113 m |
+| `dioklecijanova_palaca` | Diocletian's Palace (Split) — walls, four gates, peristyle | 6,564 | ~132 × 112 × 24 m |
+| `sv_marko` | St. Mark's Church (Zagreb) — tiled roof with coats of arms | 1,147 | ~36 × 43 × 41 m |
 
-- **F9** cycles through the four landmarks and places the next one about 15 m in front of the player (VISE `_CREATE_OBJECT`).
-- Scripted spawning: `vise.events.emit("real_croatia_landmarks:spawn", { model = "sv_marko" })` or `{ next = true }`; event `real_croatia_landmarks:next` also exists.
-- Geometry is 100% procedural Python; LODs 0–3; texture slots use VISE's `stream_texture.py add` + `slot DiffuseTex`.
-- **Status:** never confirmed in-game. Collision is inherited from the camera-prop donor (effectively none), there is no heading parameter on spawn (orientation may be off), and specular/bump slots are stock. **Treat as experimental/optional.** If you do not want them, remove `mods\stream\real-croatia` and `mods\textures\real-croatia\landmarks` after installation (or don't press F9).
+Four addon props with procedural geometry, LODs 0–3 and photo-based textures. **Not fully tested in game:** collision is effectively absent, spawn has no heading (orientation may be off) and specular/bump slots are stock. **F9** cycles through the models ~15 m in front of the player; scripts can emit `real_croatia_landmarks:spawn` with `{ model = "sv_marko" }`. Don't want them? Don't press F9, or delete `mods\stream\real-croatia` and `mods\textures\real-croatia\landmarks` after installing.
 
----
+## The map
 
-## Leonida → Croatia mapping
+<p align="center"><img src="docs/assets/map.png" width="330" alt="Concept map of Leonida renamed as Croatia (earlier proposal with five macro-counties), with cities from Zagreb to Dubrovnik, islands and highways A1–A11"><br><sub>Concept map from the first proposal (five macro-counties). In the mod, all 16 county label slots carry real Croatian counties — see below.</sub></p>
 
-RCO adapts rather than mirrors geography: the peninsula, islands and terrain of Leonida stay as they are, while Croatian names are assigned by size, role and position. The five original Leonida counties become five macro-counties (županije).
+RCO adapts rather than mirrors: Leonida stays a peninsula, and Croatian names are assigned by size, role and position. The 16 county label slots carry **real Croatian counties** — 13 counties and the City of Zagreb: Istarska, Primorsko-goranska, Ličko-senjska, Zadarska, Šibensko-kninska, Splitsko-dalmatinska, Dubrovačko-neretvanska, Karlovačka, Sisačko-moslavačka, Zagrebačka, Grad Zagreb, Krapinsko-zagorska, Varaždinska and Osječko-baranjska. Currency is the euro (€), as in Croatia since 2023.
 
 | Leonida (GTA VI) | RCO Croatia | Notes |
 |---|---|---|
-| Vice City | **Split** | Grad, Varoš, Gripe, Kopilica, Spinut, Bačvice, Kman, Kocunar, Plokite, Brda, Šine, Žnjan, Zenta, Marjan, Riva, Luka Split, Zračna luka Split… |
-| Ambrosia | **Zagreb** | Inland capital region; Gornji/Donji grad, Maksimir, Medvednica, Ilica, Avenija Dubrovnik… |
-| Belville | **Velika Gorica** | Just south-east of Zagreb, as in Croatia |
-| Port Gellhorn | **Rijeka** | Korzo, luka, Kvarnerski zaljev, Rječina… |
-| Millport | **Osijek** | Slavonia / Podravina; Osječko-baranjska županija |
-| Other towns | Zadar, Pula, Dubrovnik, Šibenik, Varaždin, Karlovac, Sisak, Slavonski Brod, Bjelovar, Požega, Vukovar, Čakovec, Koprivnica, Krapina, Gospić, Knin, Sinj, Makarska, Trogir, Metković, Ploče, Opatija, Vinkovci, Rovinj, Samobor, Split hinterland… | 15 town entries / 43 hashes |
-| Keys & outer islands | Krk, Cres, Lošinj, Rab, Pag, Brač, Hvar, Korčula, Mljet, Vis, Lastovo, Dugi Otok, Ugljan, Pašman, Šolta, Kornati, Pelješac, Brijuni, Elafiti, Šipan, Lopud… | 11 + 13 entries |
-| Waters & parks | Jadransko more, Brački kanal, Pelješki kanal, Vransko jezero, Plitvička jezera, Krka, Lonjsko polje, Kopački rit, Velebit, Biokovo, Paklenica, Risnjak, Učka, Dinara, Cetina, Zrmanja, Turopolje… | 9 state/waters + 20 parks/landmarks |
-| Highways | **A1–A11** (e.g. I-97 → A7, I-297 → A2, I-404 → A6, US-628 → A4, Sunbelt Hwy → A1, Mariner's Hwy → Jadranska magistrala D8), Pelješki/Krčki/Trogirski/Šibenski most, Most Čiovo | 28 + 10 street/highway entries |
-| 56 brand POIs | 216 map POIs, e.g. Fleeca → ZAGREBAČKA BANKA, Lombank → PBZ, Maze Bank → ERSTE BANKA, ShoreFront → OTP BANKA, Druthers State Bank → ADDIKO BANK; Xero Gas / Globe Oil → INA, LTD Gas → TIFON, RON Gas → Shell, Arrow Gas → PETROL, 247 Gas → KONZUM Benzinska; 247 → KONZUM, Shiners Leonida → PLODINE, Superprecios Market → STUDENAC, One Stop Liquor → TISAK; Burger Shot → TASTY, Marbles → ĆEVAPI, Chacey's → SENDVIČ BAR, Alderney Joe's → BUREK BAR, Taco Bomb → TACO BAR, Pollo Diablo → PILEĆI BAR, Peewees → PEČENO PILE, Chihuahua Hotdogs → KOBASICE, Milk King → LEDO, coffee shops → FRANCK CAFFE; Callus → ZARA, Ferruccio Tucci → CROATA, Slinger → IVKO, Suburban / Endzone → HNS FAN SHOP, MID → PEPCO, Nola → NEW YORKER, Eris / Alpha Sports / Podium Sports → SPORT VISION / HERVIS, WHS → BOROVO; Passenger Rail / Amloco Railway → HŽ PUTNIČKI PRIJEVOZ, Top Fun Drones → PEVEX, Pawn & Gun → ORUŽARNA, Pay 'n' Spray → AUTO SERVIS, Payday Loans / Quick Buck → FINA | 216 entries / 265 hashes |
+| **Vice City** | **Split** | Grad, Varoš, Gripe, Kopilica, Spinut, Bačvice, Kman, Kocunar, Plokite, Brda, Šine, Žnjan, Zenta, Marjan, Riva, Luka Split, Zračna luka Split… |
+| **Ambrosia** | **Zagreb** | Inland capital; Gornji/Donji grad, Maksimir, Medvednica, Ilica, Avenija Dubrovnik… |
+| **Belville** | **Velika Gorica** | South-east of Zagreb, as in Croatia |
+| **Port Gellhorn** | **Rijeka** | Korzo, luka, Kvarnerski zaljev, Rječina… |
+| **Millport** | **Osijek** | Slavonia / Podravina; Osječko-baranjska županija |
+| Other towns | Zadar, Pula, Dubrovnik, Šibenik, Varaždin, Karlovac, Sisak, Slavonski Brod, Bjelovar, Požega, Vukovar, Čakovec, Koprivnica, Krapina, Gospić, Knin, Sinj, Makarska, Trogir, Metković, Ploče, Opatija, Vinkovci, Rovinj, Samobor… | 15 town entries / 43 hashes |
+| Islands | Krk, Cres, Lošinj, Rab, Pag, Brač, Hvar, Korčula, Mljet, Vis, Lastovo, Dugi Otok, Ugljan, Pašman, Šolta, Kornati, Pelješac, Brijuni, Elafiti… | 11 + 13 entries |
+| Waters & parks | Jadransko more, Brački kanal, Pelješki kanal, Vransko jezero, Plitvička jezera, Krka, Lonjsko polje, Kopački rit, Velebit, Biokovo, Paklenica, Risnjak, Učka, Dinara, Cetina, Zrmanja, Turopolje… | 9 + 20 entries |
+| Highways & streets | **A1–A11** (I-97 → A7, I-297 → A2, I-404 → A6, US-628 → A4, Sunbelt Hwy → A1, Mariner's Hwy → Jadranska magistrala D8), Pelješki, Krčki, Trogirski and Šibenski bridges, Most Čiovo | 28 + 10 entries |
+| Brand POIs | 56 fictional brands → 216 POIs: Fleeca → ZAGREBAČKA BANKA, Lombank → PBZ, Maze Bank → ERSTE BANKA, ShoreFront → OTP BANKA, Druthers State Bank → ADDIKO BANK; Xero Gas / Globe Oil → INA, LTD Gas → TIFON, RON Gas → Shell, Arrow Gas → PETROL, 247 Gas → KONZUM Benzinska; 247 → KONZUM, Shiners Leonida → PLODINE, Superprecios Market → STUDENAC, One Stop Liquor → TISAK; Burger Shot → TASTY, Marbles → ĆEVAPI, Chacey's → SENDVIČ BAR, Alderney Joe's → BUREK BAR, Taco Bomb → TACO BAR, Pollo Diablo → PILEĆI BAR, Peewees → PEČENO PILE, Chihuahua Hotdogs → KOBASICE, Milk King → LEDO, coffee shops → FRANCK CAFFE; Callus → ZARA, Ferruccio Tucci → CROATA, Slinger → IVKO, Suburban / Endzone → HNS FAN SHOP, MID → PEPCO, Nola → NEW YORKER, Eris / Alpha Sports / Podium Sports → SPORT VISION / HERVIS, WHS → BOROVO; Passenger Rail / Amloco Railway → HŽ PUTNIČKI PRIJEVOZ, Top Fun Drones → PEVEX, Pawn & Gun → ORUŽARNA, Pay 'n' Spray → AUTO SERVIS, Payday Loans / Quick Buck → FINA | 216 entries / 265 hashes |
 
-The full mapping document is in the source repository (`PRIJEDLOG.md`, `mapiranje.csv`, Croatian). Currency is the euro (€), as in Croatia since 2023.
+The full mapping document (Croatian) is `PRIJEDLOG.md` / `mapiranje.csv` in the author's working archive; it is not part of the release.
 
----
+## Gallery
+
+All previews are generated from RCO's own textures and models — no game screenshots. Click any image to open it full size. The `roads_audit_*` sheets show the Real Florida Overhaul originals next to RCO's replacements (RFO by ZBGC, MIT). The **full gallery — all 39 previews in a masonry grid** — is in [docs/index.html](docs/index.html).
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/assets/billboards_1.png"><img src="docs/assets/billboards_1.png" alt="Billboard sheet 1: HNS, Croatia Airlines, PBZ, Volkswagen, OTP banka, Addiko Bank, Raiffeisen, Jadrolinija, Cockta, Karlovačko, Badel 1862, Nova TV, Konzum and Petrol." width="100%"></a>
+<br><b>Main billboards 1</b> — HNS, Croatia Airlines (Zagreb &amp; Dubrovnik), PBZ, Volkswagen, OTP banka, Addiko Bank, Raiffeisen, Jadrolinija, Cockta, Karlovačko, Badel 1862, Nova TV, Konzum, Petrol.
+</td>
+<td width="50%" valign="top">
+<a href="docs/assets/billboards_3.png"><img src="docs/assets/billboards_3.png" alt="Billboard sheet 3: MUP RH, Hrvatska pošta, HTZ Zlatni rat and Dubrovnik, Dinamo, HOO, Podravka, Zvijezda, Vindija, Dukat, Porsche, Studenac, Lidl, Jamnica and Franck." width="100%"></a>
+<br><b>Main billboards 3</b> — MUP RH “Postanite policajac”, Hrvatska pošta, HTZ Zlatni rat &amp; Dubrovnik, Dinamo, HOO, Podravka, Zvijezda, Vindija, Dukat, Porsche, Studenac, Lidl, Jamnica, Franck.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/assets/billboards_custom_1.png"><img src="docs/assets/billboards_custom_1.png" alt="Custom posters: Ljekarna, Kraš, HNS, Ledo, Croatia osiguranje, HŽPP, Gavrilović, Cedevita, Autodrom Grobnik, Ožujsko, INA and HTZ Hvar." width="100%"></a>
+<br><b>Custom posters &amp; bus stops</b> — Ljekarna, Kraš, HNS, Ledo, Croatia osiguranje (×2), HŽPP, Gavrilović, Cedevita, Autodrom Grobnik, Ožujsko, INA, HTZ Hvar and partner boards.
+</td>
+<td width="50%" valign="top">
+<a href="docs/assets/storefronts_1.png"><img src="docs/assets/storefronts_1.png" alt="Storefront sheet 1: logo collages of Konzum, dm, Tisak, H&M, Müller, nama, pepco and SPAR, plus Hervis, Sport Vision, HNS Navijaj za Hrvatsku and the Croatian flag with pleter." width="100%"></a>
+<br><b>Storefronts 1</b> — logo collages (Konzum, dm, Tisak, H&amp;M, Müller, nama, pepco, SPAR, Plodine, Kaufland, Studenac, Zara…), Hervis, Sport Vision, HNS “Navijaj za Hrvatsku”, flag and pleter.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/assets/storefronts_6.png"><img src="docs/assets/storefronts_6.png" alt="Storefront sheet 6: Kraš, Croatian flag with pleter, dm, Plodine, H&M, bank logos ZABA, PBZ, OTP, Raiffeisen, HPB and Addiko, Konzum pattern, nama, Tommy, Hervis and Studenac." width="100%"></a>
+<br><b>Storefronts 6</b> — Kraš, flag &amp; pleter, dm, Plodine, H&amp;M, bank logos (ZABA, PBZ, OTP, Raiffeisen, HPB, Addiko), Konzum pattern, nama, Tommy, Hervis, Studenac.
+</td>
+<td width="50%" valign="top">
+<a href="docs/assets/brands_3.png"><img src="docs/assets/brands_3.png" alt="Brand sheet 3: Ågram Banka, Konzum, Lidl, Plodine, Kaufland, SPAR, Tommy, dm, nama, emmezeta, Lesnina, Cockta, Jamnica, Cedevita, Ožujsko and Karlovačko." width="100%"></a>
+<br><b>Brands 3</b> — Ågram Banka, Konzum, Lidl, Plodine, Kaufland, SPAR, Tommy, dm, nama, emmezeta, Lesnina, Cockta, Jamnica, Cedevita, Ožujsko, Karlovačko.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/assets/brands_1.png"><img src="docs/assets/brands_1.png" alt="Brand sheet 1: INA canopies, signs and pumps, Petrol, Tifon, Lukoil Hrvatska, Tisak, Studenac and Zagrebačka banka." width="100%"></a>
+<br><b>Brands 1</b> — INA (canopy, signs, pump, price panel), Petrol, Tifon, Lukoil Hrvatska, Tisak, Studenac, Zagrebačka banka (ZABA).
+</td>
+<td width="50%" valign="top">
+<a href="docs/assets/brands_4.png"><img src="docs/assets/brands_4.png" alt="Brand sheet 4: Vindija, Badel 1862, Podravka, Vegeta, Zvijezda, Kraš, Hrvatska pošta, HEP, Hrvatski Telekom, A1, Croatia Airlines, HŽ Putnički prijevoz, ZET and Luka Rijeka." width="100%"></a>
+<br><b>Brands 4</b> — Vindija, Badel 1862, Podravka, Vegeta, Zvijezda, Kraš, Hrvatska pošta, HEP, Hrvatski Telekom, A1, Croatia Airlines, HŽPP, ZET, Luka Rijeka.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/assets/clothes_jerseys_1.png"><img src="docs/assets/clothes_jerseys_1.png" alt="Jersey textures: Croatia/HNS, Dinamo Zagreb, Hajduk Split, HNK Rijeka, NK Osijek, KK Split, Cibona, sponsor logos and checkerboard patterns." width="100%"></a>
+<br><b>Jerseys 1</b> — Croatia/HNS (Petriković 9, Modrić 10, Rakitić 7…), Dinamo Zagreb, Hajduk Split, HNK Rijeka, NK Osijek, KK Split, Cibona, sponsor logos and checker patterns.
+</td>
+<td width="50%" valign="top">
+<a href="docs/assets/clothes_streetwear_1.png"><img src="docs/assets/clothes_streetwear_1.png" alt="Streetwear print textures: Arena Centar, Croata, Ožujsko, INA, Karlovačko, Osijek, Vatreni, Rimac Nevera, Cockta, KK Split, Cibona, HR, ACI Marina, Jadrolinija, GNK Dinamo, Startas and Podravka." width="100%"></a>
+<br><b>Streetwear 1</b> — Arena Centar, Croata, Ožujsko, INA, Karlovačko, Osijek, Vatreni, Rimac Nevera, Cockta, KK Split, Cibona, HR, ACI Marina, Jadrolinija, GNK Dinamo, Startas, Podravka, Zagreb.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/assets/roads_audit_1.png"><img src="docs/assets/roads_audit_1.png" alt="Road sign audit sheet 1: RFO turnpike atlas vs Croatian outline, SunPass vs AUTOCESTA toll logo, road digits and Clewiston vs Vinkovci welcome sign." width="100%"></a>
+<br><b>Roads audit 1</b> — RFO original → RCO: highway atlas → Croatian outline, SunPass → AUTOCESTA toll logo, road digits, Clewiston → “Dobro došli u Vinkovce”.
+</td>
+<td width="50%" valign="top">
+<a href="docs/assets/roads_audit_3.png"><img src="docs/assets/roads_audit_3.png" alt="Road sign audit sheet 3: RFO Pahokee, Ocala and Key Largo signs vs RCO Požega mural, GRAD OSIJEK seal, Korčula sponsor line and Plitvička jezera info sign." width="100%"></a>
+<br><b>Roads audit 3</b> — RFO Pahokee, Ocala and Key Largo → RCO Požega mural, GRAD OSIJEK seal, Korčula sponsor line, Plitvička jezera info sign.
+</td>
+</tr>
+<tr>
+<td width="25%" valign="top">
+<a href="docs/assets/roads_vinkovci.png"><img src="docs/assets/roads_vinkovci.png" alt="Welcome sign: Dobro došli u Vinkovce — Najslađi grad Hrvatske." width="100%"></a>
+<br><b>Vinkovci</b> — “Najslađi grad Hrvatske”.
+</td>
+<td width="25%" valign="top">
+<a href="docs/assets/roads_karlovac.png"><img src="docs/assets/roads_karlovac.png" alt="Wall plaque: GRAD KARLOVAC 1579 with coat of arms and a photo of Karlovac." width="100%"></a>
+<br><b>GRAD KARLOVAC</b> — 1579 plaque.
+</td>
+<td width="25%" valign="top">
+<a href="docs/assets/roads_osijek.png"><img src="docs/assets/roads_osijek.png" alt="Golden seal of GRAD OSIJEK, Osječko-baranjska županija." width="100%"></a>
+<br><b>GRAD OSIJEK</b> — golden town seal.
+</td>
+<td width="25%" valign="top">
+<a href="docs/assets/roads_opatija.png"><img src="docs/assets/roads_opatija.png" alt="Opatija welcome mural with the town coat of arms and a palm tree." width="100%"></a>
+<br><b>Opatija</b> — welcome mural.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="docs/assets/landmarks.png"><img src="docs/assets/landmarks.png" alt="Software renders of four 3D models: Arena Pula, Zagreb Cathedral, Diocletian's Palace and St. Mark's Church." width="100%"></a>
+<br><b>3D landmarks (experimental)</b> — Arena Pula, Zagreb Cathedral, Diocletian's Palace, St. Mark's Church. Software renders, not in-game screenshots; not confirmed in-game.
+</td>
+<td width="50%" valign="top">
+<a href="docs/assets/phone_wallpapers.png"><img src="docs/assets/phone_wallpapers.png" alt="Twelve phone wallpapers: Adriatic Sea, Zlatni rat, Hvar, Krk bridge, Zadar Greeting to the Sun, Split Riva, Dubrovnik, Rijeka Korzo, Korčula, Hvar, Vis and Mljet." width="100%"></a>
+<br><b>Phone wallpapers</b> — 8 Real Apps wallpapers + 4 iPhone 18 wallpapers: Adriatic, Zlatni rat, Krk bridge, Zadar, Split Riva, Dubrovnik, Rijeka, Korčula, Hvar, Vis, Mljet.
+</td>
+</tr>
+</table>
+
+## How to install
+
+1. **Close the game.** The installer stops if a supported game process is running.
+2. **Extract** the release zip (`Real-Croatia-Overhaul-v0.1.zip`) anywhere.
+3. **Run `Install.cmd`** — double-click it, or from a terminal:
+   - default target `E:\suspect\native`: `Install.cmd`
+   - another VISE folder: `Install.cmd "D:\path\to\native"` or `powershell -ExecutionPolicy Bypass -File Install.ps1 -Target "D:\path\to\native"`
+
+   The installer checks that `vise_core.dll` is in the target, refuses to run while the game is open, then asks **Install [I] or Uninstall [U]** (Enter = Install).
+4. **Choose I.** If Real Florida Overhaul (RFO) is installed, the installer disables the RFO files that clash with RCO and records them in the manifest.
+5. **Start the game** as usual (`Pokreni Suspect.bat` or your launcher). Press **F9** for the next optional 3D landmark.
+
+The installer copies into `<target>`:
+
+- `scripts\real_croatia.luau`, `scripts\real_croatia_landmarks.luau`, `scripts\lib\real_croatia_places.luau`, `scripts\lib\user_real_croatia.luau`
+- `mods\textures\real-croatia\` — 12 folders with 1,070 `.dgtex`
+- `mods\stream\real-croatia\addon\` — 4 × `.zdr` + 4 × `.ztyp` (optional 3D landmarks)
+- `mods\textures\real-croatia\README.md` and `CREDITS.md` (for reference)
+- `real_croatia_install.json` — the manifest used by the uninstaller and for restoring disabled RFO files
+
+It never edits `.rpf`/`.ttpf` archives, saves or other mods.
+
+**RFO and other overhauls.** RCO uses the same label hashes and texture keys as [Real Florida Overhaul](https://github.com/ZBGC/Real-Florida-Overhaul). Don't keep both enabled: names and textures are “last writer wins”, so you would get a mixed US/Croatian world. The RCO installer disables conflicting RFO files automatically and restores them when you uninstall RCO. Other mods that replace the same GTA VI labels or textures clash the same way; mods in their own folders with their own keys (e.g. Vice Living) are fine.
+
+If names do not change immediately, wait a few seconds after the world loads (VISE loads scripts after the world is ready) and check `vise.log` for `[RealCroatia]` lines.
+
+### Uninstall
+
+Run `Install.cmd` again and choose **U** (or `Install.ps1 -Uninstall -Target "<target>"`). The uninstaller reads `real_croatia_install.json`, deletes only the files and empty folders RCO created and restores any RFO files the installer had disabled. Stock GTA VI is back immediately.
 
 ## Requirements
 
-- **GTA VI build 1.0.2.1**, offline story mode only.
-- **VISE 1.2.6** (1.2.2 or newer is the practical minimum; 1.2.6 is what RCO was built and tested with).
-- **Suspect Native 3.0+** (tested on **Suspect Native 3.3.0 + VISE 1.2.6**).
-- RCO only uses VISE APIs, so it should work on any launcher where VISE 1.2.6 works (VODKA, Tequila, larp, LMB, …) — but only **Suspect Native 3.3.0 + VISE 1.2.6** is the tested configuration.
-- `vise.ini`: `text_label_max_overrides = 4096` and `text_label_store_kib = 2048` (already the case in Suspect Native's `native\vise.ini`). Without enough label slots some names will fall back to stock.
-- Enough disk space: ~520 MB installed.
-- Windows PowerShell 5.1 (built into Windows) for the installer.
+- **GTA VI 1.0.2.1**, offline story mode only.
+- **VISE 1.2.6** (1.2.2 or newer in practice; RCO was built and tested with 1.2.6).
+- **Suspect Native 3.0+** — tested on **Suspect Native 3.3.0 + VISE 1.2.6**.
+- RCO uses only VISE APIs, so it should work on any launcher where VISE 1.2.6 works (VODKA, Tequila, larp, LMB…), but only Suspect Native 3.3.0 + VISE 1.2.6 is tested.
+- `vise.ini`: `text_label_max_overrides = 4096` and `text_label_store_kib = 2048` (already the case in Suspect Native's `native\vise.ini`). Without enough label slots some names fall back to stock.
+- ~520 MB of free disk space and Windows PowerShell 5.1 (built into Windows).
 
----
+## Known limits
 
-## Installation
-
-1. **Close the game.**
-2. Download the latest release zip (`Real-Croatia-Overhaul-v0.1.zip`) and extract it anywhere.
-3. Double-click **`Install.cmd`**.
-   - Default target: `E:\suspect\native`. For another folder run `Install.cmd "D:\path\to\native"` or `powershell -ExecutionPolicy Bypass -File Install.ps1 -Target "D:\path\to\native"`.
-   - The installer checks that `vise_core.dll` exists in the target, refuses to run while a supported game process is open, then asks **Install [I] or Uninstall [U]** (Enter = Install).
-4. Start the game as usual (`Pokreni Suspect.bat` or your launcher).
-
-What the installer copies into `<target>`:
-
-- `scripts\real_croatia.luau`, `scripts\real_croatia_landmarks.luau`, `scripts\lib\real_croatia_places.luau`, `scripts\lib\user_real_croatia.luau`
-- `mods\textures\real-croatia\` — 12 sub-folders with 1,070 `.dgtex`
-- `mods\stream\real-croatia\addon\` — 4 × `.zdr` + 4 × `.ztyp` (optional 3D landmarks)
-- `mods\textures\real-croatia\README.md` and `CREDITS.md` (for reference)
-- `real_croatia_install.json` — the manifest used by the uninstaller
-
-It **never** edits `.rpf`/`.ttpf`, saves or other mods.
-
-### ⚠ Conflict with Real Florida Overhaul (and other name/texture mods)
-
-RCO is the Croatian counterpart of [Real Florida Overhaul](https://github.com/ZBGC/Real-Florida-Overhaul) and uses the **same label hashes and the same texture keys**. Do not run RFO and RCO together:
-
-- **Names:** both write to VISE's `_SET_TEXT_LABEL` store keyed by hash — the last writer wins, so RFO names can overwrite Croatian ones (or vice versa).
-- **Textures:** both `Replace` the same slots (RFO in `mods\textures\real-miami`, `real-brands`, `real-apps`, `real-iphone`, `real-south-florida`; RCO in `mods\textures\real-croatia`). Whichever loads last wins per texture, giving a mixed US/Croatian world.
-
-**Recommended:** remove or disable RFO before installing RCO — at minimum its scripts (`real_south_florida.luau`, `real_brands_vi.luau`, `real_apps_vi.luau`, `the_big_w.luau` and the other `real_*.luau` / `lib\real_*` / `lib\user_real_*` files) and its texture folders. The RCO installer does **not** touch RFO; this is a manual step. Other mods that replace the same GTA VI labels or textures (e.g. other city overhauls) conflict the same way; mods in separate folders with their own keys (e.g. Vice Living) are fine.
-
-If names do not change immediately, wait a few seconds after the world loads (VISE loads scripts after the world is ready), then check `vise.log` for `[RealCroatia]` lines.
-
----
-
-## Uninstall
-
-Run `Install.cmd` again and choose **U** (or `Install.ps1 -Uninstall -Target "<target>"`). The uninstaller reads `real_croatia_install.json` and deletes only the files and empty folders RCO created. No game file is touched, so stock GTA VI is restored immediately.
-
----
-
-## File layout
-
-Release zip (`Real-Croatia-Overhaul-v0.1.zip`):
-
-```text
-Real-Croatia-Overhaul-v0.1/
-├─ Install.cmd                    ← double-click installer / uninstaller
-├─ Install.ps1
-├─ README.md                      ← this file (English)
-├─ README.hr.md                   ← Croatian readme
-├─ CREDITS.md                     ← attribution (RFO, VISE, photographers, trademarks)
-├─ LICENSE                        ← MIT (code) + CC BY-SA 4.0 (artwork) + exclusions
-├─ DISCLAIMER.md                  ← fan project / trademark / takedown notice
-├─ CHANGELOG.md
-├─ mods/
-│  ├─ textures/real-croatia/
-│  │  ├─ billboards/    (112)     brands/ (102)       clothes/ (221)
-│  │  ├─ landmarks/     (4)       map/ (106)          phone/ (64)
-│  │  ├─ phone2/        (21)      plates/ (93)        police/ (26)
-│  │  ├─ police-cars/   (197)     roads/ (16)         storefronts/ (108)
-│  └─ stream/real-croatia/addon/
-│     ├─ arena_pula.zdr / .ztyp            zagreb_katedrala.zdr / .ztyp
-│     ├─ dioklecijanova_palaca.zdr / .ztyp sv_marko.zdr / .ztyp
-└─ scripts/
-   ├─ real_croatia.luau
-   ├─ real_croatia_landmarks.luau
-   └─ lib/
-      ├─ real_croatia_places.luau
-      └─ user_real_croatia.luau
-```
-
-Source repository (for developers): `docs/` holds the GitHub Pages site, `build/` and `tools/` hold the generators (Python) and the VISE tools used at build time. Reference material (`assets_raw/`, `assets_sources/`, `tools/`, `build/`, `logs/`, `test_state/`) is **not** published — see `AUDIT.md`.
-
----
-
-## Configuration
-
-- **Turn categories on/off:** edit `scripts\lib\user_real_croatia.luau` (kept across upgrades) or `scripts\lib\real_croatia_places.luau`:
-
-  ```lua
-  local UserCfg = {
-      enabled = {
-          map_descriptions = false,
-          map_store_pois = false,
-      },
-  }
-  return UserCfg
-  ```
-
-- **Landmark spawning:** F9 (cycle), or from another script:
-
-  ```lua
-  vise.events.emit("real_croatia_landmarks:spawn", { model = "arena_pula" })
-  ```
-
-  Models: `arena_pula`, `zagreb_katedrala`, `dioklecijanova_palaca`, `sv_marko`.
-
-- **Skip optional parts:** delete `mods\stream\real-croatia` (3D landmarks), `mods\textures\real-croatia\landmarks`, `scripts\real_croatia_landmarks.luau` after install, or any texture category folder you do not want (e.g. `clothes`).
-
----
-
-## Known limitations
-
-- **3D landmarks are experimental and optional.** They were never confirmed in-game: collision is effectively absent (camera-prop donor), spawn has no heading (orientation may be off), specular/bump slots are stock, and the addon `.ztyp` uses patched bounds (a deliberate deviation from the stock-archetype copy). The landmark addons were still being polished when v0.1 was packaged — if you have trouble with them, do not use them (or remove `mods\stream\real-croatia`).
-- **Not every texture was checked in-game.** All 1,070 `.dgtex` were verified structurally (key, pool, dimensions, format, mips, `action=Replace`, no duplicate keys) and visually through decoded previews; the brands pack was confirmed loading in-game earlier in development. Expect occasional spots to polish (e.g. a logo that reads oddly at distance).
-- **RCO covers 1,070 texture slots, RFO has ~2,880.** Slots RCO does not replace stay stock GTA VI if RFO is removed. If RFO stays installed, its remaining US textures (far-signs, 3D sign models, car badges, extra prints, radio, etc.) may still appear — disable RFO for a clean Croatian world.
-- **Adapted, not 1:1 geography.** Leonida is a peninsula; Croatia is not. The mapping follows size, role and position (see table above).
-- **Currency:** Croatian prices/currency use € where VISE lets us change them (phone apps, textures, text). Engine-level `$` in native UI that VISE cannot safely override stays as-is.
+- **3D landmarks are experimental and optional.** They were not fully tested in game: collision is effectively absent (camera-prop donor), spawn has no heading (orientation may be off), specular/bump slots are stock and the addon `.ztyp` uses patched bounds. If they misbehave, don't use them or delete `mods\stream\real-croatia`.
+- **Not every texture was checked in game.** All 1,070 `.dgtex` were verified structurally (key, pool, dimensions, format, mips, `action=Replace`, no duplicate keys) and visually through decoded previews; the brands pack was confirmed loading in game earlier in development. Occasional rough spots are possible.
+- **RCO covers 1,070 texture slots; RFO has ~2,880.** Slots RCO does not replace stay stock GTA VI.
+- **Adapted, not 1:1 geography.** Leonida is a peninsula, Croatia is not; names follow size, role and position.
+- **Currency:** € where VISE allows it (phone apps, textures, text); engine-level `$` in native UI that VISE cannot safely override stays as-is.
 - **Labels:** VISE's native text store is finite; RCO keeps 306 slots for the game and spills the rest to `vise.gameui.text_override` (512 slots). If the store is exhausted, remaining labels stay stock.
-- **Clothes:** 221 textures replace a subset of RFO's clothing set; other streetwear prints remain stock/RFO. Some jerseys use real player names and numbers in fan-made designs.
-- **No radio, vehicle model, weapon or map-geometry changes** in v0.1.
-- **Requires VISE.** RCO does not work with ViceHook-only setups.
-
----
+- **Clothes:** 221 textures cover a subset of the clothing set; other prints stay stock. Some jerseys use real player names and numbers in fan-made designs.
+- **No radio, vehicle, weapon or map-geometry changes** in v0.1. **VISE is required** — RCO does not work with ViceHook-only setups.
 
 ## Credits
 
-Full attribution is in **[CREDITS.md](CREDITS.md)**. Summary:
+Full attribution, per-photo credits and licenses: **[CREDITS.md](CREDITS.md)**. Thank you!
 
-- **[Real Florida Overhaul](https://github.com/ZBGC/Real-Florida-Overhaul)** by **ZBGC** (MIT) — label hashes, config structure, texture slot keys/records and installer patterns; plus its modules Real South Florida, Real Brands VI, Real Apps VI, Real iPhone, Real Miami Signage (all ZBGC, MIT).
-- **[VISE](https://github.com/letilav0/VISE)** by **letilav0** (MIT) — mod loader, Luau/`vise-textures`/`vise-vfs`, and the `stream_texture.py` / `stream_prop.py` tools used to build RCO. Not shipped.
+- **[Real Florida Overhaul](https://github.com/ZBGC/Real-Florida-Overhaul)** by **ZBGC** (MIT) — label hashes, config structure, texture slot keys and records, installer pattern; plus its modules Real South Florida, Real Brands VI, Real Apps VI, Real iPhone and Real Miami Signage (all ZBGC, MIT).
+- **[VISE](https://github.com/letilav0/VISE)** by **letilav0** (MIT) — mod loader, Luau, `vise-textures`, `vise-vfs`, and the `stream_texture.py` / `stream_prop.py` tools used to build RCO. Not shipped.
 - **[OpenRAGE](https://github.com/Two-Play/openRAGE)** (GPL-3.0) — used only as a tool to read the user's own game dump; not shipped, no code linked.
 - **Vice Living** by **pictoe** — compatibility context only; nothing used or shipped.
-- **Wikimedia Commons photographers** — 24 photos used in textures (Delso, Uhryn, Koreanovsky, Borkovic, TimeTravelRome, Jazzmaster1997, dronepicr, Silverije, and more); full per-photo credits and licenses in [CREDITS.md](CREDITS.md).
-- **OpenStreetMap** — no OSM data is shipped in v0.1 (landmark geometry is 100% procedural).
-- **All trademarks and logos** (Konzum, INA, ZABA, HEP, HNS, Dinamo, Hajduk, Rimac, …) belong to their owners; used nominatively, no affiliation or endorsement.
-
-Thank you also to the GTA modding community — the RFO, VISE, OpenRAGE and Vice Living authors and testers.
-
----
+- **Wikimedia Commons photographers** — 24 photos used in textures (Diego Delso, Larisa Uhryn, Koreanovsky, Paula Borkovic, TimeTravelRome, Jazzmaster1997, dronepicr, Silverije, and more); per-photo credits and licenses are in [CREDITS.md](CREDITS.md).
+- **OpenStreetMap** — no OSM data is shipped in v0.1; landmark geometry is 100% procedural.
+- **All trademarks and logos** (Konzum, INA, ZABA, HEP, HNS, Dinamo, Hajduk, Rimac…) belong to their owners and are used nominatively, without affiliation or endorsement.
 
 ## License
 
 - **Code** (Luau scripts, installer, generators): **MIT License** — `Copyright (c) 2027 Real Croatia Overhaul contributors`; third-party MIT notices: Real Florida Overhaul `Copyright (c) 2026 ZBGC`, VISE `Copyright (c) 2026 letilav0`.
-- **Original artwork** (textures, 3D landmark geometry, docs): **CC BY-SA 4.0** — because several textures incorporate CC BY-SA photographs. Credit "Real Croatia Overhaul contributors" plus the authors in `CREDITS.md`, link the licenses, indicate changes, and share derivatives under the same license.
-- **Not licensed:** third-party trademarks/logos/non-free logos (property of their owners) and game-derived material (edited versions of GTA VI textures/models — Rockstar Games / Take-Two Interactive).
+- **Original artwork** (textures, 3D landmark geometry, docs): **CC BY-SA 4.0** — several textures incorporate CC BY-SA photographs. Credit “Real Croatia Overhaul contributors” plus the authors in `CREDITS.md`, link the licenses, indicate changes and share derivatives under the same license.
+- **Not licensed:** third-party trademarks, logos and non-free marks (property of their owners) and game-derived material (edited versions of GTA VI textures and models — Rockstar Games / Take-Two Interactive).
 
-See **[LICENSE](LICENSE)** for the full text and the exact scope.
-
----
+Full text and exact scope: **[LICENSE](LICENSE)**.
 
 ## Disclaimer
 
-Real Croatia Overhaul is a **fan-made, non-commercial** project for **offline single-player** use. It is **not affiliated with, endorsed by or associated with Rockstar Games, Take-Two Interactive, ZBGC, letilav0, any launcher or any brand, club, agency or person mentioned**. **No game files are included**; you must own GTA VI. RCO does not modify `.rpf`/`.ttpf` archives or saves. All trademarks and copyrighted works belong to their owners. Do not sell RCO or put it behind a paywall.
+Real Croatia Overhaul is a **fan-made, non-commercial** project for **offline single-player** use. It is **not affiliated with, endorsed by or associated with Rockstar Games, Take-Two Interactive, ZBGC, letilav0, any launcher or any brand, club, agency or person mentioned**. **No game files are included**; you must own GTA VI (1.0.2.1). RCO does not modify `.rpf`/`.ttpf` archives or saves. All trademarks and copyrighted works belong to their owners. Do not sell RCO or put it behind a paywall. Full text: **[DISCLAIMER.md](DISCLAIMER.md)**.
 
----
+Takedowns and credit corrections: open an issue on [GitHub](https://github.com/nekiklokan/Real-Croatia-Overhaul/issues) — affected files will be removed or re-credited in the next release.
 
-## Reporting bugs, feedback & takedowns
+## Links
 
-- **Bugs / feedback:** open a GitHub issue with your launcher + VISE version, what you expected, what happened, and the relevant `[RealCroatia]` / `[stream:` / `[textures` lines from `vise.log`.
-- **Takedown / credit corrections:** rights holders (photographers, brands, clubs, agencies, authors) can open an issue or contact the maintainer via GitHub; affected files will be removed or re-credited promptly in the next release.
-
----
-
-## Hrvatski
-
-Hrvatska verzija: **[README.hr.md](README.hr.md)**. Kratko: RCO je fan-made VISE paket koji Leonidu pretvara u Hrvatsku (Split = Vice City, Zagreb = Ambrosia, Velika Gorica = Belville, Rijeka = Port Gellhorn, Osijek = Millport) — 392 zapisa imena (589 labela), 1.070 tekstura u 12 kategorija i 4 eksperimentalne 3D landmarke (F9). Instalacija: zatvori igru, dvoklik na `Install.cmd` (cilj `E:\suspect\native`, odaberi **I**). Deinstalacija: `Install.cmd` → **U**. Ne uključuj RFO i RCO u isto vrijeme. Detalji, licence i zahvale u `README.hr.md`, `CREDITS.md` i `LICENSE`.
-
----
+| | |
+|---|---|
+| Repository | <https://github.com/nekiklokan/Real-Croatia-Overhaul> |
+| Releases / download | <https://github.com/nekiklokan/Real-Croatia-Overhaul/releases> |
+| Issues & feedback | <https://github.com/nekiklokan/Real-Croatia-Overhaul/issues> |
+| Website | [docs/index.html](docs/index.html) — static GitHub Pages site (Croatian) |
+| Croatian README | [README.hr.md](README.hr.md) |
+| Credits | [CREDITS.md](CREDITS.md) · [LICENSE](LICENSE) · [DISCLAIMER.md](DISCLAIMER.md) |
+| Changelog & audit | [CHANGELOG.md](CHANGELOG.md) · [AUDIT.md](AUDIT.md) |
 
 ## For developers
 
-- `docs/` — GitHub Pages site (static HTML/CSS, no JS, no external fonts): open `docs/index.html` locally or enable Pages from `/docs`.
-- Generators (not shipped): Python scripts in `build/` and `tools/hr/`, `tools/3d/landmarks/`; VISE tools in `tools/vise_stream/`. Rebuild: `python build\make_*.py --force`, `python build\verify_*.py`, `python tools\3d\landmarks\build_landmarks.py`.
-- Audit and license compliance notes: `AUDIT.md` (in this release folder) and `CREDITS.md`.
-- The release zip is built with `_tools/build_zip.py` in the release folder.
+- `docs/index.html` is a single static page: inline CSS, no JavaScript, no external fonts or CDNs; it works from `file://` or GitHub Pages (`/docs` on `main`, `.nojekyll` included). [docs/README-dev.md](docs/README-dev.md) lists where each preview in `docs/assets/` comes from.
+- `Install.ps1` accepts `-Target <folder>`, `-Uninstall` and `-NoPause`.
+- Per-category switches live in `scripts\lib\user_real_croatia.luau` (kept across upgrades). Landmark event: `vise.events.emit("real_croatia_landmarks:spawn", { model = "arena_pula" })`; models: `arena_pula`, `zagreb_katedrala`, `dioklecijanova_palaca`, `sv_marko`.
+- Generators and reference material (`build/`, `tools/`, `assets_raw/`, `assets_sources/`) are not published with the pack; see [AUDIT.md](AUDIT.md).
 
 *Real Croatia Overhaul v0.1 — January 2027.*

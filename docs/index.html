@@ -1,562 +1,923 @@
-﻿<!doctype html>
-<html lang="en">
+<!doctype html>
+<html lang="hr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Real Croatia Overhaul â€” Leonida becomes Croatia Â· GTA VI / VISE</title>
-<meta name="description" content="Real Croatia Overhaul (RCO) v0.1 â€” a fan-made VISE pack for GTA VI: Croatian place names, 1,070 textures (brands, billboards, storefronts, road signs, plates, police, phone, clothes) and four experimental 3D landmarks.">
-<meta name="color-scheme" content="dark">
+<title>Real Croatia Overhaul — Leonida govori hrvatski · GTA VI / VISE</title>
+<meta name="description" content="Real Croatia Overhaul (RCO) v0.1 — fan-made VISE paket za GTA VI 1.0.2.1: 392 hrvatska naziva mjesta, 1.070 tekstura u 12 kategorija i četiri opcionalne 3D znamenitosti. Instalacija jednim dvoklikom, bez diranja .rpf datoteka.">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Real Croatia Overhaul — Leonida govori hrvatski">
+<meta property="og:description" content="392 hrvatska imena, 1.070 tekstura i 4 opcionalne 3D znamenitosti u GTA VI — preko VISE-a, bez diranja arhiva igre.">
+<meta property="og:type" content="website">
 <style>
-  :root {
-    --bg: #0b0b0e;
-    --panel: #14151a;
-    --panel-2: #1a1c23;
-    --line: #2a2d37;
-    --text: #f0ede6;
-    --muted: #a8a49b;
-    --red: #e0353f;
-    --red-2: #ff5660;
-    --white: #f7f4ec;
-    --gold: #f2c14e;
-    --green: #58c08a;
-    --radius: 14px;
-    --maxw: 1180px;
-    --mono: ui-monospace, "Cascadia Mono", "Consolas", "SFMono-Regular", Menlo, monospace;
-    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  :root{
+    --navy-950:#051326;
+    --navy-900:#081d38;
+    --navy-800:#0d2a4f;
+    --navy-700:#143a6b;
+    --red:#c8102e;
+    --red-700:#a30d26;
+    --red-300:#ff4a57;
+    --paper:#f7f4ed;
+    --paper-2:#eee8dc;
+    --card:#fffdf9;
+    --ink:#12213a;
+    --ink-2:#2f3e57;
+    --muted:#5c677b;
+    --line:rgba(8,29,56,.14);
+    --line-2:rgba(8,29,56,.26);
+    --shadow:10px 10px 0 rgba(8,29,56,.10);
+    --serif:"Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,Menlo,monospace;
+    --wrap:1160px;
+    --ok:#1c7a4d;
   }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font: 16px/1.65 var(--sans);
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--red-2); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  img { max-width: 100%; height: auto; display: block; }
-  h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
-  h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
-  h3 { font-size: 1.15rem; }
-  p { margin: 0 0 1em; }
-  code, kbd {
-    font-family: var(--mono);
-    font-size: .9em;
-    background: #20222b;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: .08em .4em;
-    color: #ffe9b0;
-    white-space: nowrap;
-  }
-  .wrap { width: min(var(--maxw), 92vw); margin: 0 auto; }
-  .checker {
-    height: 10px;
-    background: conic-gradient(var(--red) 25%, var(--white) 0 50%, var(--red) 0 75%, var(--white) 0) 0 0 / 20px 20px;
-  }
-  .checker.thick { height: 18px; background-size: 36px 36px; }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:86px}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--red-700);text-decoration-thickness:1px;text-underline-offset:3px}
+  a:hover{color:var(--red)}
+  ::selection{background:var(--red);color:#fff}
+  h1,h2,h3,h4{font-family:var(--serif);color:var(--navy-900);line-height:1.08;margin:0 0 .45em;font-weight:700;letter-spacing:.005em}
+  p{margin:0 0 1em}
+  code,kbd{font-family:var(--mono);font-size:.86em;background:rgba(8,29,56,.07);border:1px solid var(--line);border-radius:3px;padding:.08em .38em;color:var(--navy-900);white-space:nowrap}
+  kbd{background:var(--navy-900);border-color:var(--navy-900);color:#fff;font-weight:700}
+  .wrap{width:min(var(--wrap),92vw);margin:0 auto}
+  .skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#fff;color:var(--navy-900);padding:9px 14px;border:1px solid var(--line-2);border-radius:3px;font-weight:700}
+  .skip:focus{left:8px}
+  .flag{height:5px;background:linear-gradient(to bottom,var(--red) 0 33.33%,#fff 33.33% 66.66%,var(--navy-700) 66.66% 100%)}
+  .crest{width:30px;height:34px;flex:none;display:block}
 
   /* ---------- top bar ---------- */
-  .topbar {
-    position: sticky; top: 0; z-index: 20;
-    background: rgba(11, 11, 14, .92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  .topbar .wrap { display: flex; align-items: center; gap: 18px; padding: 12px 0; flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .06em; color: var(--text); text-transform: uppercase; font-size: .92rem; }
-  .brand:hover { text-decoration: none; }
-  .brand .sq { width: 22px; height: 22px; border-radius: 5px; background: conic-gradient(var(--red) 25%, var(--white) 0 50%, var(--red) 0 75%, var(--white) 0) 0 0 / 11px 11px; border: 1px solid rgba(255,255,255,.25); }
-  nav.main { display: flex; gap: 4px 16px; flex-wrap: wrap; margin-left: auto; font-size: .9rem; }
-  nav.main a { color: var(--muted); font-weight: 600; }
-  nav.main a:hover { color: var(--white); text-decoration: none; }
+  .top{position:sticky;top:0;z-index:50;background:rgba(247,244,237,.96);-webkit-backdrop-filter:saturate(1.2) blur(8px);backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line);box-shadow:0 6px 24px rgba(8,29,56,.06)}
+  .topin{display:flex;align-items:center;gap:10px 24px;padding:11px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--navy-900);margin-right:auto}
+  .brand b{font-family:var(--serif);font-size:1.02rem;letter-spacing:.14em;text-transform:uppercase;line-height:1;display:block}
+  .brand small{display:block;font:700 .6rem/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-top:5px}
+  .nav{display:flex;align-items:center;gap:2px 20px;flex-wrap:wrap;font-size:.9rem}
+  .nav a{color:var(--ink-2);text-decoration:none;font-weight:600;padding:5px 0;border-bottom:2px solid transparent}
+  .nav a:hover{color:var(--navy-900);border-bottom-color:var(--red)}
+  .nav a.gh{background:var(--navy-900);color:#fff;padding:7px 13px;border-radius:3px;border:0;font-weight:700}
+  .nav a.gh:hover{background:var(--red);color:#fff}
 
   /* ---------- hero ---------- */
-  .hero {
-    position: relative;
-    background:
-      radial-gradient(900px 420px at 12% -10%, rgba(224, 53, 63, .30), transparent 60%),
-      radial-gradient(700px 380px at 92% 8%, rgba(247, 244, 236, .08), transparent 60%),
-      var(--bg);
-    border-bottom: 1px solid var(--line);
-  }
-  .hero .wrap { padding: 64px 0 52px; }
-  .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .78rem; font-weight: 700; color: var(--gold); margin-bottom: 14px; }
-  .hero h1 { font-size: clamp(2.3rem, 6vw, 4.6rem); font-weight: 900; text-transform: uppercase; letter-spacing: -.02em; margin-bottom: 18px; }
-  .hero h1 .accent { color: var(--red-2); }
-  .hero .lead { font-size: clamp(1.02rem, 1.6vw, 1.22rem); color: #d6d2c8; max-width: 780px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 26px; padding: 0; list-style: none; }
-  .chips li { font-size: .82rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
-  .chips li.red { border-color: rgba(224, 53, 63, .55); color: #ffd4d6; background: rgba(224, 53, 63, .16); }
-  .chips li.green { border-color: rgba(88, 192, 138, .5); color: #c9f3dc; background: rgba(88, 192, 138, .12); }
-  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 800; letter-spacing: .01em; border: 1px solid var(--line); color: var(--text); background: var(--panel); }
-  .btn:hover { text-decoration: none; border-color: #4a4f60; }
-  .btn.primary { background: var(--red); border-color: var(--red); color: #fff; }
-  .btn.primary:hover { background: var(--red-2); border-color: var(--red-2); }
-  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 38px; }
-  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 16px 14px; }
-  .stat b { display: block; font-size: clamp(1.35rem, 2.6vw, 2rem); font-weight: 900; letter-spacing: -.02em; color: var(--white); line-height: 1.1; }
-  .stat span { display: block; font-size: .8rem; color: var(--muted); margin-top: 4px; line-height: 1.35; }
-  .stat.red b { color: var(--red-2); }
+  .hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 520px at 88% 6%,rgba(200,16,46,.40),transparent 62%),radial-gradient(760px 500px at 2% 100%,rgba(30,92,175,.42),transparent 62%),linear-gradient(158deg,var(--navy-900) 0%,var(--navy-950) 58%,#071a33 100%)}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:conic-gradient(rgba(255,255,255,.06) 25%,transparent 0 50%,rgba(255,255,255,.06) 0 75%,transparent 0) 0 0/72px 72px;-webkit-mask-image:linear-gradient(112deg,transparent 40%,#000 90%);mask-image:linear-gradient(112deg,transparent 40%,#000 90%)}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(to right,var(--red) 0 33.33%,#fff 33.33% 66.66%,var(--navy-700) 66.66% 100%)}
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.28fr) minmax(280px,.72fr);gap:46px;align-items:center;padding:74px 0 86px}
+  .eyebrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:700 .73rem/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#ffb6be;margin:0 0 18px}
+  .eyebrow::before{content:"";width:26px;height:3px;background:var(--red-300);flex:none}
+  h1.wordmark{font-size:clamp(2.7rem,6.3vw,5.2rem);line-height:.93;letter-spacing:.008em;text-transform:uppercase;color:#fff;margin:0 0 16px;font-weight:700}
+  h1.wordmark span{display:block;color:var(--red-300)}
+  .tagline{font-family:var(--serif);font-style:italic;font-size:clamp(1.45rem,2.5vw,2.05rem);line-height:1.2;color:#f6e7c9;margin:0 0 16px}
+  .lead{font-size:clamp(1rem,1.25vw,1.12rem);color:#d5dfee;max-width:62ch;margin:0 0 26px}
+  .lead strong{color:#fff}
+  .lead code{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.24);color:#fff}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:3px;font-weight:700;font-size:.95rem;text-decoration:none;border:1.5px solid transparent;transition:transform .12s ease,background .12s ease,border-color .12s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-red{background:var(--red);color:#fff;border-color:var(--red)}
+  .btn-red:hover{background:#e0203c;color:#fff;border-color:#e0203c}
+  .btn-ghost{background:#fff;color:var(--navy-900);border-color:#fff}
+  .btn-ghost:hover{background:#f6e7c9;color:var(--navy-900);border-color:#f6e7c9}
+  .btn-line{background:transparent;color:#fff;border-color:rgba(255,255,255,.46)}
+  .btn-line:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.08)}
+  .meta{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0}
+  .meta li{font:700 .69rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border:1px solid rgba(255,255,255,.22);border-radius:2px;color:#dfe7f3;background:rgba(255,255,255,.045)}
+  .pass{position:relative;justify-self:end;width:min(100%,332px);background:linear-gradient(180deg,#fffdf8,#f3ecdf);color:var(--navy-900);padding:20px 22px 0;border-radius:3px;box-shadow:14px 14px 0 rgba(200,16,46,.88),0 26px 54px rgba(0,0,0,.38);transform:rotate(1.4deg)}
+  .pass-top{display:flex;justify-content:space-between;gap:10px;font:700 .6rem/1.2 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border-bottom:1px dashed var(--line-2);padding-bottom:10px;margin-bottom:16px}
+  .pass-top b{color:var(--red)}
+  .pass-crest{width:78px;height:88px;margin:0 0 12px}
+  .pass-name{font-family:var(--serif);font-weight:700;font-size:1.78rem;line-height:.98;text-transform:uppercase;letter-spacing:.05em;margin:0 0 6px;color:var(--navy-900)}
+  .pass-sub{font-family:var(--serif);font-style:italic;font-size:1.02rem;color:var(--red);margin:0 0 16px}
+  .pass-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin:0 0 18px;padding:14px 0 0;border-top:1px solid var(--line)}
+  .pass-stats div{min-width:0}
+  .pass-stats dt{font-family:var(--serif);font-weight:700;font-size:1.55rem;line-height:1;color:var(--navy-900)}
+  .pass-stats dd{margin:4px 0 0;font:700 .62rem/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .pass-foot{height:10px;margin:0 -22px;background:conic-gradient(var(--red) 25%,#fff 0 50%,var(--red) 0 75%,#fff 0) 0 0/20px 20px}
+  .stamp{position:absolute;top:-18px;right:-14px;width:84px;height:84px;border-radius:50%;border:2px solid var(--red);outline:1px solid var(--red);outline-offset:-6px;background:rgba(255,253,248,.94);color:var(--red);display:grid;place-items:center;text-align:center;font:700 .8rem/1.05 var(--mono);letter-spacing:.04em;transform:rotate(11deg);box-shadow:0 4px 14px rgba(0,0,0,.2)}
+  .stamp b{display:block;font-size:1rem}
+  .stamp small{display:block;font-size:.48rem;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
 
   /* ---------- sections ---------- */
-  section { padding: 68px 0; border-bottom: 1px solid var(--line); }
-  section:nth-of-type(even) { background: #0e0f13; }
-  .kicker { text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 800; color: var(--red-2); margin-bottom: 8px; }
-  .sub { color: var(--muted); max-width: 760px; }
-  .grid-2 { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 34px; align-items: start; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
-  .card h3 { margin-bottom: .35em; }
-  .card p:last-child { margin-bottom: 0; }
-  .muted { color: var(--muted); }
-  .small { font-size: .86rem; }
-  figure { margin: 0; }
-  .shot { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-  .shot a { display: block; }
-  .shot img { width: 100%; background: #0a0a0c; }
-  .shot figcaption { padding: 10px 14px 12px; font-size: .86rem; color: var(--muted); border-top: 1px solid var(--line); }
-  .shot figcaption b { color: var(--text); }
+  .sec{padding:84px 0;border-bottom:1px solid var(--line)}
+  .sec.alt{background:linear-gradient(180deg,var(--paper-2),var(--paper))}
+  .sechead{max-width:780px;margin-bottom:34px}
+  .kicker{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:700 .72rem/1.2 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
+  .kicker .no{background:var(--navy-900);color:#fff;padding:4px 6px;border-radius:2px;letter-spacing:.06em;font-size:.66rem}
+  .kicker .en{color:var(--muted);font-weight:600;letter-spacing:.14em}
+  .kicker .en::before{content:"/ ";color:var(--line-2)}
+  h2{font-size:clamp(1.9rem,3.6vw,2.85rem);margin:0 0 12px}
+  h2 em{font-style:italic;color:var(--red)}
+  .sub{color:var(--muted);font-size:1.03rem;max-width:70ch;margin:0}
+  .sub code{white-space:normal;word-break:break-word}
 
   /* ---------- map ---------- */
-  .map-figure { max-width: 560px; margin: 0 auto; }
-  .map-list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
-  .map-list li { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
-  .map-list .from { color: var(--muted); min-width: 132px; font-size: .92rem; }
-  .map-list .arrow { color: var(--red-2); font-weight: 800; }
-  .map-list .to { font-weight: 800; color: var(--white); }
+  .mapgrid{display:grid;grid-template-columns:minmax(0,352px) minmax(0,1fr);gap:46px;align-items:start}
+  .mapfig{margin:0;background:var(--card);border:1px solid var(--line-2);padding:10px;border-radius:2px;box-shadow:var(--shadow)}
+  .mapfig img{width:100%;border:1px solid var(--line)}
+  .mapfig figcaption{padding:10px 4px 2px;font-size:.82rem;color:var(--muted);line-height:1.5}
+  .mapfig figcaption b{color:var(--navy-900);font-family:var(--serif);font-size:.95rem}
+  .mapmain{min-width:0}
+  .mapmain h3{font-size:clamp(1.35rem,2.1vw,1.75rem);margin:0 0 12px}
+  .mapmain > p{color:var(--ink-2);max-width:70ch}
+  .counties{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0 0 22px}
+  .counties li{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line-2);border-radius:2px;padding:7px 10px;font:700 .69rem/1.1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--navy-900)}
+  .counties li::before{content:"";width:7px;height:7px;background:var(--red);flex:none}
+  .maplist{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px}
+  .maplist li{display:grid;grid-template-columns:132px 20px minmax(0,1fr);gap:3px 8px;align-items:baseline;padding:11px 14px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--navy-900);border-radius:2px}
+  .maplist li:nth-child(even){border-left-color:var(--red)}
+  .maplist .from{font:700 .72rem/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .maplist .arr{color:var(--red);font-weight:800}
+  .maplist .to{font-family:var(--serif);font-weight:700;font-size:1.2rem;color:var(--navy-900);line-height:1.2}
+  .maplist .mnote{grid-column:3;font-size:.84rem;color:var(--muted);line-height:1.5}
+  .mapfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+  .mapfacts div{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:11px 13px}
+  .mapfacts dt{font:700 .66rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+  .mapfacts dd{margin:0;font-size:.86rem;line-height:1.5;color:var(--ink-2)}
 
-  /* ---------- features ---------- */
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
-  .cards .card .num { font-size: 1.9rem; font-weight: 900; color: var(--red-2); line-height: 1; margin-bottom: 6px; letter-spacing: -.02em; }
-  .cards .card .num small { font-size: .95rem; color: var(--muted); font-weight: 700; letter-spacing: 0; }
-  .table-wrap { overflow-x: auto; margin-top: 26px; border: 1px solid var(--line); border-radius: var(--radius); }
-  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
-  th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { background: var(--panel-2); font-size: .76rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  tr:last-child td { border-bottom: 0; }
-  tfoot td { font-weight: 800; background: var(--panel-2); }
-  .note { border-left: 3px solid var(--gold); background: rgba(242, 193, 78, .07); padding: 12px 16px; border-radius: 0 10px 10px 0; color: #e9e3d2; }
-  .warn { border-left: 3px solid var(--red); background: rgba(224, 53, 63, .09); padding: 14px 18px; border-radius: 0 10px 10px 0; }
-  .warn b { color: #ffd4d6; }
-  .ok { border-left: 3px solid var(--green); background: rgba(88, 192, 138, .08); padding: 12px 16px; border-radius: 0 10px 10px 0; }
+  /* ---------- what changes ---------- */
+  .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:0 0 22px}
+  .bcard{position:relative;grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:2px;padding:20px 20px 22px;overflow:hidden;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+  .bcard:hover{transform:translateY(-2px);border-color:var(--line-2);box-shadow:var(--shadow)}
+  .bcard::after{content:"";position:absolute;right:0;bottom:0;width:42px;height:14px;background:conic-gradient(var(--red) 25%,var(--card) 0 50%,var(--red) 0 75%,var(--card) 0) 0 0/14px 14px}
+  .bcard.w4{grid-column:span 4}
+  .bcard.w3{grid-column:span 3}
+  .bcard h3{font-size:1.27rem;margin:0 0 6px}
+  .bcard p{font-size:.9rem;line-height:1.55;color:var(--ink-2);margin:0 0 8px}
+  .bcard p:last-child{margin-bottom:0}
+  .bcard p.bnum{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 9px;font-family:var(--serif);font-weight:700;font-size:clamp(2rem,3.3vw,2.65rem);line-height:1;color:var(--red);margin:0 0 9px}
+  .bcard p.bnum .of{font-family:var(--sans);font-size:.46em;color:var(--muted);font-weight:600;letter-spacing:.01em}
+  .bcard p.bnum .badge-x{font:700 .6rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--red);padding:4px 6px;border-radius:2px;align-self:center}
+  .bcard .btags{display:flex;flex-wrap:wrap;gap:5px}
+  .bcard .btags code{font-size:.71rem;white-space:normal;word-break:break-word}
+  .cats{margin:0 0 20px;background:var(--card);border:1px solid var(--line);border-radius:2px}
+  .cats summary,details.tweaks summary{display:flex;justify-content:space-between;align-items:baseline;gap:8px 18px;flex-wrap:wrap;padding:15px 18px;cursor:pointer;list-style:none}
+  .cats summary::-webkit-details-marker,details.tweaks summary::-webkit-details-marker{display:none}
+  .cats summary .st,details.tweaks summary .st{font-family:var(--serif);font-weight:700;font-size:1.1rem;color:var(--navy-900)}
+  .cats summary .st::before,details.tweaks summary .st::before{content:"+ ";font-family:var(--mono);color:var(--red);font-weight:700}
+  .cats[open] summary .st::before,details.tweaks[open] summary .st::before{content:"– "}
+  .cats summary small,details.tweaks summary small{font:700 .68rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .cats[open] summary,details.tweaks[open] summary{border-bottom:1px solid var(--line)}
+  .tablewrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:.86rem}
+  th,td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font:700 .64rem/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:rgba(8,29,56,.035);white-space:nowrap}
+  td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  tbody tr:last-child td{border-bottom:0}
+  tfoot td{font-weight:700;background:rgba(8,29,56,.035);color:var(--navy-900)}
+  .note{padding:14px 18px;border-left:3px solid var(--navy-900);background:rgba(8,29,56,.045);border-radius:0 2px 2px 0;font-size:.9rem;line-height:1.6;color:var(--ink-2)}
+  .note b{color:var(--navy-900)}
+  .note.warn{border-left-color:var(--red);background:rgba(200,16,46,.06)}
+  .note.ok{border-left-color:var(--ok);background:rgba(28,122,77,.07)}
+  .note code{white-space:normal;word-break:break-word}
 
   /* ---------- gallery ---------- */
-  .gal-group { margin-top: 36px; }
-  .gal-group h3 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-  .gal-group h3 span { font-size: .84rem; font-weight: 500; color: var(--muted); }
-  .gal { display: grid; gap: 14px; }
-  .gal.c2 { grid-template-columns: repeat(2, 1fr); }
-  .gal.c3 { grid-template-columns: repeat(3, 1fr); }
-  .gal.c4 { grid-template-columns: repeat(4, 1fr); }
-  .gal .span2 { grid-column: span 2; }
-  .gal .span3 { grid-column: 1 / -1; }
-  .gal .tall img { max-height: 620px; width: auto; margin: 0 auto; }
+  .masonry{columns:3;column-gap:18px}
+  .gitem{break-inside:avoid;margin:0 0 18px;background:var(--card);border:1px solid var(--line);border-radius:2px;overflow:hidden;box-shadow:0 1px 0 rgba(8,29,56,.04)}
+  .gitem a{display:block;background:#0b1626;overflow:hidden}
+  .gitem img{width:100%;height:auto;transition:transform .28s ease}
+  .gitem a:hover img{transform:scale(1.025)}
+  .gcap{padding:11px 13px 13px;border-top:1px solid var(--line)}
+  .gtag{display:inline-block;font:700 .6rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--navy-900);padding:4px 6px;border-radius:2px;margin-bottom:7px}
+  .gitem:nth-child(3n+1) .gtag{background:var(--red)}
+  .gcap b{display:block;font-family:var(--serif);font-size:1.04rem;line-height:1.22;color:var(--navy-900);margin-bottom:4px}
+  .gcap p{margin:0;font-size:.82rem;line-height:1.5;color:var(--muted)}
 
   /* ---------- install ---------- */
-  .steps { counter-reset: step; list-style: none; padding: 0; margin: 22px 0; display: grid; gap: 12px; }
-  .steps li { position: relative; padding: 14px 16px 14px 58px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
-  .steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 16px; top: 14px; width: 28px; height: 28px; border-radius: 8px; background: var(--red); color: #fff; font-weight: 900; display: grid; place-items: center; font-size: .9rem; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 22px; }
-  .req { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
-  .req li { padding-left: 22px; position: relative; }
-  .req li::before { content: ""; position: absolute; left: 0; top: .55em; width: 9px; height: 9px; border-radius: 2px; background: var(--red); }
-  pre { margin: 12px 0 0; padding: 14px 16px; background: #0a0a0d; border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; font: .84rem/1.55 var(--mono); color: #d9d5cb; }
-  pre code { background: none; border: 0; padding: 0; color: inherit; white-space: pre; }
+  .instgrid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:30px;align-items:start}
+  .steps{list-style:none;counter-reset:s;padding:0;margin:0 0 14px;display:grid;gap:11px}
+  .steps > li{counter-increment:s;position:relative;padding:15px 18px 15px 64px;background:var(--card);border:1px solid var(--line);border-radius:2px;font-size:.93rem;line-height:1.6;color:var(--ink-2)}
+  .steps > li::before{content:counter(s,decimal-leading-zero);position:absolute;left:17px;top:14px;font-family:var(--serif);font-weight:700;font-size:1.5rem;line-height:1;color:var(--red)}
+  .steps > li b{color:var(--navy-900)}
+  .steps ul{list-style:none;margin:8px 0 6px;padding:0;display:grid;gap:6px}
+  .steps ul li{padding:8px 12px;background:rgba(8,29,56,.045);border:1px dashed var(--line);border-radius:2px;font-size:.86rem;line-height:1.55}
+  .steps code{white-space:normal;word-break:break-word}
+  .small{font-size:.86rem;color:var(--muted);line-height:1.6}
+  .instside{display:grid;gap:14px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:18px 20px}
+  .panel h3{display:flex;align-items:center;gap:9px;font-size:1.14rem;margin:0 0 10px}
+  .panel h3::before{content:"";width:9px;height:9px;background:var(--red);flex:none}
+  .panel.warn{border-left:3px solid var(--red)}
+  .panel.ok{border-left:3px solid var(--ok)}
+  .panel p{font-size:.89rem;line-height:1.6;color:var(--ink-2);margin:0 0 8px}
+  .panel p:last-child{margin-bottom:0}
+  .panel code{white-space:normal;word-break:break-word}
+  .req{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:.88rem;line-height:1.55;color:var(--ink-2)}
+  .req li{position:relative;padding-left:18px}
+  .req li::before{content:"";position:absolute;left:0;top:.52em;width:7px;height:7px;background:var(--navy-900)}
+  .req li:nth-child(even)::before{background:var(--red)}
+  .req b{color:var(--navy-900)}
+  .req code{white-space:normal;word-break:break-word}
+  details.tweaks{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-radius:2px}
+  .tweakbody{padding:4px 18px 18px}
+  .tweakbody p{font-size:.87rem;color:var(--ink-2);margin:8px 0 0}
+  pre{margin:10px 0 0;padding:13px 15px;background:var(--navy-950);color:#e8eef7;border-radius:2px;overflow-x:auto;font: .8rem/1.55 var(--mono)}
+  pre code{background:none;border:0;padding:0;color:inherit;white-space:pre}
 
-  /* ---------- credits / disclaimer ---------- */
-  .credits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px; }
-  .credits .card { padding: 16px 18px; }
-  .credits h3 { font-size: 1rem; }
-  .credits p { font-size: .9rem; color: #cfcbc2; margin: 0; }
-  .disclaimer { margin-top: 22px; }
-  .disclaimer p:last-child { margin-bottom: 0; }
+  /* ---------- credits ---------- */
+  .creditgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .ccard{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--navy-900);border-radius:2px;padding:18px 20px}
+  .ccard:nth-child(even){border-top-color:var(--red)}
+  .ccard h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:1.08rem;margin:0 0 6px}
+  .ccard h3 span{font:700 .63rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+  .ccard p{margin:0 0 8px;font-size:.88rem;line-height:1.58;color:var(--ink-2)}
+  .ccard p:last-child{margin-bottom:0}
+  .ccard a{font-size:.84rem;word-break:break-word}
+  .ccard code{white-space:normal;word-break:break-word}
+  .creditmore{margin:20px 0 0;font-size:.92rem;color:var(--ink-2)}
 
-  footer { padding: 34px 0 46px; color: var(--muted); font-size: .86rem; }
-  footer .wrap { display: flex; gap: 14px 28px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-  footer nav { display: flex; gap: 16px; flex-wrap: wrap; }
+  /* ---------- disclaimer ---------- */
+  .disc{background:var(--card);border:1px solid var(--line-2);border-top:4px solid var(--red);border-radius:2px;padding:26px 28px;box-shadow:var(--shadow)}
+  .disc .big{font-family:var(--serif);font-size:clamp(1.15rem,2vw,1.45rem);line-height:1.3;color:var(--navy-900);margin:0 0 20px;max-width:60ch}
+  .disc .big strong{color:var(--red)}
+  .discgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+  .discgrid h3{font-size:1.02rem;margin:0 0 5px}
+  .discgrid p{margin:0;font-size:.88rem;line-height:1.6;color:var(--ink-2)}
+  .discgrid code{white-space:normal;word-break:break-word}
+  .discfoot{margin:20px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted)}
 
-  @media (max-width: 960px) {
-    .stats { grid-template-columns: repeat(3, 1fr); }
-    .cards { grid-template-columns: repeat(2, 1fr); }
-    .grid-2, .cols { grid-template-columns: 1fr; }
-    .gal.c4 { grid-template-columns: repeat(2, 1fr); }
-    .gal.c3 { grid-template-columns: repeat(2, 1fr); }
+  /* ---------- footer ---------- */
+  .foot{background:var(--navy-950);color:#c9d4e4;font-size:.86rem}
+  .checker{height:12px;background:conic-gradient(var(--red) 25%,#fff 0 50%,var(--red) 0 75%,#fff 0) 0 0/24px 24px}
+  .footin{display:grid;gap:18px;padding:34px 0 44px}
+  .footbrand{display:flex;align-items:center;gap:12px}
+  .footbrand .crest{width:36px;height:41px}
+  .footbrand b{display:block;font-family:var(--serif);font-size:1.15rem;letter-spacing:.13em;text-transform:uppercase;color:#fff;line-height:1}
+  .footbrand span{display:block;font:700 .64rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#8fa3c0;margin-top:5px}
+  .footnav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:14px 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+  .footnav a{color:#e7edf6;text-decoration:none;font-weight:600;font-size:.84rem}
+  .footnav a:hover{color:#fff;text-decoration:underline}
+  .fine{margin:0;color:#8fa3c0;font-size:.78rem;line-height:1.65;max-width:92ch}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1000px){
+    .hero .wrap{grid-template-columns:1fr;gap:44px;padding:58px 0 70px}
+    .pass{justify-self:start;transform:none;margin-left:6px}
+    .mapgrid{grid-template-columns:1fr;gap:34px}
+    .mapfig{max-width:400px;margin:0 auto}
+    .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .bcard,.bcard.w2,.bcard.w3{grid-column:span 1}
+    .bcard.w4{grid-column:span 2}
+    .masonry{columns:2}
+    .instgrid{grid-template-columns:1fr}
   }
-  @media (max-width: 640px) {
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .cards, .credits, .gal.c2, .gal.c3, .gal.c4 { grid-template-columns: 1fr; }
-    .gal .span2 { grid-column: auto; }
-    nav.main { margin-left: 0; }
-    section { padding: 52px 0; }
-    .hero .wrap { padding: 44px 0 38px; }
+  @media (max-width:820px){
+    html{scroll-padding-top:116px}
+    .topin{padding:9px 0 0;gap:0}
+    .brand{margin-right:0;padding-bottom:9px}
+    .nav{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px;padding:9px 0 11px;border-top:1px solid var(--line);scrollbar-width:none}
+    .nav::-webkit-scrollbar{display:none}
+    .nav a{white-space:nowrap;flex:0 0 auto}
+  }
+  @media (max-width:660px){
+    .sec{padding:58px 0}
+    .bento{grid-template-columns:1fr}
+    .bcard.w4{grid-column:span 1}
+    .masonry{columns:1}
+    .creditgrid,.discgrid,.mapfacts{grid-template-columns:1fr}
+    .disc{padding:20px 18px}
+    .maplist li{grid-template-columns:1fr;gap:1px}
+    .maplist .arr{display:none}
+    .maplist .mnote{grid-column:1}
+    .pass{padding:18px 18px 0}
+    .pass-foot{margin:0 -18px}
+    .stamp{right:-6px;top:-16px;width:76px;height:76px}
+    .lead{font-size:.98rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none !important}
   }
 </style>
 </head>
-<body>
+<body id="vrh">
 
-<header class="topbar">
-  <div class="wrap">
-    <a class="brand" href="#top"><span class="sq" aria-hidden="true"></span> Real Croatia Overhaul</a>
-    <nav class="main" aria-label="Sections">
-      <a href="#map">Map</a>
-      <a href="#features">Features</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#install">Install</a>
-      <a href="#credits">Credits</a>
-      <a href="#disclaimer">Disclaimer</a>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="crestClip"><path d="M32 4L57 11V33C57 48 46.5 58 32 66C17.5 58 7 48 7 33V11Z"/></clipPath>
+    <symbol id="rco-crest" viewBox="0 0 64 72">
+      <path d="M32 4L57 11V33C57 48 46.5 58 32 66C17.5 58 7 48 7 33V11Z" fill="#ffffff"/>
+      <g clip-path="url(#crestClip)" fill="#c8102e">
+        <rect x="7" y="12" width="10" height="10"/><rect x="27" y="12" width="10" height="10"/><rect x="47" y="12" width="10" height="10"/>
+        <rect x="17" y="22" width="10" height="10"/><rect x="37" y="22" width="10" height="10"/>
+        <rect x="7" y="32" width="10" height="10"/><rect x="27" y="32" width="10" height="10"/><rect x="47" y="32" width="10" height="10"/>
+        <rect x="17" y="42" width="10" height="10"/><rect x="37" y="42" width="10" height="10"/>
+        <rect x="7" y="52" width="10" height="10"/><rect x="27" y="52" width="10" height="10"/><rect x="47" y="52" width="10" height="10"/>
+      </g>
+      <path d="M32 4L57 11V33C57 48 46.5 58 32 66C17.5 58 7 48 7 33V11Z" fill="none" stroke="#081d38" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#sadrzaj">Preskoči na sadržaj</a>
+
+<header class="top">
+  <div class="flag" aria-hidden="true"></div>
+  <div class="wrap topin">
+    <a class="brand" href="#vrh" aria-label="Real Croatia Overhaul — početak stranice">
+      <svg class="crest" aria-hidden="true"><use href="#rco-crest"/></svg>
+      <span><b>Real Croatia Overhaul</b><small>RCO · v0.1</small></span>
+    </a>
+    <nav class="nav" aria-label="Glavna navigacija">
+      <a href="#mapa">Mapa</a>
+      <a href="#mijenja">Što mijenja</a>
+      <a href="#galerija">Galerija</a>
+      <a href="#instalacija">Instalacija</a>
+      <a href="#krediti">Krediti</a>
+      <a href="#odricanje">Odricanje</a>
+      <a class="gh" href="https://github.com/nekiklokan/Real-Croatia-Overhaul">GitHub ↗</a>
     </nav>
   </div>
 </header>
 
-<main id="top">
+<main id="sadrzaj">
 
   <!-- ================= HERO ================= -->
-  <section class="hero" style="border-bottom:0;padding:0">
-    <div class="checker thick" aria-hidden="true"></div>
+  <section class="hero" aria-label="Real Croatia Overhaul">
     <div class="wrap">
-      <div class="eyebrow">Fan-made VISE pack Â· GTA VI 1.0.2.1 Â· v0.1</div>
-      <h1>Leonida becomes <span class="accent">Croatia</span>.</h1>
-      <p class="lead">
-        <strong>Real Croatia Overhaul (RCO)</strong> turns the map of GTA VI into an adapted Croatia:
-        Croatian place names, brands, billboards, storefronts, road signs, license plates, police,
-        phone apps, wallpapers and clothes â€” plus four hand-built 3D landmarks. Installed through
-        VISE without touching a single <code>.rpf</code> or <code>.ttpf</code> file.
-      </p>
-      <ul class="chips">
-        <li class="red">v0.1</li>
-        <li>GTA VI 1.0.2.1</li>
-        <li>VISE 1.2.6</li>
-        <li>Suspect Native 3.0+</li>
-        <li class="green">Code: MIT</li>
-        <li>Artwork: CC BY-SA 4.0</li>
-        <li>Fan-made Â· non-commercial Â· offline</li>
-      </ul>
-      <div class="btns">
-        <a class="btn primary" href="https://github.com/nekiklokan/Real-Croatia-Overhaul/releases/latest">Download v0.1 (GitHub Releases)</a>
-        <a class="btn" href="#install">How to install</a>
-        <a class="btn" href="https://github.com/nekiklokan/Real-Croatia-Overhaul">Source &amp; docs on GitHub</a>
+      <div>
+        <p class="eyebrow">Fan-made VISE paket · GTA VI 1.0.2.1 · v0.1</p>
+        <h1 class="wordmark">Real Croatia <span>Overhaul</span></h1>
+        <p class="tagline">Leonida govori hrvatski.</p>
+        <p class="lead"><strong>RCO</strong> je fan-made VISE paket koji GTA VI pretvara u prilagođenu Hrvatsku: 392 hrvatska naziva mjesta, 1.070 zamjenskih tekstura u 12 kategorija i četiri opcionalne 3D znamenitosti. Instalira se u VISE mapu jednim dvoklikom — bez diranja ijedne <code>.rpf</code> ili <code>.ttpf</code> datoteke.</p>
+        <div class="actions">
+          <a class="btn btn-red" href="https://github.com/nekiklokan/Real-Croatia-Overhaul/releases/latest">Preuzmi v0.1</a>
+          <a class="btn btn-ghost" href="#instalacija">Kako instalirati</a>
+          <a class="btn btn-line" href="https://github.com/nekiklokan/Real-Croatia-Overhaul">GitHub</a>
+        </div>
+        <ul class="meta" aria-label="Ključni podaci">
+          <li>GTA VI 1.0.2.1</li>
+          <li>VISE 1.2.6</li>
+          <li>Suspect Native 3.3.0</li>
+          <li>Kod: MIT</li>
+          <li>Umjetnost: CC BY-SA 4.0</li>
+          <li>Fan-made · nekomercijalno</li>
+        </ul>
       </div>
-      <div class="stats" role="list">
-        <div class="stat red" role="listitem"><b>392 / 589</b><span>place-name entries / text labels</span></div>
-        <div class="stat red" role="listitem"><b>1,070</b><span>replacement textures (.dgtex, ~507 MB)</span></div>
-        <div class="stat" role="listitem"><b>12</b><span>texture categories</span></div>
-        <div class="stat" role="listitem"><b>56</b><span>brands Â· 216 brand POIs</span></div>
-        <div class="stat" role="listitem"><b>4</b><span>3D landmarks (experimental, F9)</span></div>
-      </div>
+
+      <aside class="pass" aria-label="RCO u brojkama">
+        <div class="pass-top"><span>Republika Hrvatska · Leonida</span><b>v0.1</b></div>
+        <svg class="crest pass-crest" aria-hidden="true"><use href="#rco-crest"/></svg>
+        <p class="pass-name">Real Croatia<br>Overhaul</p>
+        <p class="pass-sub">Leonida · Hrvatska</p>
+        <dl class="pass-stats">
+          <div><dt>392</dt><dd>imena · 589 labela</dd></div>
+          <div><dt>1.070</dt><dd>tekstura · 12 kategorija</dd></div>
+          <div><dt>4</dt><dd>3D znamenitosti · F9</dd></div>
+          <div><dt>0</dt><dd>diranih .rpf datoteka</dd></div>
+        </dl>
+        <div class="pass-foot" aria-hidden="true"></div>
+        <div class="stamp" aria-hidden="true"><span><b>v0.1</b><small>fan-made</small></span></div>
+      </aside>
     </div>
   </section>
 
-  <!-- ================= MAP ================= -->
-  <section id="map">
+  <!-- ================= MAPA ================= -->
+  <section class="sec" id="mapa">
     <div class="wrap">
-      <div class="kicker">The map</div>
-      <h2>One peninsula, re-imagined as Croatia</h2>
-      <p class="sub">RCO adapts rather than mirrors geography: Leonida stays a peninsula, and Croatian names are assigned by size, role and position. The five original counties become five macro-counties (Å¾upanije), the coast becomes Dalmatia, the inland capital region becomes Zagreb, and the east becomes Slavonia.</p>
-      <div class="grid-2" style="margin-top:28px">
-        <figure class="shot map-figure">
-          <a href="assets/map.png"><img src="assets/map.png" alt="Edited GTA VI map of Leonida renamed to Croatia: counties Gorsko-podravska, Kvarnersko-savska, Zadarsko-turopoljska, Splitsko-dalmatinska and Kupsko-neretvanska, with cities Zagreb, Split, Rijeka, Osijek, Zadar, Pula, Dubrovnik and highways A1â€“A11."></a>
-          <figcaption><b>Concept map</b> â€” Leonida with Croatian counties, cities, islands and highways (source: <code>mapa_hrvatska_prijedlog.png</code>).</figcaption>
+      <div class="sechead">
+        <p class="kicker"><span class="no">01</span> Mapa <span class="en">The map</span></p>
+        <h2>Leonida ostaje poluotok. <em>Hrvatska je u njemu.</em></h2>
+        <p class="sub">RCO ne preslikava geografiju 1:1: imena se dijele po veličini, ulozi i položaju. Svih 16 županijskih oznaka u modu nosi imena stvarnih hrvatskih županija — 13 županija i Grad Zagreb.</p>
+      </div>
+
+      <div class="mapgrid">
+        <figure class="mapfig">
+          <a href="assets/map.png"><img src="assets/map.png" width="924" height="2000" loading="lazy" decoding="async" alt="Koncept karta iz prvog prijedloga: Leonida preimenovana u Hrvatsku s pet makrožupanija, gradovima od Zagreba i Rijeke do Splita i Dubrovnika, otocima i autocestama A1–A11."></a>
+          <figcaption><b>Koncept karta</b> — stariji prijedlog s pet makrožupanija; u modu 16 županijskih oznaka nosi imena stvarnih hrvatskih županija (13 županija i Grad Zagreb). Klik za punu veličinu.</figcaption>
         </figure>
-        <div>
-          <ul class="map-list">
-            <li><span class="from">Vice City</span><span class="arrow">â†’</span><span class="to">Split</span><span class="muted small">Grad, VaroÅ¡, Gripe, Kopilica, Spinut, BaÄvice, Kman, Kocunar, Plokite, Brda, Å ine, Å½njan, Zenta, Marjan, Rivaâ€¦</span></li>
-            <li><span class="from">Ambrosia</span><span class="arrow">â†’</span><span class="to">Zagreb</span><span class="muted small">inland capital; Gornji/Donji grad, Maksimir, Medvednica, Ilicaâ€¦</span></li>
-            <li><span class="from">Belville</span><span class="arrow">â†’</span><span class="to">Velika Gorica</span><span class="muted small">just south-east of Zagreb</span></li>
-            <li><span class="from">Port Gellhorn</span><span class="arrow">â†’</span><span class="to">Rijeka</span><span class="muted small">Korzo, luka, Kvarnerski zaljev</span></li>
-            <li><span class="from">Millport</span><span class="arrow">â†’</span><span class="to">Osijek</span><span class="muted small">Slavonia / Podravina, OsjeÄko-baranjska Å¾upanija</span></li>
-            <li><span class="from">Keys &amp; outer islands</span><span class="arrow">â†’</span><span class="to">Krk, Cres, Hvar, KorÄula, BraÄ, Mljetâ€¦</span></li>
-            <li><span class="from">Highways</span><span class="arrow">â†’</span><span class="to">A1â€“A11</span><span class="muted small">I-97 â†’ A7, US-628 â†’ A4, Sunbelt Hwy â†’ A1, Mariner's Hwy â†’ Jadranska magistrala (D8)</span></li>
-            <li><span class="from">Fictional brands</span><span class="arrow">â†’</span><span class="to">Konzum, INA, ZABA, PBZ, OTP, Erste, HNS, Dinamo, Hajdukâ€¦</span><span class="muted small">56 brands Â· 216 map POIs</span></li>
+
+        <div class="mapmain">
+          <h3>Od Vice Cityja do Millporta</h3>
+          <p>Obala postaje Dalmacija, unutrašnjost je Zagreb, a istok Slavonija i Podravina. Valuta je euro (€), kao u Hrvatskoj od 2023.</p>
+
+          <ul class="counties" aria-label="Hrvatske županije u modu: 13 županija i Grad Zagreb">
+            <li>Splitsko-dalmatinska</li>
+            <li>Dubrovačko-neretvanska</li>
+            <li>Šibensko-kninska</li>
+            <li>Primorsko-goranska</li>
+            <li>Istarska</li>
+            <li>Ličko-senjska</li>
+            <li>Zadarska</li>
+            <li>Karlovačka</li>
+            <li>Sisačko-moslavačka</li>
+            <li>Zagrebačka</li>
+            <li>Grad Zagreb</li>
+            <li>Krapinsko-zagorska</li>
+            <li>Varaždinska</li>
+            <li>Osječko-baranjska</li>
           </ul>
-          <div class="note small"><strong>Not a 1:1 copy.</strong> The currency is the euro (â‚¬), as in Croatia since 2023. The full mapping (Croatian) lives in <code>PRIJEDLOG.md</code> and <code>mapiranje.csv</code> in the source repository.</div>
+
+          <ul class="maplist">
+            <li><span class="from">Vice City</span><span class="arr" aria-hidden="true">→</span><span class="to">Split</span><span class="mnote">Grad, Varoš, Gripe, Kopilica, Spinut, Bačvice, Kman, Kocunar, Plokite, Brda, Šine, Žnjan, Zenta, Marjan, Riva, Luka Split, Zračna luka Split…</span></li>
+            <li><span class="from">Ambrosia</span><span class="arr" aria-hidden="true">→</span><span class="to">Zagreb</span><span class="mnote">Unutrašnji glavni grad: Gornji i Donji grad, Maksimir, Medvednica, Ilica, Avenija Dubrovnik…</span></li>
+            <li><span class="from">Belville</span><span class="arr" aria-hidden="true">→</span><span class="to">Velika Gorica</span><span class="mnote">Jugoistočno od Zagreba, kao u Hrvatskoj.</span></li>
+            <li><span class="from">Port Gellhorn</span><span class="arr" aria-hidden="true">→</span><span class="to">Rijeka</span><span class="mnote">Korzo, luka, Kvarnerski zaljev, Rječina…</span></li>
+            <li><span class="from">Millport</span><span class="arr" aria-hidden="true">→</span><span class="to">Osijek</span><span class="mnote">Slavonija i Podravina, Osječko-baranjska županija.</span></li>
+          </ul>
+
+          <dl class="mapfacts">
+            <div><dt>Ostali gradovi</dt><dd>Zadar, Pula, Dubrovnik, Šibenik, Varaždin, Karlovac, Sisak, Slavonski Brod, Vukovar, Čakovec, Koprivnica, Krapina, Gospić, Knin, Sinj, Makarska, Trogir, Metković, Ploče, Opatija…</dd></div>
+            <div><dt>Otoci</dt><dd>Krk, Cres, Lošinj, Rab, Pag, Brač, Hvar, Korčula, Mljet, Vis, Lastovo, Dugi Otok, Ugljan, Pašman, Šolta, Kornati, Pelješac, Brijuni, Elafiti…</dd></div>
+            <div><dt>Autoceste i mostovi</dt><dd>A1–A11, Jadranska magistrala (D8), Pelješki, Krčki, Trogirski i Šibenski most, Most Čiovo.</dd></div>
+            <div><dt>Brendovi</dt><dd>56 izmišljenih brendova → 216 POI-jeva: Konzum, INA, ZABA, PBZ, OTP, Erste, HNS, Dinamo, Hajduk, Rimac…</dd></div>
+            <div><dt>Parkovi i vode</dt><dd>Plitvička jezera, Krka, Lonjsko polje, Kopački rit, Velebit, Biokovo, Paklenica, Risnjak, Učka, Jadransko more…</dd></div>
+            <div><dt>Pristup</dt><dd>Prilagođeno, ne 1:1 — Leonida je poluotok, Hrvatska nije, pa imena prate veličinu, ulogu i položaj.</dd></div>
+          </dl>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= FEATURES ================= -->
-  <section id="features">
+  <!-- ================= ŠTO MIJENJA ================= -->
+  <section class="sec alt" id="mijenja">
     <div class="wrap">
-      <div class="kicker">Features</div>
-      <h2>What's in the pack</h2>
-      <p class="sub">Everything is a VISE-native replacement: text labels through <code>VISE::_SET_TEXT_LABEL</code> (with <code>vise.gameui.text_override</code> fallback), textures through <code>vise-textures</code> <code>Replace</code> on the same slots RFO uses, addons through <code>vise-vfs</code>. No archive, save or other mod is modified.</p>
-
-      <div class="cards">
-        <div class="card">
-          <div class="num">392 <small>entries Â· 589 labels</small></div>
-          <h3>Croatian place names</h3>
-          <p class="small muted">Counties, cities, neighbourhoods, islands, waters, parks, venues, streets, highways A1â€“A11, bridges and brand POIs â€” 391 renamed, 1 left as-is. Per-category switches in <code>user_real_croatia.luau</code>.</p>
-        </div>
-        <div class="card">
-          <div class="num">1,070 <small>.dgtex Â· ~507 MB</small></div>
-          <h3>Replacement textures</h3>
-          <p class="small muted">Same key, pool, dimensions, format and mips as the RFO/stock slot, unique keys, 0 duplicates. Verified structurally and visually.</p>
-        </div>
-        <div class="card">
-          <div class="num">4 <small>models Â· experimental</small></div>
-          <h3>3D landmarks</h3>
-          <p class="small muted">Arena Pula, Zagreb Cathedral, Diocletian's Palace, St. Mark's Church. Procedural geometry, LODs 0â€“3, photo-based textures. Press <kbd>F9</kbd> to place the next one ~15 m ahead.</p>
-        </div>
-        <div class="card">
-          <div class="num">221 <small>clothes textures</small></div>
-          <h3>Jerseys, streetwear, sneakers</h3>
-          <p class="small muted">120 jerseys (Croatia/HNS, Dinamo, Hajduk, Rijeka, Osijek, Cibona, KK Split, Vatreni), 95 streetwear prints (Croata, Arena, Startas, Borovo, Rimac, INA, KraÅ¡, Podravka, Jadrolinijaâ€¦), 6 sneakers.</p>
-        </div>
-        <div class="card">
-          <div class="num">112 <small>billboards Â· 40 LODs</small></div>
-          <h3>Billboards &amp; town signs</h3>
-          <p class="small muted">52 main 2048Ã—1024 ads with Croatian brands and HTZ photo ads (Plitvice, Zlatni rat, Dubrovnik, Hvar), plus Vinkovci, Karlovac, Opatija, PoÅ¾ega, Osijek, KorÄula, Plitvice and Split Parking signs.</p>
-        </div>
-        <div class="card">
-          <div class="num">1 <small>installer Â· manifest uninstall</small></div>
-          <h3>Clean install &amp; removal</h3>
-          <p class="small muted"><code>Install.cmd</code> copies into <code>E:\suspect\native</code> (or any VISE folder), checks for <code>vise_core.dll</code>, refuses to run while the game is open and removes exactly what it installed.</p>
-        </div>
+      <div class="sechead">
+        <p class="kicker"><span class="no">02</span> Što mijenja <span class="en">What changes</span></p>
+        <h2>Od prometnog znaka do <em>ekrana telefona.</em></h2>
+        <p class="sub">Sve ostaje unutar VISE-a: labele preko <code>VISE::_SET_TEXT_LABEL</code>, teksture preko <code>vise-textures</code> (<code>Replace</code>), a 3D znamenitosti preko <code>vise-vfs</code>. Nijedna arhiva igre, save ni tuđi mod se ne dira.</p>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <caption class="muted small" style="text-align:left;padding:10px 12px">Texture categories â€” 1,070 <code>.dgtex</code>, 506.8 MB</caption>
-          <thead>
-            <tr><th>Category</th><th class="num">Files</th><th class="num">Size</th><th>What it covers</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><code>clothes</code></td><td class="num">221</td><td class="num">179.7 MB</td><td>120 jerseys, 95 streetwear prints, 6 sneakers</td></tr>
-            <tr><td><code>police-cars</code></td><td class="num">197</td><td class="num">67.5 MB</td><td>MUP RH / Policija RH vehicle liveries, markings, lightbars</td></tr>
-            <tr><td><code>billboards</code></td><td class="num">112</td><td class="num">98.7 MB</td><td>52 main 2048Ã—1024 billboards + 40 far LODs</td></tr>
-            <tr><td><code>storefronts</code></td><td class="num">108</td><td class="num">54.3 MB</td><td>83 transparent logo cut-outs + 25 signs / boards / collages</td></tr>
-            <tr><td><code>brands</code></td><td class="num">102</td><td class="num">40.4 MB</td><td>Gas stations, banks &amp; ATMs, shops, food &amp; drink, post, telecom, energy, transport</td></tr>
-            <tr><td><code>map</code></td><td class="num">106</td><td class="num">6.4 MB</td><td>10 blips/avatars + 96 district logos (48 names Ã— base/glow)</td></tr>
-            <tr><td><code>plates</code></td><td class="num">93</td><td class="num">8.4 MB</td><td>Standard HR plates (ZG, ST, RI, OS, ZD, PU, DU, ÄŒKâ€¦) and themed plates</td></tr>
-            <tr><td><code>phone</code></td><td class="num">64</td><td class="num">11.0 MB</td><td>Phone UI, banking apps, HAK, HRT, DHMZ, profiles, wallpapers, iPhone 18</td></tr>
-            <tr><td><code>phone2</code></td><td class="num">21</td><td class="num">1.5 MB</td><td>Remaining Real Apps VI icons/screens</td></tr>
-            <tr><td><code>police</code></td><td class="num">26</td><td class="num">23.9 MB</td><td>MUP RH / Policija RH badges, patches, boat, helicopter, vehicles</td></tr>
-            <tr><td><code>roads</code></td><td class="num">16</td><td class="num">10.1 MB</td><td>AUTOCESTA toll logo, road digits, town signs, Plitvice, Jadranska magistrala, Split Parking</td></tr>
-            <tr><td><code>landmarks</code></td><td class="num">4</td><td class="num">4.9 MB</td><td>Textures for the four 3D landmarks</td></tr>
-          </tbody>
-          <tfoot><tr><td>Total</td><td class="num">1,070</td><td class="num">506.8 MB</td><td>12 categories Â· unique keys Â· <code>action=Replace</code></td></tr></tfoot>
-        </table>
+      <div class="bento">
+        <article class="bcard w4">
+          <p class="bnum">392 <span class="of">/ 589 labela</span></p>
+          <h3>Hrvatska imena mjesta</h3>
+          <p>Županije, gradovi, kvartovi, otoci, vode, parkovi, sadržaji, ulice, autoceste A1–A11, mostovi i 216 brand POI-jeva. 391 zapis je preimenovan, hrvatski i s dijakriticima.</p>
+          <p class="btags"><code>scripts\real_croatia.luau</code> <code>scripts\lib\real_croatia_places.luau</code> <code>scripts\lib\user_real_croatia.luau</code></p>
+        </article>
+
+        <article class="bcard">
+          <p class="bnum">1.070 <span class="of">.dgtex</span></p>
+          <h3>Teksture u 12 kategorija</h3>
+          <p>~507 MB zamjenskih tekstura. Svaka čuva isti ključ, pool, format i mipove kao stock/RFO slot, pa UV rasporedi i materijali rade bez promjena.</p>
+          <p class="btags"><code>mods\textures\real-croatia\</code></p>
+        </article>
+
+        <article class="bcard">
+          <p class="bnum">4 <span class="of">modela</span> <span class="badge-x">eksperimentalno</span></p>
+          <h3>3D znamenitosti</h3>
+          <p>Arena Pula, Zagrebačka katedrala, Dioklecijanova palača i crkva sv. Marka. Proceduralna geometrija, LOD-ovi 0–3, teksture iz fotografija. <strong>F9</strong> postavlja sljedeću ~15 m ispred igrača.</p>
+          <p class="btags"><code>mods\stream\real-croatia\addon\</code></p>
+        </article>
+
+        <article class="bcard">
+          <p class="bnum">221 <span class="of">tekstura</span></p>
+          <h3>Odjeća</h3>
+          <p>120 dresova (Hrvatska/HNS, Dinamo, Hajduk, Rijeka, Osijek, Cibona, KK Split), 95 streetwear printova (Croata, Arena, Startas, Borovo, Rimac, INA, Ožujsko…) i 6 tenisica.</p>
+        </article>
+
+        <article class="bcard">
+          <p class="bnum">112 <span class="of">tekstura</span></p>
+          <h3>Billboardi i plakati</h3>
+          <p>52 glavna oglasa 2048×1024, 40 udaljenih LOD-ova i 20 plakata po mjeri — od HNS-a, HTZ-a i Croatia Airlinesa do Konzuma, Rimca i Cockte.</p>
+        </article>
+
+        <article class="bcard w3">
+          <p class="bnum">108 <span class="of">izloga</span></p>
+          <h3>Izlozi i shop signovi</h3>
+          <p>83 prozirne izreze logotipa (Hervis, Sport Vision, dm, H&amp;M, Zara, Müller…) i 25 ploča, panoa i kolaža (Konzum, Kraš, Plodine, banke, mediji…).</p>
+        </article>
+
+        <article class="bcard w3">
+          <p class="bnum">106 <span class="of">+ 85 za telefon</span></p>
+          <h3>Karta i telefon</h3>
+          <p>10 blipova i avatara, 96 logotipa kvartova (48 imena × base/glow), sučelje telefona, ZABA/PBZ/OTP/HNB banke, HAK, HRT, DHMZ, jadranske pozadine i iPhone 18.</p>
+        </article>
+
+        <article class="bcard w3">
+          <p class="bnum">332 <span class="of">u prometu i policiji</span></p>
+          <h3>Ceste, tablice i MUP RH</h3>
+          <p>16 znakova i cesta (AUTOCESTA, Vinkovci, Karlovac, Opatija, Osijek, Plitvice, Jadranska magistrala, Split Parking), 93 HR tablice, 26 oznaka MUP-a RH i 197 tekstura policijskih vozila.</p>
+        </article>
+
+        <article class="bcard w3">
+          <p class="bnum">0 <span class="of">diranih .rpf datoteka</span></p>
+          <h3>Instalater i deinstalacija</h3>
+          <p>Kopira u VISE mapu, provjerava <code>vise_core.dll</code>, odbija rad dok je igra otvorena, isključuje RFO datoteke koje smetaju i vraća ih pri deinstalaciji. Manifest <code>real_croatia_install.json</code> briše točno ono što je stavio.</p>
+          <p class="btags"><code>Install.cmd</code> <code>Install.ps1</code></p>
+        </article>
       </div>
 
-      <div class="note" style="margin-top:22px">
-        <strong>3D landmarks are experimental and optional.</strong> They were never confirmed in-game: collision is effectively absent (camera-prop donor), spawn has no heading (orientation may be off), specular/bump slots are stock, and the addon <code>.ztyp</code> uses patched bounds. The addons were still being polished when v0.1 was packaged â€” if you don't want them, skip <kbd>F9</kbd> or remove <code>mods\stream\real-croatia</code> after installing.
+      <details class="cats">
+        <summary><span class="st">Pregled svih 12 kategorija tekstura</span><small>1.070 .dgtex · 506,8 MB · klikni za tablicu</small></summary>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th>Kategorija</th><th class="n">Datoteka</th><th class="n">Veličina</th><th>Što sadrži</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>clothes</code></td><td class="n">221</td><td class="n">179,7 MB</td><td>120 dresova, 95 streetwear printova, 6 tenisica</td></tr>
+              <tr><td><code>police-cars</code></td><td class="n">197</td><td class="n">67,5 MB</td><td>Vozila, oznake, svjetla i naljepnice MUP-a RH / Policije RH</td></tr>
+              <tr><td><code>billboards</code></td><td class="n">112</td><td class="n">98,7 MB</td><td>52 glavna oglasa 2048×1024, 40 udaljenih LOD-ova, 20 plakata po mjeri</td></tr>
+              <tr><td><code>storefronts</code></td><td class="n">108</td><td class="n">54,3 MB</td><td>83 prozirne izreze logotipa + 25 ploča, panoa i kolaža</td></tr>
+              <tr><td><code>brands</code></td><td class="n">102</td><td class="n">40,4 MB</td><td>Benzinske postaje, banke i bankomati, trgovine, hrana i piće, pošta, telekom, energija, prijevoz</td></tr>
+              <tr><td><code>map</code></td><td class="n">106</td><td class="n">6,4 MB</td><td>10 blipova i avatara + 96 logotipa kvartova (48 imena × base/glow)</td></tr>
+              <tr><td><code>plates</code></td><td class="n">93</td><td class="n">8,4 MB</td><td>HR tablice (ZG, ST, RI, OS, ZD, PU, DU, ČK…) s EU trakom i grbom, tematske tablice</td></tr>
+              <tr><td><code>phone</code></td><td class="n">64</td><td class="n">11,0 MB</td><td>Sučelje telefona, ikone aplikacija, ZABA/PBZ/OTP/HNB banke, HAK, HRT, DHMZ, profili, jadranske pozadine, iPhone 18</td></tr>
+              <tr><td><code>phone2</code></td><td class="n">21</td><td class="n">1,5 MB</td><td>Ostatak ikona i ekrana iz Real Apps VI (znak €, Konzum/Tisak/dm/INA profili…)</td></tr>
+              <tr><td><code>police</code></td><td class="n">26</td><td class="n">23,9 MB</td><td>Značke, oznake, brod, helikopter i oznake vozila MUP-a RH / Policije RH</td></tr>
+              <tr><td><code>roads</code></td><td class="n">16</td><td class="n">10,1 MB</td><td>AUTOCESTA logo naplate, brojevi cesta, znakovi Vinkovci / Karlovac / Opatija / Požega / Osijek / Korčula, Plitvice, Jadranska magistrala, Split Parking (+ LOD-ovi)</td></tr>
+              <tr><td><code>landmarks</code></td><td class="n">4</td><td class="n">4,9 MB</td><td>Teksture za četiri 3D znamenitosti</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td>Ukupno</td><td class="n">1.070</td><td class="n">506,8 MB</td><td>12 kategorija · jedinstveni ključevi · <code>action=Replace</code></td></tr>
+            </tfoot>
+          </table>
+        </div>
+      </details>
+
+      <div class="note warn">
+        <b>3D znamenitosti su eksperimentalne i opcionalne.</b> Nisu potpuno testirane u igri: kolizija je praktički nikakva (donor je kamerin objekt), pri postavljanju nema smjera pa orijentacija može biti ukrivo, a specular/bump slotovi su stock. Ako ih ne želiš, ne pritišći <kbd>F9</kbd> ili nakon instalacije obriši <code>mods\stream\real-croatia</code> i <code>mods\textures\real-croatia\landmarks</code>.
       </div>
     </div>
   </section>
 
-  <!-- ================= GALLERY ================= -->
-  <section id="gallery">
+  <!-- ================= GALERIJA ================= -->
+  <section class="sec" id="galerija">
     <div class="wrap">
-      <div class="kicker">Gallery</div>
-      <h2>Previews</h2>
-      <p class="sub">All images are generated from RCO's own textures and models (no game screenshots). Click an image to open it full-size. The road audit sheets also show the Real Florida Overhaul originals next to RCO's replacements for comparison (RFO by ZBGC, MIT).</p>
-
-      <div class="gal-group">
-        <h3>Billboards <span>52 main + 40 far LODs Â· <code>billboards</code></span></h3>
-        <div class="gal c2">
-          <figure class="shot"><a href="assets/billboards_1.png"><img loading="lazy" src="assets/billboards_1.png" alt="Contact sheet of Croatian billboards: HNS, Croatia Airlines, PBZ, Volkswagen, OTP banka, Addiko, Raiffeisen, Jadrolinija, Cockta, KarlovaÄko, Badel 1862, Nova TV, Konzum, Petrol."></a><figcaption><b>Billboards 1</b> â€” HNS, Croatia Airlines (with Dubrovnik photo), banks, Jadrolinija, Cockta, KarlovaÄko, Badel 1862, Nova TV, Konzum, Petrol.</figcaption></figure>
-          <figure class="shot"><a href="assets/billboards_2.png"><img loading="lazy" src="assets/billboards_2.png" alt="Contact sheet of Croatian billboards: Rimac Nevera, Toyota RAV4, Å koda, INA, HTZ Plitvice, HPB, Hyundai, HZJZ, dm, MUP RH, SPAR, Telemach, Hajduk, RTL, Cedevita."></a><figcaption><b>Billboards 2</b> â€” Rimac Nevera, Toyota, Å koda, INA, HTZ Plitvice, HPB, Hyundai, HZJZ, dm, MUP RH, SPAR, Telemach, Hajduk, RTL, Cedevita.</figcaption></figure>
-          <figure class="shot"><a href="assets/billboards_3.png"><img loading="lazy" src="assets/billboards_3.png" alt="Contact sheet of Croatian billboards: MUP RH police recruitment, Hrvatska poÅ¡ta, HTZ Zlatni rat, HTZ Dubrovnik, Dinamo, HOO, Podravka, Zvijezda, Vindija, Dukat, Porsche, Studenac, Lidl, Jamnica, Franck."></a><figcaption><b>Billboards 3</b> â€” MUP RH, Hrvatska poÅ¡ta, HTZ Zlatni rat &amp; Dubrovnik, Dinamo, HOO, Podravka, Zvijezda, Vindija, Dukat, Porsche, Studenac, Lidl, Jamnica, Franck.</figcaption></figure>
-          <figure class="shot"><a href="assets/billboards_4.png"><img loading="lazy" src="assets/billboards_4.png" alt="Contact sheet of Croatian billboards: Hrvatski Crveni kriÅ¾, Erste banka, HRT, premium car dealers (Audi, Porsche, Volvo, VW; Kia, Ford, Peugeot, Opel), Tommy, KonÄar."></a><figcaption><b>Billboards 4</b> â€” Hrvatski Crveni kriÅ¾, Erste banka, HRT, premium &amp; auto showroom ads, Tommy, KonÄar.</figcaption></figure>
-          <figure class="shot"><a href="assets/billboards_custom_1.png"><img loading="lazy" src="assets/billboards_custom_1.png" alt="Contact sheet of square ads, bus-stop posters and road posters in Croatian."></a><figcaption><b>Custom ads &amp; posters</b> â€” square ads, bus-stop posters and road posters.</figcaption></figure>
-          <figure class="shot"><a href="assets/billboards_custom_2.png"><img loading="lazy" src="assets/billboards_custom_2.png" alt="Contact sheet of smaller Croatian signs and posters."></a><figcaption><b>Custom ads 2</b> â€” smaller signs and posters.</figcaption></figure>
-          <figure class="shot span2"><a href="assets/billboards_far.png"><img loading="lazy" src="assets/billboards_far.png" alt="Contact sheet of 40 far-distance billboard LOD textures."></a><figcaption><b>Far LODs</b> â€” 40 low-resolution versions used when billboards are seen from far away.</figcaption></figure>
-        </div>
+      <div class="sechead">
+        <p class="kicker"><span class="no">03</span> Galerija <span class="en">Gallery</span></p>
+        <h2>Pogledaj <em>izbliza.</em></h2>
+        <p class="sub">Svih 39 pregleda generirano je iz RCO tekstura i modela — nema snimki iz igre. Klik na sliku otvara je u punoj veličini. Listovi <code>roads_audit_*</code> uspoređuju RFO izvornike s RCO zamjenama (RFO © ZBGC, MIT); <code>landmarks.png</code> su softverski prikazi modela.</p>
       </div>
 
-      <div class="gal-group">
-        <h3>Storefronts <span>108 signs &amp; logo cut-outs Â· <code>storefronts</code></span></h3>
-        <div class="gal c3">
-          <figure class="shot"><a href="assets/storefronts_1.png"><img loading="lazy" src="assets/storefronts_1.png" alt="Storefront sheet 1: logo collages, Hervis, Sport Vision, HNS navijaj za Hrvatsku, Croatian flag and pleter."></a><figcaption>Sheet 1 â€” collages, Hervis, Sport Vision, HNS.</figcaption></figure>
-          <figure class="shot"><a href="assets/storefronts_2.png"><img loading="lazy" src="assets/storefronts_2.png" alt="Storefront sheet 2."></a><figcaption>Sheet 2</figcaption></figure>
-          <figure class="shot"><a href="assets/storefronts_3.png"><img loading="lazy" src="assets/storefronts_3.png" alt="Storefront sheet 3."></a><figcaption>Sheet 3</figcaption></figure>
-          <figure class="shot"><a href="assets/storefronts_4.png"><img loading="lazy" src="assets/storefronts_4.png" alt="Storefront sheet 4."></a><figcaption>Sheet 4</figcaption></figure>
-          <figure class="shot"><a href="assets/storefronts_5.png"><img loading="lazy" src="assets/storefronts_5.png" alt="Storefront sheet 5."></a><figcaption>Sheet 5</figcaption></figure>
-          <figure class="shot"><a href="assets/storefronts_6.png"><img loading="lazy" src="assets/storefronts_6.png" alt="Storefront sheet 6."></a><figcaption>Sheet 6</figcaption></figure>
-          <figure class="shot"><a href="assets/storefronts_7.png"><img loading="lazy" src="assets/storefronts_7.png" alt="Storefront sheet 7."></a><figcaption>Sheet 7</figcaption></figure>
-          <figure class="shot"><a href="assets/storefronts_8.png"><img loading="lazy" src="assets/storefronts_8.png" alt="Storefront sheet 8."></a><figcaption>Sheet 8</figcaption></figure>
-          <figure class="shot"><a href="assets/storefronts_9.png"><img loading="lazy" src="assets/storefronts_9.png" alt="Storefront sheet 9."></a><figcaption>Sheet 9</figcaption></figure>
-        </div>
-      </div>
+      <div class="masonry">
 
-      <div class="gal-group">
-        <h3>Brands <span>gas stations, banks, ATMs, shops Â· <code>brands</code></span></h3>
-        <div class="gal c2">
-          <figure class="shot"><a href="assets/brands_1.png"><img loading="lazy" src="assets/brands_1.png" alt="Brand textures: INA, Petrol, Tifon, Lukoil, Tisak, Studenac, ZagrebaÄka banka."></a><figcaption><b>Brands 1</b> â€” INA, Petrol, Tifon, Lukoil, Tisak, Studenac, ZagrebaÄka banka.</figcaption></figure>
-          <figure class="shot"><a href="assets/brands_2.png"><img loading="lazy" src="assets/brands_2.png" alt="Brand textures 2."></a><figcaption><b>Brands 2</b></figcaption></figure>
-          <figure class="shot"><a href="assets/brands_3.png"><img loading="lazy" src="assets/brands_3.png" alt="Brand textures 3."></a><figcaption><b>Brands 3</b></figcaption></figure>
-          <figure class="shot"><a href="assets/brands_4.png"><img loading="lazy" src="assets/brands_4.png" alt="Brand textures 4."></a><figcaption><b>Brands 4</b></figcaption></figure>
-        </div>
-      </div>
-
-      <div class="gal-group">
-        <h3>Clothes <span>221 textures: 120 jerseys, 95 streetwear, 6 sneakers Â· <code>clothes</code></span></h3>
-        <div class="gal c2">
-          <figure class="shot"><a href="assets/clothes_jerseys_1.png"><img loading="lazy" src="assets/clothes_jerseys_1.png" alt="Contact sheet of Croatian jersey textures: Croatia/HNS, Dinamo, Hajduk, Rijeka, Osijek, Cibona, KK Split."></a><figcaption><b>Jerseys 1</b> â€” Croatia/HNS, Dinamo, Hajduk, Rijeka, Osijek, Cibona, KK Split.</figcaption></figure>
-          <figure class="shot"><a href="assets/clothes_jerseys_2.png"><img loading="lazy" src="assets/clothes_jerseys_2.png" alt="Contact sheet of more Croatian jersey textures."></a><figcaption><b>Jerseys 2</b> â€” the rest of the 120 jersey textures.</figcaption></figure>
-          <figure class="shot"><a href="assets/clothes_streetwear_1.png"><img loading="lazy" src="assets/clothes_streetwear_1.png" alt="Contact sheet of Croatian streetwear prints: Croata, Arena, Startas, Rimac, INA, OÅ¾ujsko, KarlovaÄko, KraÅ¡, Podravka, Jadrolinija, ACI Marina."></a><figcaption><b>Streetwear 1</b> â€” Croata, Arena, Startas, Rimac, INA, OÅ¾ujsko, KarlovaÄko, KraÅ¡, Podravka, Jadrolinija, ACI Marina.</figcaption></figure>
-          <figure class="shot"><a href="assets/clothes_streetwear_2.png"><img loading="lazy" src="assets/clothes_streetwear_2.png" alt="Contact sheet of more Croatian streetwear prints."></a><figcaption><b>Streetwear 2</b> â€” the rest of the streetwear prints.</figcaption></figure>
-          <figure class="shot span2"><a href="assets/clothes_shoes.png"><img loading="lazy" src="assets/clothes_shoes.png" alt="Contact sheet of six Croatian sneaker textures: Startas, checkerboard, Borovo."></a><figcaption><b>Sneakers</b> â€” Startas, checkerboard and Borovo designs.</figcaption></figure>
-        </div>
-      </div>
-
-      <div class="gal-group">
-        <h3>Road signs &amp; town welcomes <span>16 textures Â· <code>roads</code></span></h3>
-        <div class="gal c2">
-          <figure class="shot"><a href="assets/roads_audit_1.png"><img loading="lazy" src="assets/roads_audit_1.png" alt="Audit sheet 1: RFO turnpike atlas vs Croatian outline, SunPass vs AUTOCESTA toll logo, road digits, Clewiston vs Vinkovci welcome sign."></a><figcaption><b>Audit 1</b> â€” RFO original â†’ RCO: highway atlas, AUTOCESTA toll logo, road digits, Vinkovci welcome sign.</figcaption></figure>
-          <figure class="shot"><a href="assets/roads_audit_2.png"><img loading="lazy" src="assets/roads_audit_2.png" alt="Audit sheet 2: RFO Homestead signs vs RCO Karlovac welcome plaque, Karlovac wall letters, Karlovac Shopping Centar and Opatija welcome mural."></a><figcaption><b>Audit 2</b> â€” Karlovac welcome plaque, wall letters and Shopping Centar, plus the Opatija welcome mural.</figcaption></figure>
-          <figure class="shot"><a href="assets/roads_audit_3.png"><img loading="lazy" src="assets/roads_audit_3.png" alt="Audit sheet 3: RFO Pahokee, Ocala and Key Largo signs vs RCO PoÅ¾ega mural, GRAD OSIJEK seal, KorÄula sponsor line and PlitviÄka jezera info sign."></a><figcaption><b>Audit 3</b> â€” PoÅ¾ega mural, GRAD OSIJEK seal, KorÄula sponsor line, PlitviÄka jezera info sign.</figcaption></figure>
-          <figure class="shot"><a href="assets/roads_audit_4.png"><img loading="lazy" src="assets/roads_audit_4.png" alt="Audit sheet 4: RFO Miami Riverwalk and Miami Parking signs vs RCO Jadranska magistrala sign, Split Parking sign and its two LODs."></a><figcaption><b>Audit 4</b> â€” Jadranska magistrala sign, Split Parking sign and its two LODs.</figcaption></figure>
-        </div>
-        <div class="gal c4" style="margin-top:14px">
-          <figure class="shot"><a href="assets/roads_vinkovci.png"><img loading="lazy" src="assets/roads_vinkovci.png" alt="Dobro doÅ¡li u Vinkovce â€” NajslaÄ‘i grad Hrvatske welcome sign."></a><figcaption>Vinkovci â€” â€œNajslaÄ‘i grad Hrvatskeâ€</figcaption></figure>
-          <figure class="shot"><a href="assets/roads_karlovac.png"><img loading="lazy" src="assets/roads_karlovac.png" alt="GRAD KARLOVAC 1579 plaque with a photo of Karlovac."></a><figcaption>GRAD KARLOVAC Â· 1579</figcaption></figure>
-          <figure class="shot"><a href="assets/roads_opatija.png"><img loading="lazy" src="assets/roads_opatija.png" alt="Opatija welcome mural."></a><figcaption>Opatija welcome mural</figcaption></figure>
-          <figure class="shot"><a href="assets/roads_osijek.png"><img loading="lazy" src="assets/roads_osijek.png" alt="GRAD OSIJEK golden town seal."></a><figcaption>GRAD OSIJEK seal</figcaption></figure>
-          <figure class="shot"><a href="assets/roads_plitvice.png"><img loading="lazy" src="assets/roads_plitvice.png" alt="PlitviÄka jezera info centar sign."></a><figcaption>PlitviÄka jezera info sign</figcaption></figure>
-          <figure class="shot"><a href="assets/roads_jadranska.png"><img loading="lazy" src="assets/roads_jadranska.png" alt="Jadranska magistrala scenic road sign."></a><figcaption>Jadranska magistrala sign</figcaption></figure>
-          <figure class="shot"><a href="assets/roads_split_parking.png"><img loading="lazy" src="assets/roads_split_parking.png" alt="Split Parking sign."></a><figcaption>Split Parking</figcaption></figure>
-        </div>
-      </div>
-
-      <div class="gal-group">
-        <h3>3D landmarks <span>experimental, optional Â· F9 in game</span></h3>
-        <figure class="shot">
-          <a href="assets/landmarks.png"><img loading="lazy" src="assets/landmarks.png" alt="Software-rendered previews of four 3D models: Arena Pula, Zagreb Cathedral, Diocletian's Palace and St. Mark's Church."></a>
-          <figcaption><b>Arena Pula, Zagreb Cathedral, Diocletian's Palace, St. Mark's Church</b> â€” software-rendered previews of the addon models (not in-game screenshots). Experimental and optional; not confirmed in-game.</figcaption>
+        <figure class="gitem">
+          <a href="assets/billboards_1.png"><img src="assets/billboards_1.png" width="1920" height="1750" loading="lazy" decoding="async" alt="Glavni billboardi 1: HNS, Croatia Airlines, PBZ, Volkswagen, OTP banka, Addiko Bank, Raiffeisen, Jadrolinija, Cockta, Karlovačko, Badel 1862, Nova TV, Konzum i Petrol."></a>
+          <figcaption class="gcap"><span class="gtag">Billboardi</span><b>Glavni billboardi 1</b><p>HNS »Igramo za Hrvatsku«, Croatia Airlines (Zagreb i Dubrovnik), PBZ, Volkswagen, OTP banka, Addiko Bank, Raiffeisen, Jadrolinija, Cockta, Karlovačko, Badel 1862, Nova TV, Konzum i Petrol.</p></figcaption>
         </figure>
-      </div>
 
-      <div class="gal-group">
-        <h3>Phone wallpapers <span>from <code>phone</code> and <code>phone2</code></span></h3>
-        <figure class="shot">
-          <a href="assets/phone_wallpapers.png"><img loading="lazy" src="assets/phone_wallpapers.png" alt="Twelve phone wallpapers: Adriatic Sea, Zlatni rat, Hvar, Krk bridge, Zadar Greeting to the Sun, Split Riva, Dubrovnik, Rijeka Korzo, KorÄula, Hvar, Vis, Mljet."></a>
-          <figcaption><b>Adriatic wallpapers</b> â€” 8 Real Apps wallpapers + 4 iPhone 18 wallpapers (photos from Wikimedia Commons, credited in CREDITS.md).</figcaption>
+        <figure class="gitem">
+          <a href="assets/storefronts_1.png"><img src="assets/storefronts_1.png" width="1720" height="930" loading="lazy" decoding="async" alt="Izlozi 1: kolaži logotipa Konzum, dm, Tisak, H&M, Müller, nama, pepco, SPAR, Plodine, Kaufland i Studenac, Hervis, Sport Vision, HNS Navijaj za Hrvatsku, hrvatska zastava i pleter."></a>
+          <figcaption class="gcap"><span class="gtag">Izlozi</span><b>Izlozi 1 — kolaži, Hervis, sport</b><p>Kolaži logotipa (Konzum, dm, Tisak, H&amp;M, Müller, nama, pepco, SPAR, Plodine, Kaufland, Studenac, Zara…), Hervis, Sport Vision, HNS »Navijaj za Hrvatsku« te hrvatska zastava i pleter.</p></figcaption>
         </figure>
+
+        <figure class="gitem">
+          <a href="assets/brands_1.png"><img src="assets/brands_1.png" width="1760" height="1300" loading="lazy" decoding="async" alt="Brendovi 1: INA nadstrešnica, znakovi i pumpa, Petrol, Tifon, Lukoil Hrvatska, Tisak, Studenac i Zagrebačka banka."></a>
+          <figcaption class="gcap"><span class="gtag">Brendovi</span><b>Brendovi 1 — gorivo i dućani</b><p>INA (nadstrešnica, znakovi, pumpa, cjenik), Petrol, Tifon, Lukoil Hrvatska, Tisak, Studenac i Zagrebačka banka (ZABA).</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/clothes_jerseys_1.png"><img src="assets/clothes_jerseys_1.png" width="1840" height="2240" loading="lazy" decoding="async" alt="Dresovi 1: Hrvatska/HNS, Dinamo Zagreb, Hajduk Split, HNK Rijeka, NK Osijek, KK Split, Cibona, sponzorski logotipi i šahovnica."></a>
+          <figcaption class="gcap"><span class="gtag">Odjeća</span><b>Dresovi 1</b><p>Hrvatska/HNS (Petriković 9, Modrić 10, Rakitić 7…), Dinamo Zagreb, Hajduk Split, HNK Rijeka, NK Osijek, KK Split, Cibona, sponzorski logotipi i šahovnica.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/roads_audit_2.png"><img src="assets/roads_audit_2.png" width="1520" height="940" loading="lazy" decoding="async" alt="Ceste — usporedba 2: RFO Homestead naspram RCO Karlovca, zidna slova, Karlovac Shopping Centar i opatijski mural."></a>
+          <figcaption class="gcap"><span class="gtag">Ceste</span><b>Ceste 2 — Karlovac i Opatija</b><p>RFO Homestead → RCO Karlovac: ploča »Napustate grad / Dobro došli u Karlovac«, zidna slova, Karlovac Shopping Centar i opatijski mural dobrodošlice.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/billboards_2.png"><img src="assets/billboards_2.png" width="1920" height="1750" loading="lazy" decoding="async" alt="Glavni billboardi 2: Rimac Nevera, Toyota RAV4, Škoda, INA, HTZ Plitvice, HPB, Hyundai, HZJZ, dm, MUP RH, SPAR, Telemach, Hajduk, RTL i Cedevita."></a>
+          <figcaption class="gcap"><span class="gtag">Billboardi</span><b>Glavni billboardi 2</b><p>Rimac Nevera, Toyota RAV4, Škoda, INA, HTZ Plitvice, HPB, Hyundai, HZJZ, dm, MUP RH, SPAR, Telemach, HNK Hajduk, RTL i Cedevita.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/landmarks.png"><img src="assets/landmarks.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Softverski prikazi četiriju 3D modela: Arena Pula, Zagrebačka katedrala, Dioklecijanova palača i crkva sv. Marka."></a>
+          <figcaption class="gcap"><span class="gtag">3D znamenitosti</span><b>Četiri modela (eksperimentalno)</b><p>Arena Pula, Zagrebačka katedrala, Dioklecijanova palača i crkva sv. Marka. Softverski prikazi modela (nisu snimke iz igre); nisu potvrđeni u igri, opcionalno uz <strong>F9</strong>.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/storefronts_2.png"><img src="assets/storefronts_2.png" width="1720" height="930" loading="lazy" decoding="async" alt="Izlozi 2: Hervis, Jadrolinija, Plodine, Zara, H&M, Sport Vision, Harvey Norman, Tommy, Telemach i kolaž medija HRT, Nova TV, RTL, A1, Tisak i HEP."></a>
+          <figcaption class="gcap"><span class="gtag">Izlozi</span><b>Izlozi 2 — trgovine i mediji</b><p>Hervis, Jadrolinija, Plodine, Zara, H&amp;M, Sport Vision, Harvey Norman, Tommy, Telemach i kolaž medija (HRT, Nova TV, RTL, A1, Tisak, HEP…).</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/brands_2.png"><img src="assets/brands_2.png" width="1760" height="1300" loading="lazy" decoding="async" alt="Brendovi 2: ZABA, PBZ, Erste, OTP, Raiffeisen Bank International, HPB, Addiko Bank i Imex banka — zaglavlja, izbornici i ekrani bankomata."></a>
+          <figcaption class="gcap"><span class="gtag">Brendovi</span><b>Brendovi 2 — banke i bankomati</b><p>ZABA, PBZ, Erste, OTP, Raiffeisen Bank International, HPB, Addiko Bank i Imex banka — zaglavlja, izbornici i ekrani bankomata.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/clothes_streetwear_1.png"><img src="assets/clothes_streetwear_1.png" width="1600" height="1728" loading="lazy" decoding="async" alt="Streetwear 1: Arena Centar, Croata, Ožujsko, INA, Karlovačko, Osijek, Vatreni, Rimac Nevera, Cockta, KK Split, Cibona, HR, ACI Marina, Jadrolinija, GNK Dinamo, Startas, Podravka i Zagreb."></a>
+          <figcaption class="gcap"><span class="gtag">Odjeća</span><b>Streetwear 1</b><p>Arena Centar, Croata, Ožujsko, INA, Karlovačko, Osijek, Vatreni, Rimac Nevera, Cockta, KK Split, Cibona, HR, ACI Marina, Jadrolinija, GNK Dinamo, Startas, Podravka i Zagreb.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/roads_karlovac.png"><img src="assets/roads_karlovac.png" width="1024" height="1024" loading="lazy" decoding="async" alt="Zidna ploča GRAD KARLOVAC 1579 s grbom i fotografijom Karlovca."></a>
+          <figcaption class="gcap"><span class="gtag">Ceste</span><b>GRAD KARLOVAC · 1579</b><p>Zidna ploča s grbom i fotografijom Karlovca.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/map.png"><img src="assets/map.png" width="924" height="2000" loading="lazy" decoding="async" alt="Koncept karta iz prvog prijedloga: pet makrožupanija, gradovi od Zagreba do Dubrovnika, otoci i autoceste A1–A11."></a>
+          <figcaption class="gcap"><span class="gtag">Karta</span><b>Hrvatska u Leonidi</b><p>Starija koncept karta s pet makrožupanija. U modu 16 županijskih oznaka nosi imena stvarnih hrvatskih županija (13 županija i Grad Zagreb) — gradovi od Zagreba do Dubrovnika, otoci i autoceste A1–A11.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/billboards_3.png"><img src="assets/billboards_3.png" width="1920" height="1750" loading="lazy" decoding="async" alt="Glavni billboardi 3: MUP RH Postanite policajac, Hrvatska pošta, HTZ Zlatni rat i Dubrovnik, Dinamo, HOO, Podravka, Zvijezda, Vindija, Dukat, Porsche, Studenac, Lidl, Jamnica i Franck."></a>
+          <figcaption class="gcap"><span class="gtag">Billboardi</span><b>Glavni billboardi 3</b><p>MUP RH »Postanite policajac«, Hrvatska pošta, HTZ Zlatni rat i Dubrovnik, GNK Dinamo, HOO, Podravka, Zvijezda, Vindija, Dukat, Porsche, Studenac, Lidl, Jamnica i Franck.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/storefronts_3.png"><img src="assets/storefronts_3.png" width="1720" height="930" loading="lazy" decoding="async" alt="Izlozi 3: Müller Dobrodošli, Hervis i Sport Vision, Hervis, Studenac uzorak, Kraš Slatki trenutak, pepco, Harvey Norman, HNS ploča, nama i Tommy."></a>
+          <figcaption class="gcap"><span class="gtag">Izlozi</span><b>Izlozi 3 — Müller, Kraš, Studenac</b><p>Müller »Dobrodošli«, Hervis i Sport Vision, Kraš »Slatki trenutak«, pepco, Harvey Norman, nama, Tommy te HNS-ova crvena ploča.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/brands_3.png"><img src="assets/brands_3.png" width="1760" height="1300" loading="lazy" decoding="async" alt="Brendovi 3: Ågram Banka, Konzum, Lidl, Plodine, Kaufland, SPAR, Tommy, dm, nama, emmezeta, Lesnina, Cockta, Jamnica, Cedevita, Ožujsko i Karlovačko."></a>
+          <figcaption class="gcap"><span class="gtag">Brendovi</span><b>Brendovi 3 — trgovine i pića</b><p>Ågram Banka, Konzum, Lidl, Plodine, Kaufland, SPAR, Tommy, dm, nama, emmezeta, Lesnina, Cockta, Jamnica, Cedevita, Ožujsko i Karlovačko.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/clothes_jerseys_2.png"><img src="assets/clothes_jerseys_2.png" width="1840" height="1968" loading="lazy" decoding="async" alt="Dresovi 2: KK Split, Dinamo, Kukoč, Cibona, Vatreni, Hrvatska, Osijek, Hajduk, Split, Croatia, košarkaški dresovi i šahovnica."></a>
+          <figcaption class="gcap"><span class="gtag">Odjeća</span><b>Dresovi 2</b><p>KK Split, Dinamo, Kukoč, Cibona, Vatreni, Hrvatska, Osijek, Hajduk, Split, Croatia, košarkaški dresovi i šahovnica.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/roads_audit_1.png"><img src="assets/roads_audit_1.png" width="1520" height="940" loading="lazy" decoding="async" alt="Ceste — usporedba 1: RFO atlas autocesta naspram hrvatskog obrisa, SunPass naspram AUTOCESTA logo naplate, brojevi cesta i Clewiston naspram Vinkovaca."></a>
+          <figcaption class="gcap"><span class="gtag">Ceste</span><b>Ceste 1 — RFO → RCO</b><p>RFO autocestovni atlas → hrvatski obris, SunPass → AUTOCESTA logo naplate, brojevi cesta i Clewiston → »Dobro došli u Vinkovce« (»Najslađi grad Hrvatske«).</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/phone_wallpapers.png"><img src="assets/phone_wallpapers.png" width="1552" height="1052" loading="lazy" decoding="async" alt="Dvanaest pozadina za telefon: Jadransko more, Zlatni rat, Hvar, Krčki most, Zadar Pozdrav Suncu, Splitska Riva, Dubrovnik, Rijeka Korzo, Korčula, Hvar, Vis i Mljet."></a>
+          <figcaption class="gcap"><span class="gtag">Telefon</span><b>Pozadine za telefon</b><p>12 pozadina: Jadransko more, Zlatni rat, Hvar, Krčki most, Zadar »Pozdrav Suncu«, Splitska Riva, Dubrovnik, Rijeka, Korčula, Hvar, Vis i Mljet (8 Real Apps + 4 iPhone 18).</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/billboards_custom_1.png"><img src="assets/billboards_custom_1.png" width="1920" height="1720" loading="lazy" decoding="async" alt="Plakati po mjeri: Ljekarna, Kraš, HNS, Ledo, Croatia osiguranje, HŽPP, Gavrilović, Cedevita, Autodrom Grobnik, Ožujsko, INA i HTZ Hvar."></a>
+          <figcaption class="gcap"><span class="gtag">Billboardi</span><b>Plakati i oglasi po mjeri</b><p>Kvadratni i ulični formati: Ljekarna, Kraš, HNS, Ledo, Croatia osiguranje, HŽPP, Gavrilović, Cedevita, Autodrom Grobnik, Ožujsko, INA i HTZ Hvar.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/storefronts_4.png"><img src="assets/storefronts_4.png" width="1720" height="930" loading="lazy" decoding="async" alt="Izlozi 4: Studenac, Sport Vision, Lesnina, Konzum radno vrijeme, Müller, adidas, H&M, Franck, Tommy, Zara, SPAR i mješoviti kolaž."></a>
+          <figcaption class="gcap"><span class="gtag">Izlozi</span><b>Izlozi 4 — sport i namještaj</b><p>Studenac, Sport Vision, Lesnina, Konzumovo radno vrijeme, Müller, adidas, H&amp;M, Franck, Tommy, Zara i SPAR.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/brands_4.png"><img src="assets/brands_4.png" width="1760" height="1300" loading="lazy" decoding="async" alt="Brendovi 4: Vindija, Badel 1862, Podravka, Vegeta, Zvijezda, Kraš, Hrvatska pošta, HEP, Hrvatski Telekom, A1, Croatia Airlines, HŽ Putnički prijevoz, ZET i Luka Rijeka."></a>
+          <figcaption class="gcap"><span class="gtag">Brendovi</span><b>Brendovi 4 — hrana, pošta, energija</b><p>Vindija, Badel 1862, Podravka, Vegeta, Zvijezda, Kraš, Hrvatska pošta, HEP, Hrvatski Telekom, A1, Croatia Airlines, HŽ Putnički prijevoz, ZET i Luka Rijeka.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/clothes_streetwear_2.png"><img src="assets/clothes_streetwear_2.png" width="1600" height="864" loading="lazy" decoding="async" alt="Streetwear 2: Osijek, Cedevita, Cibona, Arena Centar, Split, Rijeka, Croata, Konzum, Rimac, Kraš, Borovo Vukovar 1931, Vatreni, Badel 1862 i šahovnica."></a>
+          <figcaption class="gcap"><span class="gtag">Odjeća</span><b>Streetwear 2</b><p>Osijek, Cedevita, Cibona, Arena Centar, Split, Rijeka, Croata, Konzum, Rimac, Kraš, Borovo Vukovar 1931, Vatreni, Badel 1862 i šahovnica.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/roads_vinkovci.png"><img src="assets/roads_vinkovci.png" width="1024" height="512" loading="lazy" decoding="async" alt="Znak dobrodošlice: Dobro došli u Vinkovce — Najslađi grad Hrvatske."></a>
+          <figcaption class="gcap"><span class="gtag">Ceste</span><b>Dobro došli u Vinkovce</b><p>»Dobro došli u Vinkovce — Najslađi grad Hrvatske«.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/billboards_4.png"><img src="assets/billboards_4.png" width="1920" height="1050" loading="lazy" decoding="async" alt="Glavni billboardi 4: Hrvatski Crveni križ, Erste banka, HRT, premium automobili Audi, Porsche, Volvo, Volkswagen, auto salon Kia, Ford, Peugeot, Opel, Tommy i Končar."></a>
+          <figcaption class="gcap"><span class="gtag">Billboardi</span><b>Glavni billboardi 4</b><p>Hrvatski Crveni križ, Erste banka, HRT, premium automobili (Audi, Porsche, Volvo, VW), auto salon (Kia, Ford, Peugeot, Opel), Tommy i Končar.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/storefronts_5.png"><img src="assets/storefronts_5.png" width="1720" height="930" loading="lazy" decoding="async" alt="Izlozi 5: Zara i H&M, Lesnina, kolaž pića Ožujsko, Karlovačko, Cockta, Jamnica, Cedevita i Ledo, Hervis, pepco, A1, Ledo, Müller, Harvey Norman, dm i Studenac."></a>
+          <figcaption class="gcap"><span class="gtag">Izlozi</span><b>Izlozi 5 — hrana i piće</b><p>Zara i H&amp;M, Lesnina, kolaž pića (Ožujsko, Karlovačko, Cockta, Jamnica, Cedevita, Ledo), Hervis, pepco, A1, Ledo, Müller, Harvey Norman, dm i Studenac.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/roads_opatija.png"><img src="assets/roads_opatija.png" width="1024" height="1024" loading="lazy" decoding="async" alt="Opatijski mural dobrodošlice s grbom Grada Opatije i palmom."></a>
+          <figcaption class="gcap"><span class="gtag">Ceste</span><b>Opatija</b><p>Mural »Opatija — dobro došli u našu Opatiju!« s grbom Grada Opatije i palmom.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/billboards_custom_2.png"><img src="assets/billboards_custom_2.png" width="1920" height="430" loading="lazy" decoding="async" alt="Manji znakovi i okviri: Tisak, Viro, HEP i Alma Quattro."></a>
+          <figcaption class="gcap"><span class="gtag">Billboardi</span><b>Manji znakovi i okviri</b><p>Tisak, Viro, HEP i Alma Quattro — četiri manja formata za ulične i okvirne pozicije.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/storefronts_7.png"><img src="assets/storefronts_7.png" width="1720" height="930" loading="lazy" decoding="async" alt="Izlozi 7: Hervis, Rimac Hrvatska budućnost, H&M sniženja, mix logotipa, Müller, Sport Vision, Tommy, emmezeta, sportski par, Hervis i Zara Nova kolekcija."></a>
+          <figcaption class="gcap"><span class="gtag">Izlozi</span><b>Izlozi 7 — Hervis, Rimac, Tommy</b><p>Hervis, Rimac »Hrvatska budućnost«, H&amp;M sniženja, mix logotipa, Müller, Sport Vision, Tommy, emmezeta, Zara i sportski par.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/roads_osijek.png"><img src="assets/roads_osijek.png" width="1024" height="1024" loading="lazy" decoding="async" alt="Zlatni pečat Grada Osijeka, Osječko-baranjske županije."></a>
+          <figcaption class="gcap"><span class="gtag">Ceste</span><b>GRAD OSIJEK</b><p>Zlatni pečat Grada Osijeka, Osječko-baranjske županije.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/billboards_far.png"><img src="assets/billboards_far.png" width="1920" height="750" loading="lazy" decoding="async" alt="Billboardi iz daljine: 40 pojednostavljenih LOD verzija glavnih billboarda."></a>
+          <figcaption class="gcap"><span class="gtag">Billboardi</span><b>Billboardi iz daljine (LOD)</b><p>40 pojednostavljenih LOD verzija glavnih billboarda za velike udaljenosti.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/storefronts_8.png"><img src="assets/storefronts_8.png" width="1720" height="930" loading="lazy" decoding="async" alt="Izlozi 8: hrvatski pleter, A1, nama, Cockta, Rimac, Zara, Dinamo Navijaj za Dinamo, PEPCO, mix logotipa, Sport Vision, H&M sniženja i pleter."></a>
+          <figcaption class="gcap"><span class="gtag">Izlozi</span><b>Izlozi 8 — pleter i navijači</b><p>Hrvatski pleter, A1, nama, Cockta, Rimac, Zara, Dinamo »Navijaj za Dinamo«, PEPCO, mix logotipa, Sport Vision i H&amp;M.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/roads_plitvice.png"><img src="assets/roads_plitvice.png" width="512" height="256" loading="lazy" decoding="async" alt="Info znak Plitvička jezera — dobro došli, info centar."></a>
+          <figcaption class="gcap"><span class="gtag">Ceste</span><b>Plitvička jezera</b><p>Info znak »Plitvička jezera — dobro došli, info centar«.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/clothes_shoes.png"><img src="assets/clothes_shoes.png" width="1560" height="276" loading="lazy" decoding="async" alt="Šest modela tenisica: Startas, šahovnica, Borovo i hrvatske boje."></a>
+          <figcaption class="gcap"><span class="gtag">Odjeća</span><b>Tenisice</b><p>Šest modela tenisica: Startas, šahovnica, Borovo i hrvatske boje.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/storefronts_6.png"><img src="assets/storefronts_6.png" width="1720" height="930" loading="lazy" decoding="async" alt="Izlozi 6: Kraš, hrvatska zastava s pleterom, dm, Plodine, H&M, kolaž banaka ZABA, PBZ, OTP, Raiffeisen, HPB i Addiko, Konzumov uzorak, nama, Tommy, Hervis i Studenac."></a>
+          <figcaption class="gcap"><span class="gtag">Izlozi</span><b>Izlozi 6 — banke i brendovi</b><p>Kraš, hrvatska zastava s pleterom, dm, Plodine, H&amp;M, kolaž banaka (ZABA, PBZ, OTP, Raiffeisen, HPB, Addiko), Konzumov uzorak, nama, Tommy, Hervis i Studenac.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/roads_audit_3.png"><img src="assets/roads_audit_3.png" width="1520" height="940" loading="lazy" decoding="async" alt="Ceste — usporedba 3: RFO znakovi Pahokee, Ocala i Key Largo naspram RCO murala Požega, pečata GRAD OSIJEK, pokrovitelja Korčule i info znaka Plitvička jezera."></a>
+          <figcaption class="gcap"><span class="gtag">Ceste</span><b>Ceste 3 — Požega, Osijek, Korčula</b><p>RFO Pahokee, Ocala i Key Largo → RCO mural Požega, pečat GRAD OSIJEK, pokrovitelji Korčule i info znak Plitvička jezera.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/storefronts_9.png"><img src="assets/storefronts_9.png" width="1720" height="930" loading="lazy" decoding="async" alt="Izlozi 9: kolaži medija i telekoma HRT, Nova TV, RTL, Telemach, A1, Tisak, HEP i Hrvatska pošta, Jadrolinija, Audi, Kraš, Zara, Tisak, Tommy i Konzum."></a>
+          <figcaption class="gcap"><span class="gtag">Izlozi</span><b>Izlozi 9 — mediji, telekom i auto</b><p>Kolaži medija i telekoma (HRT, Nova TV, RTL, Telemach, A1, Tisak, HEP, Hrvatska pošta), Jadrolinija, Audi, Kraš, Zara, Tisak, Tommy, Konzum i mix logotipa.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/roads_jadranska.png"><img src="assets/roads_jadranska.png" width="512" height="256" loading="lazy" decoding="async" alt="Plavi znak Split / Riva — Hrvatska, Jadranska magistrala."></a>
+          <figcaption class="gcap"><span class="gtag">Ceste</span><b>Jadranska magistrala</b><p>Plavi znak »Split / Riva · Hrvatska — Jadranska magistrala«.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/roads_audit_4.png"><img src="assets/roads_audit_4.png" width="1520" height="940" loading="lazy" decoding="async" alt="Ceste — usporedba 4: RFO Miami Riverwalk i Miami Parking naspram RCO znaka Jadranske magistrale, Split Parkinga i njegovih LOD-ova."></a>
+          <figcaption class="gcap"><span class="gtag">Ceste</span><b>Ceste 4 — Jadranska magistrala i Split Parking</b><p>RFO Miami Riverwalk i Miami Parking → RCO znak Jadranske magistrale, Split Parking i njegovi LOD-ovi.</p></figcaption>
+        </figure>
+
+        <figure class="gitem">
+          <a href="assets/roads_split_parking.png"><img src="assets/roads_split_parking.png" width="512" height="512" loading="lazy" decoding="async" alt="Kružni znak Split Parking — Grad Split s bijelim P na plavom i žutom polju."></a>
+          <figcaption class="gcap"><span class="gtag">Ceste</span><b>Split Parking</b><p>Kružni znak »Split Parking — Grad Split« s bijelim P na plavom i žutom polju.</p></figcaption>
+        </figure>
+
       </div>
     </div>
   </section>
 
-  <!-- ================= INSTALL ================= -->
-  <section id="install">
+  <!-- ================= INSTALACIJA ================= -->
+  <section class="sec alt" id="instalacija">
     <div class="wrap">
-      <div class="kicker">Installation</div>
-      <h2>Up and running in three steps</h2>
-      <div class="cols">
+      <div class="sechead">
+        <p class="kicker"><span class="no">04</span> Kako instalirati <span class="en">How to install</span></p>
+        <h2>Instaliraj u <em>četiri koraka.</em></h2>
+        <p class="sub">Jedan dvoklik, jedan manifest i nula diranih arhiva igre. Postupak je isti za svježu instalaciju i za nadogradnju.</p>
+      </div>
+
+      <div class="instgrid">
         <div>
           <ol class="steps">
-            <li><strong>Close the game.</strong> Any supported game process (Suspect Native, VODKA, Tequila, larpâ€¦) makes the installer stop.</li>
-            <li><strong>Extract the release zip</strong> anywhere and double-click <code>Install.cmd</code>. Default target is <code>E:\suspect\native</code>; for another folder run <code>Install.cmd "D:\path\to\native"</code> or <code>Install.ps1 -Target "â€¦"</code>. Confirm with <kbd>I</kbd>.</li>
-            <li><strong>Start the game as usual.</strong> Names come from <code>scripts\real_croatia.luau</code>; textures from <code>mods\textures\real-croatia</code>; landmarks from <code>mods\stream\real-croatia\addon</code> (<kbd>F9</kbd>).</li>
+            <li><b>Zatvori igru.</b> Instalater staje ako je pokrenut bilo koji podržani proces igre (Suspect Native, VODKA, Tequila, larp…).</li>
+            <li><b>Raspakiraj</b> release zip <code>Real-Croatia-Overhaul-v0.1.zip</code> bilo gdje.</li>
+            <li><b>Pokreni <code>Install.cmd</code></b> — dvoklikom ili iz terminala:
+              <ul>
+                <li>zadana mapa <code>E:\suspect\native</code>: <code>Install.cmd</code></li>
+                <li>druga VISE mapa: <code>Install.cmd "D:\putanja\do\native"</code> ili <code>powershell -ExecutionPolicy Bypass -File Install.ps1 -Target "D:\putanja\do\native"</code></li>
+              </ul>
+              Instalater provjeri je li <code>vise_core.dll</code> u mapi, ne dopušta rad dok je igra otvorena, a zatim pita <b>Install [I] ili Uninstall [U]</b> (Enter = Install).</li>
+            <li><b>Odaberi I i pokreni igru</b> kao inače (<code>Pokreni Suspect.bat</code> ili svoj launcher). Ako je instaliran RFO, instalater prije kopiranja isključuje RFO datoteke koje se sukobljavaju. <kbd>F9</kbd> u igri postavlja sljedeću opcionalnu 3D znamenitost.</li>
           </ol>
-          <p class="small muted">The installer copies the scripts, the 1,070 textures, the 4 landmark addons and README/CREDITS, then writes <code>real_croatia_install.json</code>. It never edits <code>.rpf</code>/<code>.ttpf</code>, saves or other mods.</p>
-        </div>
-        <div>
-          <div class="card">
-            <h3>Requirements</h3>
-            <ul class="req">
-              <li>GTA VI <strong>1.0.2.1</strong>, offline story mode only</li>
-              <li><strong>VISE 1.2.6</strong> (1.2.2+ in practice)</li>
-              <li><strong>Suspect Native 3.0+</strong> â€” tested on <strong>Suspect Native 3.3.0 + VISE 1.2.6</strong></li>
-              <li>Works where VISE works (VODKA, Tequila, larp, LMBâ€¦), but only Suspect Native 3.3.0 + VISE 1.2.6 is tested</li>
-              <li><code>vise.ini</code>: <code>text_label_max_overrides = 4096</code>, <code>text_label_store_kib = 2048</code></li>
-              <li>~520 MB disk space, Windows PowerShell 5.1</li>
-            </ul>
-          </div>
-          <div class="warn" style="margin-top:14px">
-            <b>Do not run Real Florida Overhaul (RFO) and RCO together.</b> They use the same label hashes and texture keys: names and textures are â€œlast writer winsâ€, so you would get a mixed US/Croatian world. Disable or remove RFO first â€” at minimum its scripts (<code>real_south_florida.luau</code>, <code>real_brands_vi.luau</code>, <code>real_apps_vi.luau</code>, <code>the_big_w.luau</code>, other <code>real_*</code> files) and its texture folders. The RCO installer does not touch RFO.
-          </div>
-          <div class="ok" style="margin-top:14px">
-            <b>Uninstall:</b> run <code>Install.cmd</code> again and choose <kbd>U</kbd> (or <code>Install.ps1 -Uninstall -Target "â€¦"</code>). Only the files and empty folders listed in the manifest are removed â€” stock GTA VI is restored immediately.
-          </div>
-        </div>
-      </div>
+          <p class="small">Instalater kopira četiri skripte (<code>scripts\real_croatia.luau</code>, <code>scripts\real_croatia_landmarks.luau</code>, <code>scripts\lib\real_croatia_places.luau</code>, <code>scripts\lib\user_real_croatia.luau</code>), 12 mapa s 1.070 tekstura, četiri addona (<code>.zdr</code> + <code>.ztyp</code>), README i CREDITS za referencu te manifest <code>real_croatia_install.json</code>. Ne dira <code>.rpf</code>/<code>.ttpf</code> arhive, saveove ni druge modove. Ako se imena ne promijene odmah, pričekaj nekoliko sekundi nakon učitavanja svijeta i provjeri <code>vise.log</code> (<code>[RealCroatia]</code>).</p>
 
-      <div class="card" style="margin-top:22px">
-        <h3>Optional tweaks</h3>
-        <p class="small muted" style="margin-bottom:6px">Turn name categories on/off in <code>scripts\lib\user_real_croatia.luau</code> (kept across upgrades):</p>
-        <pre><code>local UserCfg = {
+          <details class="tweaks">
+            <summary><span class="st">Opcionalne prilagodbe</span><small>kategorije, event, uklanjanje znamenitosti</small></summary>
+            <div class="tweakbody">
+              <p>Kategorije imena uključuješ i isključuješ u <code>scripts\lib\user_real_croatia.luau</code> (datoteka se čuva preko nadogradnji):</p>
+              <pre><code>local UserCfg = {
     enabled = {
         map_descriptions = false,
         map_store_pois = false,
     },
 }
 return UserCfg</code></pre>
-        <p class="small muted" style="margin:12px 0 6px">Spawn a landmark from another script (or press <kbd>F9</kbd> in game):</p>
-        <pre><code>vise.events.emit("real_croatia_landmarks:spawn", { model = "arena_pula" })
--- models: arena_pula, zagreb_katedrala, dioklecijanova_palaca, sv_marko</code></pre>
-        <p class="small muted" style="margin-top:12px">Don't want the experimental landmarks? Delete <code>mods\stream\real-croatia</code> and <code>mods\textures\real-croatia\landmarks</code> after installing (or just don't press <kbd>F9</kbd>). Any texture category folder can be removed the same way.</p>
-      </div>
-    </div>
-  </section>
+              <p>Znamenitost možeš postaviti i iz druge skripte (ili pritiskom na <kbd>F9</kbd>):</p>
+              <pre><code>vise.events.emit("real_croatia_landmarks:spawn", { model = "arena_pula" })
+-- modeli: arena_pula, zagreb_katedrala, dioklecijanova_palaca, sv_marko</code></pre>
+              <p>Ne želiš eksperimentalne znamenitosti? Obriši <code>mods\stream\real-croatia</code> i <code>mods\textures\real-croatia\landmarks</code> nakon instalacije (ili jednostavno ne pritišći <kbd>F9</kbd>). Isto tako možeš obrisati bilo koju mapu kategorije tekstura koja ti ne treba.</p>
+            </div>
+          </details>
+        </div>
 
-  <!-- ================= CREDITS ================= -->
-  <section id="credits">
-    <div class="wrap">
-      <div class="kicker">Credits &amp; attribution</div>
-      <h2>Built on the work of others</h2>
-      <p class="sub">Full attribution, per-photo credits and licenses are in <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/CREDITS.md">CREDITS.md</a>. Thank you!</p>
-      <div class="credits">
-        <div class="card">
-          <h3>Real Florida Overhaul â€” ZBGC (MIT)</h3>
-          <p>Label hashes, config structure, texture slot keys/records and installer patterns; modules Real South Florida, Real Brands VI, Real Apps VI, Real iPhone, Real Miami Signage. <a href="https://github.com/ZBGC/Real-Florida-Overhaul">github.com/ZBGC/Real-Florida-Overhaul</a></p>
-        </div>
-        <div class="card">
-          <h3>VISE â€” letilav0 (MIT)</h3>
-          <p>Mod loader, Luau / <code>vise-textures</code> / <code>vise-vfs</code>, and the <code>stream_texture.py</code> and <code>stream_prop.py</code> build tools. Not included in the pack. <a href="https://github.com/letilav0/VISE">github.com/letilav0/VISE</a></p>
-        </div>
-        <div class="card">
-          <h3>OpenRAGE â€” Two-Play (GPL-3.0, tool only)</h3>
-          <p>Used only as a desktop tool to inspect the user's own game dump and extract the stock prop donor. Not shipped; no code linked into RCO. <a href="https://github.com/Two-Play/openRAGE">github.com/Two-Play/openRAGE</a></p>
-        </div>
-        <div class="card">
-          <h3>Vice Living â€” pictoe (context only)</h3>
-          <p>Compatibility context: RCO was designed to coexist with it (separate folders, separate label store, no shared keys). No code or assets from Vice Living are included.</p>
-        </div>
-        <div class="card">
-          <h3>Wikimedia Commons photographers</h3>
-          <p>24 photos are used in shipped textures under CC BY-SA 4.0 (11), CC BY-SA 3.0 (1), CC BY-SA 2.0 (2), CC BY 4.0 (1), CC BY 2.0 (5), CC0 (3) and public domain (1) â€” including Diego Delso, Larisa Uhryn, Koreanovsky, Paula Borkovic, TimeTravelRome, Jazzmaster1997, dronepicr, Silverije, Thomas DahlstrÃ¸m Nielsen, Chensiyuan/Bammesk, Julia, Bukovacka, Predrag Ivankovic Pjer, Sergei Gussev, Zoran Knez, Marie ThÃ©rÃ¨se HÃ©bert &amp; Jean Robert Thibault, Szeder LÃ¡szlÃ³, Tomasz Chralowicz, Andvladimir, Shawabunga. Per-photo table in CREDITS.md.</p>
-        </div>
-        <div class="card">
-          <h3>OpenStreetMap &amp; trademarks</h3>
-          <p>No OSM data is shipped in v0.1 (landmark geometry is 100% procedural). All brand names, logos, club crests and agency marks (Konzum, INA, ZABA, HEP, HNS, Dinamo, Hajduk, Rimacâ€¦) belong to their owners and are used nominatively, without affiliation or endorsement.</p>
+        <div class="instside">
+          <div class="panel">
+            <h3>Preduvjeti</h3>
+            <ul class="req">
+              <li>GTA VI <b>1.0.2.1</b>, samo offline story mode</li>
+              <li><b>VISE 1.2.6</b> (u praksi radi od 1.2.2; RCO je građen i testiran na 1.2.6)</li>
+              <li><b>Suspect Native 3.0+</b> — testirano na <b>Suspect Native 3.3.0 + VISE 1.2.6</b></li>
+              <li>Radi na svakom launcheru s VISE-om 1.2.6 (VODKA, Tequila, larp, LMB…), ali testirana je samo kombinacija Suspect Native 3.3.0 + VISE 1.2.6</li>
+              <li><code>vise.ini</code>: <code>text_label_max_overrides = 4096</code>, <code>text_label_store_kib = 2048</code></li>
+              <li>~520 MB slobodnog prostora i Windows PowerShell 5.1</li>
+            </ul>
+          </div>
+
+          <div class="panel warn">
+            <h3>RFO i ostali overhaulovi</h3>
+            <p>RCO koristi iste hash-eve labela i ključeve tekstura kao Real Florida Overhaul. Ne drži oba moda uključena: imena i teksture dobiva onaj koji se zadnji učita, pa nastane mješavina američkog i hrvatskog svijeta.</p>
+            <p>RCO instalater sam isključuje RFO datoteke koje se sukobljavaju i vraća ih kad deinstaliraš RCO. Ostali modovi koji mijenjaju iste labele ili teksture sukobljavaju se na isti način; modovi u zasebnim mapama s vlastitim ključevima (npr. Vice Living) nemaju problema.</p>
+          </div>
+
+          <div class="panel ok">
+            <h3>Deinstalacija</h3>
+            <p>Pokreni <code>Install.cmd</code> ponovno i odaberi <b>U</b> (ili <code>Install.ps1 -Uninstall -Target "&lt;mapa&gt;"</code>). Deinstalater pročita <code>real_croatia_install.json</code>, obriše samo datoteke i prazne mape koje je RCO stvorio i vrati RFO datoteke koje je instalater isključio. Stock GTA VI je odmah natrag.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= DISCLAIMER ================= -->
-  <section id="disclaimer">
+  <!-- ================= KREDITI ================= -->
+  <section class="sec" id="krediti">
     <div class="wrap">
-      <div class="kicker">Disclaimer</div>
-      <h2>Fan project â€” read this first</h2>
-      <div class="card disclaimer">
-        <p><strong>Fan-made, non-commercial, offline single-player only.</strong> Do not sell RCO or put it behind a paywall; do not use it online.</p>
-        <p><strong>Not affiliated with Rockstar Games, Take-Two Interactive, ZBGC, letilav0, Two-Play, pictoe, any launcher, brand, club, agency, photographer or person mentioned.</strong> No endorsement is implied.</p>
-        <p><strong>No game files are included.</strong> RCO contains no original GTA VI files; it does not modify <code>.rpf</code>/<code>.ttpf</code> archives or saves. You must own GTA VI (1.0.2.1).</p>
-        <p><strong>Licenses:</strong> code is MIT; original artwork is CC BY-SA 4.0 (because it incorporates CC BY-SA photos â€” credit the authors in CREDITS.md, link the licenses, indicate changes, share derivatives alike). Third-party trademarks/logos and game-derived material are <em>not</em> licensed by this project.</p>
-        <p><strong>Takedown / credit corrections:</strong> rights holders can open an issue on <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/issues">GitHub Issues</a>; affected files will be removed or re-credited promptly in the next release.</p>
+      <div class="sechead">
+        <p class="kicker"><span class="no">05</span> Krediti <span class="en">Credits</span></p>
+        <h2>Na ramenima <em>drugih.</em></h2>
+        <p class="sub">RCO ne bi postojao bez Real Florida Overhaula, VISE-a i fotografa s Wikimedia Commonsa. Puna atribucija, izvori i licence po fotografiji su u <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/CREDITS.md">CREDITS.md</a>.</p>
+      </div>
+
+      <div class="creditgrid">
+        <article class="ccard">
+          <h3>Real Florida Overhaul <span>ZBGC · MIT</span></h3>
+          <p>Izvorni model i tehnički temelj RCO-a: hash-evi labela, struktura configa, ključevi i recordi tekstura te uzorak instalatera. I moduli Real South Florida, Real Brands VI, Real Apps VI, Real iPhone i Real Miami Signage.</p>
+          <p><a href="https://github.com/ZBGC/Real-Florida-Overhaul">github.com/ZBGC/Real-Florida-Overhaul</a></p>
+        </article>
+
+        <article class="ccard">
+          <h3>VISE <span>letilav0 · MIT</span></h3>
+          <p>Mod loader, Luau, <code>vise-textures</code> i <code>vise-vfs</code> te alati <code>stream_texture.py</code> i <code>stream_prop.py</code> kojima su građene teksture i znamenitosti. Nije u paketu.</p>
+          <p><a href="https://github.com/letilav0/VISE">github.com/letilav0/VISE</a></p>
+        </article>
+
+        <article class="ccard">
+          <h3>OpenRAGE <span>Two-Play · GPL-3.0 · samo alat</span></h3>
+          <p>Korišten isključivo kao alat za čitanje vlastitog dumpa igre i izvoz stock donora. Nije u paketu i kod nije linkan u RCO.</p>
+          <p><a href="https://github.com/Two-Play/openRAGE">github.com/Two-Play/openRAGE</a></p>
+        </article>
+
+        <article class="ccard">
+          <h3>Vice Living <span>pictoe · samo kontekst</span></h3>
+          <p>Kompatibilnost: RCO je složen tako da može živjeti uz Vice Living (zasebne mape, zaseban label store, bez zajedničkih ključeva). Ništa iz Vice Livinga nije preuzeto.</p>
+        </article>
+
+        <article class="ccard">
+          <h3>Wikimedia Commons fotografi <span>24 fotografije</span></h3>
+          <p>Fotografije u teksturama koriste se pod CC BY-SA, CC BY, CC0 i javnim dobrom — Diego Delso, Larisa Uhryn, Koreanovsky, Paula Borkovic, TimeTravelRome, Jazzmaster1997, dronepicr, Silverije, Thomas Dahlstrøm Nielsen, Chensiyuan/Bammesk, Julia, Bukovacka, Predrag Ivankovic Pjer, Sergei Gussev, Zoran Knez, Marie Thérèse Hébert &amp; Jean Robert Thibault, Szeder László, Tomasz Chralowicz, Andvladimir, Shawabunga. Popis po fotografiji: <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/CREDITS.md">CREDITS.md</a>.</p>
+        </article>
+
+        <article class="ccard">
+          <h3>Zaštitni znakovi i OpenStreetMap <span>nominativna uporaba</span></h3>
+          <p>Svi brendovi, logotipi, grbovi klubova i oznake agencija (Konzum, INA, ZABA, HEP, HNS, Dinamo, Hajduk, Rimac…) vlasništvo su svojih vlasnika i korišteni su nominativno, bez povezanosti ili odobrenja. OSM podataka u v0.1 nema — geometrija znamenitosti je 100 % proceduralna.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ODRICANJE ================= -->
+  <section class="sec alt" id="odricanje">
+    <div class="wrap">
+      <div class="sechead">
+        <p class="kicker"><span class="no">06</span> Odricanje <span class="en">Disclaimer</span></p>
+        <h2>Fan-made projekt — <em>pročitaj prije instalacije.</em></h2>
+      </div>
+
+      <div class="disc">
+        <p class="big"><strong>Fan-made, nekomercijalno, samo za offline single-player.</strong> Ne prodaj RCO i ne stavljaj ga iza paywalla; ne koristi ga u online igri.</p>
+        <div class="discgrid">
+          <div>
+            <h3>Nema povezanosti</h3>
+            <p>RCO nije povezan s Rockstar Games, Take-Two Interactive, ZBGC-om, letilav0, Two-Play, pictoe, nijednim launcherima (Suspect Native, VODKA, Tequila, larp, LMB…) ni brendovima, klubovima, bankama, agencijama ili osobama koje se spominju, niti ih oni podržavaju.</p>
+          </div>
+          <div>
+            <h3>Nema datoteka igre</h3>
+            <p>U paketu nema izvornih GTA VI datoteka i ne mijenja se nijedna <code>.rpf</code>/<code>.ttpf</code> arhiva ni save. Trebaš vlastitu kopiju GTA VI (1.0.2.1).</p>
+          </div>
+          <div>
+            <h3>Licence</h3>
+            <p>Kod (Luau skripte, instalater): MIT. Originalna umjetnost (teksture, geometrija znamenitosti, dokumentacija): CC BY-SA 4.0. Zaštitni znakovi, non-free logotipi i građa iz igre nisu licencirani ovim projektom.</p>
+          </div>
+          <div>
+            <h3>Uklanjanje i ispravci zahvala</h3>
+            <p>Vlasnici prava (fotografi, brendovi, klubovi, agencije, autori) mogu otvoriti <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/issues">issue na GitHubu</a>; sporne datoteke uklanjamo ili ispravljamo zahvale u sljedećem izdanju. Paket je „takav kakav je”, bez jamstva — koristi ga na vlastitu odgovornost.</p>
+          </div>
+        </div>
+        <p class="discfoot">Puni tekst: <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/DISCLAIMER.md">DISCLAIMER.md</a> · <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/LICENSE">LICENSE</a> · <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/CREDITS.md">CREDITS.md</a></p>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer>
+<footer class="foot">
   <div class="checker" aria-hidden="true"></div>
-  <div class="wrap" style="padding-top:26px">
-    <div><strong>Real Croatia Overhaul v0.1</strong> Â· January 2027 Â· Leonida becomes Croatia Â· fan-made, non-commercial, offline single-player only.</div>
-    <nav aria-label="Project links">
+  <div class="wrap footin">
+    <div class="footbrand">
+      <svg class="crest" aria-hidden="true"><use href="#rco-crest"/></svg>
+      <div>
+        <b>Real Croatia Overhaul</b>
+        <span>Leonida govori hrvatski · v0.1 · siječanj 2027.</span>
+      </div>
+    </div>
+    <nav class="footnav" aria-label="Poveznice na projektu">
       <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul">GitHub</a>
-      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/README.md">README</a>
-      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/CREDITS.md">Credits</a>
-      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/LICENSE">License</a>
-      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/releases">Releases</a>
-      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/issues">Issues</a>
+      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/releases">Izdanja</a>
+      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/issues">Prijave</a>
+      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/README.hr.md">README (HR)</a>
+      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/README.md">README (EN)</a>
+      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/CREDITS.md">Krediti</a>
+      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/LICENSE">Licenca</a>
+      <a href="https://github.com/nekiklokan/Real-Croatia-Overhaul/blob/main/DISCLAIMER.md">Odricanje</a>
     </nav>
+    <p class="fine">© 2027 RCO contributors · Kod: MIT · Umjetnost: CC BY-SA 4.0 · Fan-made, nekomercijalno, offline single-player. Nije povezano s Rockstar Games, Take-Two Interactive, ZBGC-om ni letilav0. GTA VI je zaštitni znak tvrtke Take-Two Interactive.</p>
   </div>
 </footer>
 

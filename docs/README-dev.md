@@ -1,20 +1,31 @@
-﻿# docs/ â€” GitHub Pages site (developer notes)
+# docs/ — GitHub Pages site (developer notes)
 
-`index.html` is a single static page: inline CSS, **no JavaScript**, no external fonts
-or CDNs. It works when opened from disk (`file://`) and from GitHub Pages
-(Settings â†’ Pages â†’ branch `main`, folder `/docs`; `.nojekyll` is included).
+`index.html` is a single static page: inline CSS, **no JavaScript**, no external fonts or CDNs. It works when opened from disk (`file://`) and from GitHub Pages (Settings → Pages → branch `main`, folder `/docs`; `.nojekyll` is included).
+
+The page is in Croatian (`<html lang="hr">`). It uses system fonts only (`Palatino Linotype`/Georgia for display, `system-ui` for body, `ui-monospace` for labels) and a navy/red/white palette with an inline SVG checker crest (`#rco-crest` symbol defined at the top of `<body>`).
 
 ## Updating the repository URL
 
-The page links to GitHub for `README`, `CREDITS.md`, `LICENSE`, issues and releases
-using the placeholder repository URL `https://github.com/nekiklokan/Real-Croatia-Overhaul`.
-If the repo lives elsewhere, replace that base URL in `index.html` (search for
-`github.com/nekiklokan/Real-Croatia-Overhaul`).
+The page links to GitHub for the READMEs, `CREDITS.md`, `LICENSE`, `DISCLAIMER.md`, issues and releases using the repository URL `https://github.com/nekiklokan/Real-Croatia-Overhaul`. If the repo moves, replace that base URL in `index.html` (search for `github.com/nekiklokan/Real-Croatia-Overhaul`).
+
+## Page structure
+
+| Section | Anchor | Contents |
+|---|---|---|
+| Hero | `#vrh` | Wordmark, tagline, buttons, meta chips, "passport" card with counts |
+| Mapa | `#mapa` | `assets/map.png`, Leonida → Croatia list, 14 county chips, map facts |
+| Što mijenja | `#mijenja` | Bento cards, 12-category texture table inside `<details>`, landmark warning |
+| Galerija | `#galerija` | CSS-columns masonry with all 39 previews and captions |
+| Kako instalirati | `#instalacija` | Steps, requirements, RFO note, uninstall, optional tweaks inside `<details>` |
+| Krediti | `#krediti` | Attribution cards |
+| Odricanje | `#odricanje` | Fan-project disclaimer |
+| Footer | — | Checker strip, links, © 2027 RCO contributors · MIT code / CC BY-SA artwork |
+
+The map image (`assets/map.png`) is the earlier concept map with five working macro-counties (Gorsko-podravska, Kvarnersko-savska, Zadarsko-turopoljska, Splitsko-dalmatinska, Kupsko-neretvanska). In the mod, the 16 county label slots carry real Croatian counties (13 counties + Grad Zagreb); the captions and the county chips under `#mapa` say so. If the map image is ever regenerated with real counties, update those captions.
 
 ## Where the images in `assets/` come from
 
-All previews are generated from RCO's own outputs (no game screenshots). To refresh
-them, regenerate the previews in `build/` and re-run the copy step.
+All previews are generated from RCO's own outputs (no game screenshots). To refresh them, regenerate the previews in `build/` and re-run the copy step. All 39 files are used by `index.html`.
 
 | `assets/` file | Source in the workspace |
 |---|---|
@@ -33,16 +44,13 @@ them, regenerate the previews in `build/` and re-run the copy step.
 
 ## Do NOT add to `assets/`
 
-- `build/preview_clothes/_euro2020_kit_small.png`, `_Croatia_home.png`, `_sheet_*.png`,
-  `_assets_*.png` â€” reference/RFO previews (private GTA V reference kit; not cleared).
-- `build/preview_gas/sheet_small_gas.png`, `sheet_more_gas.png`, `grid/rfo_*`,
-  `rfo_*` previews of RFO originals, `preview_maps_phone/real-*` â€” RFO source decodes.
-- `logs/screen_*.png` â€” game/menu screenshots.
+- `build/preview_clothes/_euro2020_kit_small.png`, `_Croatia_home.png`, `_sheet_*.png`, `_assets_*.png` — reference/RFO previews (private GTA V reference kit; not cleared).
+- `build/preview_gas/sheet_small_gas.png`, `sheet_more_gas.png`, `grid/rfo_*`, `rfo_*` previews of RFO originals, `preview_maps_phone/real-*` — RFO source decodes.
+- `logs/screen_*.png` — game/menu screenshots.
 - Anything from `assets_sources/`, `assets_raw/`, `tools/` or `test_state/`.
 
-See `../AUDIT.md` Â§5 for the full exclusion list.
+See `../AUDIT.md` §5 for the full exclusion list.
 
 ## Size
 
-`assets/` is ~23 MB (39 files). Keep new images compressed (PNG `optimize=True` or
-JPEG/WebP) and prefer existing previews over new screenshots.
+`assets/` is ~23 MB (39 files). Keep new images compressed (PNG `optimize=True` or JPEG/WebP) and prefer existing previews over new screenshots. Gallery `<img>` tags carry `width`/`height` attributes, `loading="lazy"` and `decoding="async"`; add new items as `<figure class="gitem">` blocks inside `.masonry`.

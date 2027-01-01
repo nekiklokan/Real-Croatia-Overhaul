@@ -14,7 +14,8 @@ Suspect Native 3.3.0).
   `vise.gameui.text_override` fallback (`NATIVE_MOST = 306`), unload cleanup and
   `[RealCroatia]` logging; adapted from RFO's Real South Florida (MIT).
 - `scripts/lib/real_croatia_places.luau` — **392 entries / 589 label hashes**
-  (391 renamed, 1 left as `Peregrine Bay`): 5 macro-counties (16 county entries),
+  (391 renamed, 1 left as `Peregrine Bay`): 16 county entries with real Croatian county names
+  (13 counties + Grad Zagreb),
   Split/Vice City with 15+ neighbourhoods, Zagreb/Ambrosia, Velika Gorica/Belville,
   Rijeka/Port Gellhorn, Osijek/Millport, 15 towns, islands and keys, waters, parks
   and landmarks, venues and nightlife, highways A1–A11, bridges and streets, and
@@ -59,6 +60,14 @@ Suspect Native 3.3.0).
 - `README.md` (English), `README.hr.md` (Croatian), `CREDITS.md`, `LICENSE`,
   `DISCLAIMER.md`, `CHANGELOG.md`, `AUDIT.md`.
 - GitHub Pages site in `docs/` (static, self-contained, no JS, no external fonts).
+
+### Fixed
+
+- County names: the 16 county label slots in `real_croatia_places.luau` and the 5 map
+  district textures (`hr_broward_county`, `hr_collier_county`, `hr_marion_county`,
+  `hr_monroe_county`, `hr_miami_dade_county`) now use real Croatian counties (Zadarska,
+  Primorsko-goranska, Varaždinska, Dubrovačko-neretvanska, Splitsko-dalmatinska and 9 more)
+  instead of the invented macro-counties; all label hashes unchanged.
 
 ### Known issues / limitations
 
