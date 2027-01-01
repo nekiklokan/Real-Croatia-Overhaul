@@ -1,0 +1,134 @@
+Real Croatia Overhaul (RCO) — Licensing
+========================================
+
+Copyright (c) 2027 Real Croatia Overhaul contributors
+
+Real Croatia Overhaul ("RCO") is a fan-made, non-commercial, offline
+single-player mod for Grand Theft Auto VI (build 1.0.2.1) that runs on VISE.
+This file explains which license applies to which part of the pack.
+
+Summary
+-------
+* Code (Luau scripts, installer, generator scripts) ............ MIT License
+* Original artwork (textures, 3D landmark models, docs) ....... CC BY-SA 4.0
+  (several textures incorporate CC BY-SA photographs, see CREDITS.md)
+* Third-party trademarks, logos and non-free reference material  NOT licensed
+  here — they belong to their respective owners.
+* Game-derived material (edited versions of GTA VI textures/models or files
+  built on the game's formats and stock data) .................. NOT licensed
+  here — it belongs to Rockstar Games / Take-Two Interactive.
+
+
+1. Code — MIT License
+---------------------
+
+Applies to: scripts/real_croatia.luau, scripts/real_croatia_landmarks.luau,
+scripts/lib/real_croatia_places.luau, scripts/lib/user_real_croatia.luau,
+Install.cmd, Install.ps1 and the generator/build scripts of the source
+repository.
+
+MIT License
+
+Copyright (c) 2027 Real Croatia Overhaul contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Third-party MIT components
+--------------------------
+
+Real Florida Overhaul (RFO) — https://github.com/ZBGC/Real-Florida-Overhaul
+Copyright (c) 2026 ZBGC
+Licensed under the MIT License (the same terms as the MIT License text
+above). RCO reuses RFO's text-label hashes and config structure, texture slot
+keys and records, and installer patterns. See CREDITS.md.
+
+VISE (VI Script Extender) — https://github.com/letilav0/VISE
+Copyright (c) 2026 letilav0
+Licensed under the MIT License (the same terms as the MIT License text
+above). VISE itself is not included in this pack. RCO uses VISE at runtime and
+its stream_texture.py / stream_prop.py tools at build time. See CREDITS.md.
+
+Real Florida Overhaul license notice (quoted from its README):
+  "MIT License for the scripts and original artwork, see LICENSE. The road
+  signs, car decals and other replaced textures and models are edited versions
+  of the game's own files or built on its file formats, so parts of them
+  belong to Rockstar Games. Brand, venue and agency names belong to their
+  owners. Fan-made, non-commercial, for offline single-player use only."
+
+
+2. Original artwork — CC BY-SA 4.0
+----------------------------------
+
+Applies to: original artwork created for RCO — textures (.dgtex), the
+procedural geometry of the 3D landmark models (.zdr/.ztyp), preview images
+and documentation — to the extent it is not covered by sections 3 or 4. This
+includes textures that incorporate Wikimedia Commons photographs or
+free-licensed logos and symbols.
+
+License: Creative Commons Attribution-ShareAlike 4.0 International
+(CC BY-SA 4.0) — https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+You are free to share and adapt this artwork for any purpose, including
+commercially, as long as you:
+  * give appropriate credit — "Real Croatia Overhaul contributors" together
+    with the photographers, authors and sources listed in CREDITS.md, with a
+    link to this license and to the licenses of the incorporated works;
+  * indicate if changes were made;
+  * distribute your contributions under the same license (CC BY-SA 4.0).
+
+This share-alike obligation applies because several textures incorporate
+photographs published under CC BY-SA (see CREDITS.md for the per-file list).
+Other photographs used are under CC BY 4.0, CC BY 2.0, CC0 or in the public
+domain; their attribution requirements are satisfied by CREDITS.md.
+
+
+3. Excluded: third-party trademarks, logos and non-free material
+----------------------------------------------------------------
+
+Brand names, logos, club crests, coats of arms, agency marks and product
+designs (for example Konzum, INA, ZABA, PBZ, HEP, HNS, Dinamo, Hajduk, Rimac)
+are trademarks and/or copyrighted works of their respective owners. They are
+used here nominatively, without affiliation or endorsement, in a non-commercial
+fan project. They are NOT licensed under MIT or CC BY-SA by this project.
+Some reference logos were obtained from Wikipedia as non-free (fair use) files
+or from official brand websites; see CREDITS.md and AUDIT.md. Rights holders
+may request removal (see CREDITS.md, "Takedown requests").
+
+
+4. Excluded: game-derived material
+-----------------------------------
+
+Textures and models that replace, or are edited versions of, Grand Theft Auto
+VI files — or that are built on the game's file formats and stock data
+(including .dgtex replacements of stock / RFO-edited textures and .ztyp addon
+archetypes derived from a stock prop) — belong to Rockstar Games /
+Take-Two Interactive and their respective authors. They are not licensed
+under MIT or CC BY-SA by this project. No original game files are included in
+this pack: every texture is a replacement file loaded by VISE, and the user
+must own the game.
+
+
+5. No warranty
+--------------
+
+The Software and artwork are provided "AS IS", without warranty of any kind,
+express or implied, as stated in the MIT License text above. The authors are
+not affiliated with Rockstar Games, Take-Two Interactive, ZBGC, letilav0 or any
+brand, club or agency mentioned in this pack.

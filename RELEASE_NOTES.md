@@ -1,0 +1,43 @@
+First public preview of Real Croatia Overhaul (RCO) for GTA VI 1.0.2.1 on VISE 1.2.6
+(tested on Suspect Native 3.3.0). Leonida becomes Croatia: Split = Vice City,
+Zagreb = Ambrosia, Velika Gorica = Belville, Rijeka = Port Gellhorn, Osijek = Millport.
+
+## What's inside
+- **392 place-name entries / 589 labels**: counties, cities, neighbourhoods, islands,
+  waters, parks, venues, streets, highways A1–A11, bridges, 216 brand POIs (56 brands).
+- **1,070 textures (~507 MB) in 12 categories**: billboards 112, brands 102,
+  clothes 221, landmarks 4, map 106, phone 64, phone2 21, plates 93, police 26,
+  police-cars 197, roads 16, storefronts 108.
+- **4 3D landmarks (experimental, optional)**: Arena Pula, Zagreb Cathedral,
+  Diocletian's Palace, St. Mark's Church. Press F9 in game to place the next one.
+- **Installer / uninstaller**: Install.cmd → E:\suspect\native; manifest-based
+  uninstall; no .rpf/.ttpf, save or other mod is touched.
+
+## Requirements
+- GTA VI 1.0.2.1 (offline story mode), VISE 1.2.6, Suspect Native 3.0+.
+  Tested on Suspect Native 3.3.0 + VISE 1.2.6.
+- Do NOT run Real Florida Overhaul (RFO) at the same time — same label hashes and
+  texture keys. Disable/remove RFO first (see README).
+
+## Install
+1. Close the game.
+2. Extract the zip, double-click Install.cmd, choose Install [I].
+3. Start the game. Uninstall: Install.cmd → Uninstall [U].
+
+## Known limitations
+- 3D landmarks are experimental and optional: not confirmed in-game, no real
+  collision, no heading on spawn, stock specular/bump slots, patched archetype
+  bounds. The addons were still being polished when v0.1 was packaged.
+- Not every texture was checked in-game (structural + visual verification).
+- RCO covers 1,070 slots; the rest of RFO's ~2,880 slots stay stock (or RFO, if left on).
+- No radio, vehicle, weapon or map-geometry changes.
+
+## Credits & license
+- Real Florida Overhaul by ZBGC (MIT) and modules; VISE by letilav0 (MIT);
+  OpenRAGE (tool only); Vice Living by pictoe (context only); 24 Wikimedia Commons
+  photographers; see CREDITS.md.
+- Code: MIT. Original artwork: CC BY-SA 4.0. Trademarks and game-derived parts are
+  not licensed here. Fan-made, non-commercial, offline single-player only; not
+  affiliated with Rockstar Games / Take-Two Interactive. No game files included.
+
+Full details: README.md · CREDITS.md · LICENSE · CHANGELOG.md · AUDIT.md
