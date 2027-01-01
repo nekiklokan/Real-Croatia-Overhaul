@@ -42,6 +42,7 @@
 | 12 | Docs site assets clean | Reviewed every file copied to `release\docs\assets\` (38 previews plus generated `phone_wallpapers.png`) | Only RCO outputs. `_euro2020_kit_small.png`, `_Croatia_home.png`, RFO contact sheets (`_sheet_*`, `rfo_*`), `sheet_small_gas.png` and `logs\screen_*.png` are excluded. |
 | 13 | Takedown process documented | README, CREDITS §10, DISCLAIMER | GitHub issue or maintainer contact. Removal in the next release. |
 | 14 | In-game load test | Launched Suspect Native 3.3.0 + VISE 1.2.6 with the full pack and 4 addons on save v630 | **Passed.** `WORLD loaded` → `STATE foot` stayed for 30+ s. `[RealCroatia]` 589 labels, 0 failed. `[RealCroatiaLandmarks]` ready. 4 addons registered, `map_types=48 failures=0`. Textures folder 2605 `.dgtex`. |
+| 15 | Clean install, no RFO, no other mods | Fresh Suspect Native 3.3.0 + stock VISE 1.2.6 (manifest hashes verified, default `vise.ini`, unpatched `vise_core.dll`), release zip installed with `Install.cmd` | **Passed, no RFO dependency.** 1,084 files installed, 0 RFO conflicts. Save loaded, 589 labels (306 native, 283 gameui, 0 failed), 1,070 `.dgtex` indexed, 4 addons registered, F9 placed 2 models. Uninstall left no RCO files. |
 
 ---
 

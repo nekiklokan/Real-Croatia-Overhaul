@@ -55,6 +55,10 @@ Suspect Native 3.3.0).
 
 ### Added — installer & docs
 
+- Clean-install test: on Suspect Native 3.3.0 with stock VISE 1.2.6 and no other mods
+  (no RFO, default `vise.ini`), the zip's `Install.cmd` installed 1,084 files; the save
+  loaded, all 589 labels loaded (0 failed), all 1,070 textures were indexed, the four
+  landmarks registered, and F9 placed two models. Uninstall removed everything.
 - `Install.cmd` / `Install.ps1` — copies scripts, textures and stream addons into a
   VISE folder (default `E:\suspect\native`), validates `vise_core.dll`, refuses to
   run while the game is open and writes `real_croatia_install.json`. Conflicting

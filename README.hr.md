@@ -225,7 +225,7 @@ Pokreni `Install.cmd` ponovno i odaberi **U** (ili `Install.ps1 -Uninstall -Targ
 - **VISE 1.2.6** (u praksi radi od 1.2.2; RCO je građen i testiran na 1.2.6).
 - **Suspect Native 3.0+** — testirano na **Suspect Native 3.3.0 + VISE 1.2.6**.
 - RCO koristi samo VISE API-je pa bi trebao raditi na svakom launcheru na kojem radi VISE 1.2.6 (VODKA, Tequila, larp, LMB…), ali testirana je samo kombinacija Suspect Native 3.3.0 + VISE 1.2.6.
-- `vise.ini`: `text_label_max_overrides = 4096` i `text_label_store_kib = 2048` (već je tako u `native\vise.ini` u Suspect Nativeu). Bez dovoljno mjesta za labele dio imena ostaje stock.
+- `vise.ini`: rade tvorničke postavke VISE-a 1.2.6 (`text_label_max_overrides = 1024`, `text_label_store_kib = 256`). Čista instalacija s tim postavkama učitala je svih 589 labela, 0 neuspjelih. Veće vrijednosti (`4096`, `2048`) ne smetaju.
 - ~520 MB slobodnog prostora na disku i Windows PowerShell 5.1 (dio Windowsa).
 
 ## Ograničenja

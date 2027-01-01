@@ -11,6 +11,8 @@ Zagreb = Ambrosia, Velika Gorica = Belville, Rijeka = Port Gellhorn, Osijek = Mi
 - **4 3D landmarks (experimental, optional)**: Arena Pula, Zagreb Cathedral,
   Diocletian's Palace, St. Mark's Church. All four tested loading, registering and
   spawning in game; press F9 to place the next one.
+- **Clean install tested**: works on Suspect Native 3.3.0 + stock VISE 1.2.6 with no RFO
+  and no other mods (589 labels, 1,070 textures, 4 landmarks; F9 spawn verified).
 - **Installer / uninstaller**: Install.cmd → E:\suspect\native; manifest-based
   uninstall; conflicting RFO files are moved aside on install and restored on uninstall;
   no .rpf/.ttpf, save or other mod is touched.

@@ -9,6 +9,7 @@ Metadata, commands and checklist for publishing RCO. Update this file whenever t
 - **README / site:** `README.md`, `README.hr.md` and `docs/index.html` use RCO's own identity (Croatian-first site, "Leonida govori hrvatski", navy/red/white, checker crest). The site is static and works from `file://`.
 - **GitHub Pages:** not enabled. Pages on a private repository needs a paid plan; the site works locally from `docs/index.html`. Enable Pages only if the repo becomes public (`/docs` on `main`).
 - **Repo description / topics:** set with `gh repo edit` (see §1). Homepage is left empty until Pages is live.
+- **Clean-install test (2027-01-01):** fresh Suspect Native 3.3.0 + stock VISE 1.2.6 (no RFO, no other mods, default `vise.ini`): `Install.cmd` from the release zip installed 1,084 files, the save loaded, 589 labels 0 failed, 1,070 textures indexed, 4 addons registered, F9 placed 2 landmarks. Uninstall removed everything. RCO has no RFO dependency.
 - **Zip vs. repo:** the release zip matches the current `main` (1,090 files, rebuilt by `release/_tools/build_zip.py` and re-uploaded with `--clobber`).
 
 ---

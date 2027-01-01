@@ -225,7 +225,7 @@ Run `Install.cmd` again and choose **U** (or `Install.ps1 -Uninstall -Target "<t
 - **VISE 1.2.6** (1.2.2 or newer should work in practice; RCO was built and tested with 1.2.6).
 - **Suspect Native 3.0+**: tested on **Suspect Native 3.3.0 + VISE 1.2.6**.
 - RCO uses only VISE APIs, so it should work on any launcher where VISE 1.2.6 works (VODKA, Tequila, larp, LMB…). Only Suspect Native 3.3.0 + VISE 1.2.6 is tested.
-- `vise.ini`: `text_label_max_overrides = 4096` and `text_label_store_kib = 2048` (already the case in Suspect Native's `native\vise.ini`). Without enough label slots some names fall back to stock.
+- `vise.ini`: stock VISE 1.2.6 defaults work (`text_label_max_overrides = 1024`, `text_label_store_kib = 256`). A clean install with those defaults loaded all 589 labels with 0 failures. Larger values (`4096`, `2048`) are harmless.
 - ~520 MB of free disk space and Windows PowerShell 5.1 (built into Windows).
 
 ## Known limits

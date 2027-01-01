@@ -108,7 +108,12 @@ function Copy-One([string]$src, [string]$rel) {
     if (-not (Test-Path -LiteralPath $d)) { [void](New-Item -ItemType Directory -Path $d -Force) }
     Copy-Item -LiteralPath $src -Destination $dst -Force
     $script:files.Add($rel)
-    $script:dirs.Add((Split-Path -Parent $rel))
+    # record the parent folder and every nested ancestor (not the top-level mods\ or scripts\ folder itself)
+    $rd = Split-Path -Parent $rel
+    while ($rd -and $rd -ne '.' -and $rd.Contains('\')) {
+        $script:dirs.Add($rd)
+        $rd = Split-Path -Parent $rd
+    }
 }
 
 if (-not (Test-Path -LiteralPath $texturesSrc) -and -not (Test-Path -LiteralPath $scriptsSrc)) {
