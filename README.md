@@ -25,7 +25,7 @@
 
 1. **Close the game.**
 2. Download [`Real-Croatia-Overhaul-v0.1.zip`](https://github.com/nekiklokan/Real-Croatia-Overhaul/releases/latest) and extract it anywhere.
-3. Double-click **`Install.cmd`** (default VISE folder: `E:\suspect\native`. Pass another folder as the first argument.)
+3. Double-click **`Install.cmd`** (default VISE folder: `E:\suspect\native`. Pass another folder as the first argument.) Don't want to run a script? [Manual install](#manual-install) is four copy steps.
 4. Choose **Install [I]** (Enter = Install). If Real Florida Overhaul (RFO) is installed, the installer disables its conflicting files and restores them on uninstall.
 5. Start the game. Press **F9** in game to place the next optional 3D landmark.
 
@@ -215,6 +215,22 @@ It never edits `.rpf`/`.ttpf` archives, saves or other mods.
 
 If names do not change immediately, wait a few seconds after the world loads (VISE loads scripts after the world is ready) and check `vise.log` for `[RealCroatia]` lines.
 
+### Manual install
+
+No installer, no PowerShell, no manifest. The zip root has `scripts\` and `mods\`:
+
+1. Close the game.
+2. Copy the four scripts into your VISE folder (`<target>`, e.g. `E:\suspect\native`):
+   - `scripts\real_croatia.luau` and `scripts\real_croatia_landmarks.luau` → `<target>\scripts\`
+   - `scripts\lib\real_croatia_places.luau` and `scripts\lib\user_real_croatia.luau` → `<target>\scripts\lib\`
+3. Copy `mods\textures\real-croatia\` → `<target>\mods\textures\real-croatia\` (12 folders, 1,070 `.dgtex`).
+4. Copy `mods\stream\real-croatia\` → `<target>\mods\stream\real-croatia\` (the four landmark addons, `.zdr` + `.ztyp`).
+5. Start the game. VISE reads those folders directly; no manifest or registry entry is needed.
+
+If Real Florida Overhaul is installed, first remove or move aside the RFO `.dgtex` files that share a key with RCO and `<target>\scripts\real_south_florida.luau` (see "RFO and other overhauls" above). The automatic installer does that for you.
+
+**Manual uninstall:** delete `scripts\real_croatia.luau`, `scripts\real_croatia_landmarks.luau`, `scripts\lib\real_croatia_places.luau`, `scripts\lib\user_real_croatia.luau`, `mods\textures\real-croatia\` and `mods\stream\real-croatia\`. RFO files you moved aside go back where they were.
+
 ### Uninstall
 
 Run `Install.cmd` again and choose **U** (or `Install.ps1 -Uninstall -Target "<target>"`). The uninstaller reads `real_croatia_install.json`, deletes only the files and empty folders RCO created and restores any RFO files the installer had disabled. Stock GTA VI returns immediately.
@@ -282,6 +298,6 @@ Takedowns and credit corrections: open an issue on [GitHub](https://github.com/n
 - `docs/index.html` is a single static page: inline CSS, no JavaScript, no external fonts or CDNs. It works from `file://` or GitHub Pages (`/docs` on `main`, `.nojekyll` included). [docs/README-dev.md](docs/README-dev.md) lists where each preview in `docs/assets/` comes from.
 - `Install.ps1` accepts `-Target <folder>`, `-Uninstall` and `-NoPause`.
 - Per-category switches live in `scripts\lib\user_real_croatia.luau` (kept across upgrades). Landmark event: `vise.events.emit("real_croatia_landmarks:spawn", { model = "arena_pula" })`; models: `arena_pula`, `zagreb_katedrala`, `dioklecijanova_palaca`, `sv_marko`.
-- Generators and reference material (`build/`, `tools/`, `assets_raw/`, `assets_sources/`) are not published with the pack. See [AUDIT.md](AUDIT.md).
+- **Source code (MIT):** everything RCO runs or was built with is in this repository: the four Luau scripts, `Install.cmd` / `Install.ps1`, the site in `docs/`, and the Python generators in `tools/` (`build/`, `hr/`, `3d/landmarks/`). Not in the repository: third-party assets (game files, brand logos, photos, fonts) and generated previews. The textures and models themselves are in `mods/`. See [tools/README.md](tools/README.md) and [AUDIT.md](AUDIT.md).
 
 *Real Croatia Overhaul v0.1, January 2027.*

@@ -66,6 +66,7 @@ Done:
 - [x] Clean repo folder (`repo_stage`): docs, installer, READMEs, credits, license, audit. No `assets_raw/`, `assets_sources/`, `build/`, `tools/`, `logs/`, `test_state/`, `release/_tools/` or zip in git.
 - [x] Repo created and pushed (`main`).
 - [x] Release `v0.1` published with the zip and `.sha256`.
+- [x] Build source published under `tools\` (86 Python generators, code only; inputs and previews stay private).
 
 Still to do (when going public):
 
@@ -75,7 +76,7 @@ Still to do (when going public):
 - [ ] Make the repository public (only after the user confirms).
 - [ ] Verify: README images load on GitHub (`docs/assets/...`), the Pages site loads `docs/index.html`, the release asset downloads and unzips with `Install.cmd` at its root.
 
-Never commit (see `AUDIT.md` §5): `assets_sources/`, `assets_raw/`, `build/`, `tools/`, `logs/`, `test_state/`, `release/_tools/`, the zip, `E:\suspect`.
+Never commit (see `AUDIT.md` §5): `assets_sources/`, `assets_raw/`, `assets_src/fonts/`, `build/` previews and intermediates, `tools/3d/openrage/`, `tools/vise_stream/`, `tools/rfo_ref/`, `logs/`, `test_state/`, `release/_tools/`, the zip, `E:\suspect`. (The Python generators in `repo_stage/tools/` are published on purpose.)
 
 ---
 

@@ -193,7 +193,7 @@ Svi pregledi generirani su iz RCO tekstura i modela — nema snimki iz igre. Kli
 
 1. **Zatvori igru.** Instalater staje ako je pokrenut bilo koji podržani proces igre.
 2. **Raspakiraj** release zip (`Real-Croatia-Overhaul-v0.1.zip`) bilo gdje.
-3. **Pokreni `Install.cmd`** — dvoklikom ili iz terminala:
+3. **Pokreni `Install.cmd`** — dvoklikom ili iz terminala (ako ne želiš pokretati skriptu, vidi [Ručna instalacija](#ručna-instalacija)):
    - zadana mapa `E:\suspect\native`: `Install.cmd`
    - druga VISE mapa: `Install.cmd "D:\putanja\do\native"` ili `powershell -ExecutionPolicy Bypass -File Install.ps1 -Target "D:\putanja\do\native"`
 
@@ -214,6 +214,22 @@ Ne dira `.rpf`/`.ttpf` arhive, saveove ni druge modove.
 **RFO i ostali overhaulovi.** RCO koristi iste hash-eve labela i ključeve tekstura kao [Real Florida Overhaul](https://github.com/ZBGC/Real-Florida-Overhaul). Ne drži oba moda uključena: imena i teksture dobiva onaj koji se zadnji učita, pa nastane mješavina američkog i hrvatskog svijeta. RCO instalater sam isključuje RFO datoteke koje se sukobljavaju i vraća ih kad deinstaliraš RCO. Ostali modovi koji mijenjaju iste labele ili teksture sukobljavaju se na isti način; modovi u zasebnim mapama s vlastitim ključevima (npr. Vice Living) nemaju problema.
 
 Ako se imena ne promijene odmah, pričekaj nekoliko sekundi nakon učitavanja svijeta (VISE učitava skripte kad svijet bude spreman) i provjeri `vise.log` (`[RealCroatia]`).
+
+### Ručna instalacija
+
+Bez instalatera, bez PowerShell-a, bez manifesta. U zipu su `scripts\` i `mods\`:
+
+1. Zatvori igru.
+2. Kopiraj četiri skripte u svoju VISE mapu (`<target>`, npr. `E:\suspect\native`):
+   - `scripts\real_croatia.luau` i `scripts\real_croatia_landmarks.luau` → `<target>\scripts\`
+   - `scripts\lib\real_croatia_places.luau` i `scripts\lib\user_real_croatia.luau` → `<target>\scripts\lib\`
+3. Kopiraj `mods\textures\real-croatia\` → `<target>\mods\textures\real-croatia\` (12 mapa, 1.070 `.dgtex`).
+4. Kopiraj `mods\stream\real-croatia\` → `<target>\mods\stream\real-croatia\` (četiri addona za znamenitosti, `.zdr` + `.ztyp`).
+5. Pokreni igru. VISE čita te mape direktno; manifest ni registry zapis nisu potrebni.
+
+Ako je instaliran Real Florida Overhaul, prvo ukloni ili premjesti RFO `.dgtex` datoteke koje dijele key s RCO-om i `<target>\scripts\real_south_florida.luau` (vidi „RFO i ostali overhaulovi“ gore). Automatski instalater to radi umjesto tebe.
+
+**Ručna deinstalacija:** obriši `scripts\real_croatia.luau`, `scripts\real_croatia_landmarks.luau`, `scripts\lib\real_croatia_places.luau`, `scripts\lib\user_real_croatia.luau`, `mods\textures\real-croatia\` i `mods\stream\real-croatia\`. RFO datoteke koje si premjestio vrati na staro mjesto.
 
 ### Deinstalacija
 
@@ -282,6 +298,6 @@ Zahtjevi za uklanjanje i ispravke zahvala: otvori issue na [GitHubu](https://git
 - `docs/index.html` je jedna statična stranica: inline CSS, bez JavaScripta, bez vanjskih fontova i CDN-ova; radi iz `file://` i na GitHub Pagesu (`/docs` na `main`, uključen `.nojekyll`). [docs/README-dev.md](docs/README-dev.md) navodi odakle dolazi svaki pregled u `docs/assets/`.
 - `Install.ps1` prima `-Target <mapa>`, `-Uninstall` i `-NoPause`.
 - Kategorije se uključuju i isključuju u `scripts\lib\user_real_croatia.luau` (ostaje preko nadogradnji). Event za znamenitosti: `vise.events.emit("real_croatia_landmarks:spawn", { model = "arena_pula" })`; modeli: `arena_pula`, `zagreb_katedrala`, `dioklecijanova_palaca`, `sv_marko`.
-- Generatori i referentna građa (`build/`, `tools/`, `assets_raw/`, `assets_sources/`) nisu dio javnog paketa; vidi [AUDIT.md](AUDIT.md).
+- **Izvorni kod (MIT):** sve s čime RCO radi ili je građen je u ovom repozitoriju: četiri Luau skripte, `Install.cmd` / `Install.ps1`, stranica u `docs/` i Python generatori u `tools/` (`build/`, `hr/`, `3d/landmarks/`). U repozitoriju nisu: tuđe datoteke (igra, logotipi brendova, fotografije, fontovi) ni generirani pregledi. Same teksture i modeli su u `mods/`. Vidi [tools/README.md](tools/README.md) i [AUDIT.md](AUDIT.md).
 
 *Real Croatia Overhaul v0.1 — siječanj 2027.*

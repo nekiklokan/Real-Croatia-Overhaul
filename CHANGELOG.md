@@ -66,7 +66,10 @@ Suspect Native 3.3.0).
   `..\rco_disabled_rfo\` on install and put back on `-Uninstall`; uninstall removes
   exactly the installed files and empty folders.
 - `README.md` (English), `README.hr.md` (Croatian), `CREDITS.md`, `LICENSE`,
-  `DISCLAIMER.md`, `CHANGELOG.md`, `AUDIT.md`.
+  `DISCLAIMER.md`, `CHANGELOG.md`, `AUDIT.md`. Both READMEs and the site document
+  the automatic installer and a manual copy install/uninstall.
+- Build source code published in the repository under `tools/` (`build/`, `hr/`,
+  `3d/landmarks/`, MIT) next to the Luau scripts and installer.
 - GitHub Pages site in `docs/` (static, self-contained, no JS, no external fonts).
 
 ### Fixed

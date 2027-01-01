@@ -13,6 +13,10 @@ Zagreb = Ambrosia, Velika Gorica = Belville, Rijeka = Port Gellhorn, Osijek = Mi
   spawning in game; press F9 to place the next one.
 - **Clean install tested**: works on Suspect Native 3.3.0 + stock VISE 1.2.6 with no RFO
   and no other mods (589 labels, 1,070 textures, 4 landmarks; F9 spawn verified).
+- **Install options**: automatic `Install.cmd` (manifest, RFO conflict handling, uninstall)
+  or manual copy of the 4 scripts + 2 folders; both are documented in the READMEs.
+- **Open source code (MIT)**: scripts, installer, site and 86 Python build generators
+  are in the repository under `tools/`; third-party assets stay private.
 - **Installer / uninstaller**: Install.cmd → E:\suspect\native; manifest-based
   uninstall; conflicting RFO files are moved aside on install and restored on uninstall;
   no .rpf/.ttpf, save or other mod is touched.

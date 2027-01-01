@@ -21,6 +21,7 @@
 - No `.rpf`, `.ttpf`, `.ytd`, `.ydd`, `.dds`, `.exe`, `.dll`, `.bat` or archive files. No original game files.
 - A scan of `mod\` file names for `euro_2020|fivem|gta5|gta_v|.ytd|.ydd|.dds|.rpf` returned **0 hits**.
 - Release zip (`Real-Croatia-Overhaul-v0.1.zip`): 8 root docs + `mods\` (1,078 files) + `scripts\` (4 files) = **1,090 files**. It is built by `_tools\build_zip.py` and contains no previews, PNGs, dev reports, generators or reference material. See `GITHUB_REPO.md`.
+- Repository source code (outside the zip): the four Luau scripts, `Install.cmd`/`Install.ps1`, the site in `docs\`, and **86 Python build generators** in `tools\` (`build\`, `hr\`, `3d\landmarks\`), MIT licensed. Input assets (game dump, logos, photos, fonts, RFO decoded sources) and build previews are not in the repo.
 
 ---
 
@@ -86,10 +87,10 @@
 | `assets_src\mapa_hrvatska_prijedlog_old_counties.png` | Older concept map with the previous county names. Private reference only. |
 | `build\preview_clothes\_euro2020_kit_small.png`, `_Croatia_home.png`, `_sheet_*.png`, `_grid_057.png`, `_preview.png`, `_assets_*.png` | Reference or preview images of RFO originals or the EURO 2020 kit. Not cleared for redistribution. |
 | `build\preview_billboards\rfo_*`, `build\preview_gas\rfo_*`, `grid\rfo_*`, `sheet_small_gas.png`, `sheet_more_gas.png`, `build\preview_banks\rfo_*`, `build\preview_maps_phone\real-*`, `build\preview_roads\` RFO sources, `build\preview_storefronts\rfo_sheet_*`, `decoded_sheet_*` | Decoded RFO textures (MIT, but US-brand artwork and game-derived, not needed publicly). **Exception:** the four comparison sheets `build\preview_roads\final\audit_roads_1..4.png` are published as `docs\assets\roads_audit_1..4.png`. They show RFO originals (© ZBGC, MIT) beside RCO's replacements and are covered by the RFO notice in `LICENSE` and `CREDITS.md`. |
-| `build\` generators and intermediates (`pngs_*`, `src_png`, `brand_pngs`, JSON inventories, `3d_test\`, `3d_landmarks\out`, `objs`, `atlases`) | Dev artifacts. They may contain RFO-decoded material and local paths. Publish generators only after a separate review. |
+| `build\` intermediates (`pngs_*`, `src_png`, `brand_pngs`, JSON inventories, `3d_test\`, `3d_landmarks\out`, `objs`, `atlases`) and `assets_src\mapa_hrvatska_prijedlog_old_counties.png` | Dev artifacts. They may contain RFO-decoded material, fonts and local paths. **The Python generator source is published in the repo under `tools\` (code only);** previews and intermediates stay private. |
 | `tools\3d\openrage\**` | OpenRAGE GPL-3.0 binaries. Third-party tool, do not redistribute in this repo. |
 | `tools\vise_stream\**`, `tools\rfo_ref\**`, `tools\stream-prop\**` | Third-party tool copies and RFO reference files (MIT, but keep as local copies and link upstream instead). |
-| `tools\hr\**`, `tools\3d\landmarks\**`, `tools\3d\*.py` | Build tooling. Optional to publish later, not in the release. |
+| `tools\build\**`, `tools\hr\**`, `tools\3d\landmarks\**` (Python source) | **Published in the repo under `tools\`** (MIT, code only; local paths replaced with `C:\GTAVI_DUMP`). Not included in the release zip. Private stay: `tools\3d\openrage\**`, `tools\vise_stream\**`, `tools\rfo_ref\**`, `tools\stream-prop\**` and `tools\3d\*.py` outside `landmarks\`. |
 | `logs\screen_*.png`, `logs\**` | Game and menu screenshots and logs. They contain local paths and user data. |
 | `test_state\**` | Backups of `E:\suspect` state, saves and disabled RFO files. |
 | `release\_tools\**`, `release\.unslop\**`, `release\_frag*` | Internal helper scripts and lint backups. Not part of the mod. Keep out of the public repo. |

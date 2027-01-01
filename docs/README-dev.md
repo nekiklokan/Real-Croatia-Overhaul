@@ -47,7 +47,7 @@ All previews are generated from RCO's own outputs (no game screenshots). To refr
 - `build/preview_clothes/_euro2020_kit_small.png`, `_Croatia_home.png`, `_sheet_*.png`, `_assets_*.png` — reference/RFO previews (private GTA V reference kit; not cleared).
 - `build/preview_gas/sheet_small_gas.png`, `sheet_more_gas.png`, `grid/rfo_*`, `rfo_*` previews of RFO originals, `preview_maps_phone/real-*` — RFO source decodes.
 - `logs/screen_*.png` — game/menu screenshots.
-- Anything from `assets_sources/`, `assets_raw/`, `tools/` or `test_state/`.
+- Anything from `assets_sources/`, `assets_raw/`, `assets_src/fonts/`, `tools/3d/openrage/`, `tools/vise_stream/`, `tools/rfo_ref/`, `build/` previews or `test_state/`. (The Python generator source under `tools/build`, `tools/hr` and `tools/3d/landmarks` is published in the repo on purpose.)
 
 See `../AUDIT.md` §5 for the full exclusion list.
 

@@ -786,6 +786,20 @@ return UserCfg</code></pre>
               <p>Ne želiš eksperimentalne znamenitosti? Obriši <code>mods\stream\real-croatia</code> i <code>mods\textures\real-croatia\landmarks</code> nakon instalacije (ili jednostavno ne pritišći <kbd>F9</kbd>). Isto tako možeš obrisati bilo koju mapu kategorije tekstura koja ti ne treba.</p>
             </div>
           </details>
+
+          <details class="tweaks">
+            <summary><span class="st">Ručna instalacija (bez instalatera)</span><small>kopiraj datoteke sam</small></summary>
+            <div class="tweakbody">
+              <p>Ako ne želiš pokrenuti <code>Install.cmd</code>, kopiraj datoteke iz zipa ručno u svoju VISE mapu (npr. <code>E:\suspect\native</code>):</p>
+              <ol>
+                <li><code>scripts\real_croatia.luau</code> i <code>scripts\real_croatia_landmarks.luau</code> → <code>&lt;target&gt;\scripts\</code></li>
+                <li><code>scripts\lib\real_croatia_places.luau</code> i <code>scripts\lib\user_real_croatia.luau</code> → <code>&lt;target&gt;\scripts\lib\</code></li>
+                <li><code>mods\textures\real-croatia\</code> → <code>&lt;target&gt;\mods\textures\real-croatia\</code> (12 mapa, 1.070 <code>.dgtex</code>)</li>
+                <li><code>mods\stream\real-croatia\</code> → <code>&lt;target&gt;\mods\stream\real-croatia\</code> (4 addona, <code>.zdr</code> + <code>.ztyp</code>)</li>
+              </ol>
+              <p>Manifest nije potreban; VISE čita mape direktno. Ako je instaliran RFO, prije kopiranja ukloni ili premjesti RFO <code>.dgtex</code> datoteke s istim keyevima i <code>&lt;target&gt;\scripts\real_south_florida.luau</code> (instalater to radi automatski). Ručna deinstalacija: obriši te četiri skripte i mape <code>mods\textures\real-croatia</code> te <code>mods\stream\real-croatia</code>.</p>
+            </div>
+          </details>
         </div>
 
         <div class="instside">
