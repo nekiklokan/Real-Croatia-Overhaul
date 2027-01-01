@@ -20,7 +20,7 @@
 
 - No `.rpf`, `.ttpf`, `.ytd`, `.ydd`, `.dds`, `.exe`, `.dll`, `.bat` or archive files. No original game files.
 - A scan of `mod\` file names for `euro_2020|fivem|gta5|gta_v|.ytd|.ydd|.dds|.rpf` returned **0 hits**.
-- Release zip (`Real-Croatia-Overhaul-v0.1.zip`): 8 root docs + `mods\` (1,078 files) + `scripts\` (4 files) = **1,090 files**. It is built by `_tools\build_zip.py` and contains no previews, PNGs, dev reports, generators or reference material. See `GITHUB_REPO.md`.
+- Release zip (`Real-Croatia-Overhaul-v0.1.zip`): 8 root docs + `mods\` (1,078 files) + `scripts\` (4 files) = **1,090 files**. It is built by `_tools\build_zip.py` and contains no previews, PNGs, dev reports, generators or reference material.
 - Repository source code (outside the zip): the four Luau scripts, `Install.cmd`/`Install.ps1`, the site in `docs\`, and **86 Python build generators** in `tools\` (`build\`, `hr\`, `3d\landmarks\`), MIT licensed. Input assets (game dump, logos, photos, fonts, RFO decoded sources) and build previews are not in the repo.
 
 ---
@@ -96,7 +96,7 @@
 | `release\_tools\**`, `release\.unslop\**`, `release\_frag*` | Internal helper scripts and lint backups. Not part of the mod. Keep out of the public repo. |
 | `E:\suspect\**` | The user's game folder. Never copy or publish. |
 
-Everything else in `release\` (`README.md`, `README.hr.md`, `CREDITS.md`, `LICENSE`, `DISCLAIMER.md`, `CHANGELOG.md`, `AUDIT.md`, `GITHUB_REPO.md`, `Install.cmd`, `Install.ps1`, `docs\`, the zip) is publish-ready. `AUDIT.md` can be published too, because it documents compliance.
+Everything else in `release\` (`README.md`, `README.hr.md`, `CREDITS.md`, `LICENSE`, `DISCLAIMER.md`, `CHANGELOG.md`, `AUDIT.md`, `Install.cmd`, `Install.ps1`, `docs\`, the zip) is published. `AUDIT.md` documents compliance. Internal-only (kept out of the public repo): `GITHUB_REPO.md`, `_tools\`, `.unslop\`.
 
 ---
 
@@ -104,4 +104,4 @@ Everything else in `release\` (`README.md`, `README.hr.md`, `CREDITS.md`, `LICEN
 
 `gh` **is installed and authenticated**: `gh version 2.106.1 (2026-12-04)`, logged in to **github.com** as **`nekiklokan`** (keyring, scopes `gist`, `read:org`, `repo`, `workflow`).
 
-Repository: <https://github.com/nekiklokan/Real-Croatia-Overhaul> (private, branch `main`). Release `v0.1` carries `Real-Croatia-Overhaul-v0.1.zip` and its `.sha256`. GitHub Pages is not enabled because Pages on a private repository requires a paid plan. The site works locally from `docs\index.html`. See `GITHUB_REPO.md` for the repository description, topics and publish checklist.
+Repository: <https://github.com/nekiklokan/Real-Croatia-Overhaul> (**public**, branch `main`). Release `v0.1` carries `Real-Croatia-Overhaul-v0.1.zip` and its `.sha256`. GitHub Pages is live at <https://nekiklokan.github.io/Real-Croatia-Overhaul/> from `docs/` on `main` (`.nojekyll` included). Repository topics cover GTA VI, VISE, modding, Croatia and texture overhaul.
