@@ -9,15 +9,22 @@ Zagreb = Ambrosia, Velika Gorica = Belville, Rijeka = Port Gellhorn, Osijek = Mi
   clothes 221, landmarks 4, map 106, phone 64, phone2 21, plates 93, police 26,
   police-cars 197, roads 16, storefronts 108.
 - **4 3D landmarks (experimental, optional)**: Arena Pula, Zagreb Cathedral,
-  Diocletian's Palace, St. Mark's Church. Press F9 in game to place the next one.
+  Diocletian's Palace, St. Mark's Church. All four tested loading, registering and
+  spawning in game; press F9 to place the next one.
 - **Installer / uninstaller**: Install.cmd → E:\suspect\native; manifest-based
-  uninstall; no .rpf/.ttpf, save or other mod is touched.
+  uninstall; conflicting RFO files are moved aside on install and restored on uninstall;
+  no .rpf/.ttpf, save or other mod is touched.
+- **Real Croatian counties** in all 16 county name slots and on the county map textures,
+  placed by geography (13 counties + Grad Zagreb).
+- **Brand logos and typography**: real logos where available and brand-matched fonts
+  for brands, storefronts and billboards.
 
 ## Requirements
 - GTA VI 1.0.2.1 (offline story mode), VISE 1.2.6, Suspect Native 3.0+.
   Tested on Suspect Native 3.3.0 + VISE 1.2.6.
-- Do NOT run Real Florida Overhaul (RFO) at the same time — same label hashes and
-  texture keys. Disable/remove RFO first (see README).
+- Real Florida Overhaul (RFO) uses the same label hashes and texture keys. The
+  installer automatically moves conflicting RFO files aside (and restores them on
+  uninstall); do not keep both overhauls enabled at the same time.
 
 ## Install
 1. Close the game.
@@ -25,9 +32,9 @@ Zagreb = Ambrosia, Velika Gorica = Belville, Rijeka = Port Gellhorn, Osijek = Mi
 3. Start the game. Uninstall: Install.cmd → Uninstall [U].
 
 ## Known limitations
-- 3D landmarks are experimental and optional: not confirmed in-game, no real
-  collision, no heading on spawn, stock specular/bump slots, patched archetype
-  bounds. The addons were still being polished when v0.1 was packaged.
+- 3D landmarks are experimental and optional: tested in game (load, registration,
+  F9 spawn, visibility), but no real collision, no heading on spawn, models spawn at
+  player height, stock specular/bump slots and patched archetype bounds.
 - Not every texture was checked in-game (structural + visual verification).
 - RCO covers 1,070 slots; the rest of RFO's ~2,880 slots stay stock (or RFO, if left on).
 - No radio, vehicle, weapon or map-geometry changes.

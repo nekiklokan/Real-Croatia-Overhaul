@@ -7,9 +7,9 @@ Metadata, commands and checklist for publishing RCO. Update this file whenever t
 - **Repository:** <https://github.com/nekiklokan/Real-Croatia-Overhaul> — exists, **private**, default branch `main`, `gh` authenticated as `nekiklokan`.
 - **Release:** tag `v0.1` — "Real Croatia Overhaul v0.1", assets `Real-Croatia-Overhaul-v0.1.zip` and `Real-Croatia-Overhaul-v0.1.zip.sha256`.
 - **README / site:** `README.md`, `README.hr.md` and `docs/index.html` use RCO's own identity (Croatian-first site, "Leonida govori hrvatski", navy/red/white, checker crest). The site is static and works from `file://`.
-- **GitHub Pages:** **not enabled yet** (`/pages` returns 404). Enable it after the next push (see §3).
-- **Repo description / topics / homepage:** not set to the final values yet — run the `gh repo edit` command in §1.
-- **Zip vs. repo:** the release zip is a snapshot from before the last doc/script polish; refresh it with `release/_tools/build_zip.py` and re-upload if the files inside the zip should match `main`.
+- **GitHub Pages:** not enabled. Pages on a private repository needs a paid plan; the site works locally from `docs/index.html`. Enable Pages only if the repo becomes public (`/docs` on `main`).
+- **Repo description / topics:** set with `gh repo edit` (see §1). Homepage is left empty until Pages is live.
+- **Zip vs. repo:** the release zip matches the current `main` (1,090 files, rebuilt by `release/_tools/build_zip.py` and re-uploaded with `--clobber`).
 
 ---
 
@@ -23,7 +23,7 @@ Metadata, commands and checklist for publishing RCO. Update this file whenever t
 
   > Leonida govori hrvatski: 392 Croatian place names, 1,070 textures and 3D landmarks for GTA VI on VISE. Fan-made, offline, non-commercial.
 
-- **Website (homepage):** `https://nekiklokan.github.io/Real-Croatia-Overhaul/` (once Pages is enabled)
+- **Website (homepage):** `https://nekiklokan.github.io/Real-Croatia-Overhaul/` (only after Pages is enabled on a public repo)
 - **Topics** (GitHub allows up to 20; 14 recommended):
 
   ```text
@@ -38,7 +38,6 @@ Command:
 ```powershell
 gh repo edit nekiklokan/Real-Croatia-Overhaul `
   --description "Real Croatia Overhaul (RCO) - Croatian place names, brands, billboards, storefronts, signs, plates, police, phone apps, clothes and 3D landmarks for GTA VI (1.0.2.1) on VISE. 392 names, 1,070 textures, installer with automatic RFO conflict handling. Fan-made, offline, non-commercial." `
-  --homepage "https://nekiklokan.github.io/Real-Croatia-Overhaul/" `
   --add-topic gta6 --add-topic gtavi --add-topic grand-theft-auto-vi --add-topic vise `
   --add-topic suspect-native --add-topic croatia --add-topic hrvatska --add-topic mod `
   --add-topic overhaul --add-topic gta-mod --add-topic lua --add-topic luau `
@@ -55,7 +54,7 @@ The ready-to-paste body lives in [`RELEASE_NOTES.md`](RELEASE_NOTES.md) (tag `v0
 gh release edit v0.1 --title "Real Croatia Overhaul v0.1" --notes-file RELEASE_NOTES.md
 ```
 
-Notes for the next release-note pass: mention that the county labels now use real Croatian counties (13 counties + Grad Zagreb in 16 county slots) and that the installer handles RFO conflicts automatically.
+The v0.1 notes already cover the real Croatian counties (13 counties + Grad Zagreb in 16 slots), the installer's RFO conflict handling, the brand logos and fonts, and the in-game tests of the 3D landmarks.
 
 ---
 
@@ -69,9 +68,9 @@ Done:
 
 Still to do (when going public):
 
-- [ ] Run the `gh repo edit` command from §1 (description, homepage, topics).
-- [ ] **Enable GitHub Pages:** Settings → Pages → Source: *Deploy from a branch* → branch `main`, folder `/docs`. `docs/.nojekyll` is included.
-- [ ] Optional: refresh `Real-Croatia-Overhaul-v0.1.zip` with `release/_tools/build_zip.py` so the READMEs/installer inside the zip match `main`, then `gh release upload v0.1 release\Real-Croatia-Overhaul-v0.1.zip release\Real-Croatia-Overhaul-v0.1.zip.sha256 --clobber`.
+- [x] Set the repo description and topics with `gh repo edit` (homepage stays empty until Pages is live).
+- [ ] **GitHub Pages** (public repo only, or with a paid plan): Settings → Pages → Source: *Deploy from a branch* → branch `main`, folder `/docs`. `docs/.nojekyll` is included.
+- [x] Refresh `Real-Croatia-Overhaul-v0.1.zip` with `release/_tools/build_zip.py` so the READMEs, installer and mod inside the zip match `main`, then `gh release upload v0.1 ... --clobber`.
 - [ ] Make the repository public (only after the user confirms).
 - [ ] Verify: README images load on GitHub (`docs/assets/...`), the Pages site loads `docs/index.html`, the release asset downloads and unzips with `Install.cmd` at its root.
 

@@ -49,31 +49,39 @@ Suspect Native 3.3.0).
 - `scripts/real_croatia_landmarks.luau` — **F9** cycles and spawns the next landmark
   ~15 m in front of the player; VISE events `real_croatia_landmarks:spawn`
   (`{ model = "sv_marko" }` / `{ next = true }`) and `real_croatia_landmarks:next`.
-- **Not confirmed in-game** in this release; see "Known issues".
+- Verified in game on Suspect Native 3.3.0 + VISE 1.2.6: all four load and register
+  (`stream:registered_addon`), F9 places each model, and a probe confirmed the entity
+  exists and is visible; see "Known issues" for the remaining limits.
 
 ### Added — installer & docs
 
 - `Install.cmd` / `Install.ps1` — copies scripts, textures and stream addons into a
   VISE folder (default `E:\suspect\native`), validates `vise_core.dll`, refuses to
-  run while the game is open, writes `real_croatia_install.json`; `-Uninstall`
-  removes exactly the installed files and empty folders.
+  run while the game is open and writes `real_croatia_install.json`. Conflicting
+  RFO files (same texture key, plus `scripts\real_south_florida.luau`) are moved to
+  `..\rco_disabled_rfo\` on install and put back on `-Uninstall`; uninstall removes
+  exactly the installed files and empty folders.
 - `README.md` (English), `README.hr.md` (Croatian), `CREDITS.md`, `LICENSE`,
   `DISCLAIMER.md`, `CHANGELOG.md`, `AUDIT.md`.
 - GitHub Pages site in `docs/` (static, self-contained, no JS, no external fonts).
 
 ### Fixed
 
-- County names: the 16 county label slots in `real_croatia_places.luau` and the 5 map
-  district textures (`hr_broward_county`, `hr_collier_county`, `hr_marion_county`,
-  `hr_monroe_county`, `hr_miami_dade_county`) now use real Croatian counties (Zadarska,
-  Primorsko-goranska, Varaždinska, Dubrovačko-neretvanska, Splitsko-dalmatinska and 9 more)
-  instead of the invented macro-counties; all label hashes unchanged.
+- County names: the 16 county label slots in `real_croatia_places.luau` and the 10 county
+  map textures (`hr_*_county[_glow]`) now use real Croatian counties (13 counties + Grad
+  Zagreb) placed by map geography instead of the invented macro-counties; all label
+  hashes unchanged. The concept map `mapa_hrvatska_prijedlog.png` was updated to match.
+- Brand typography and logos: brands, storefronts and billboards were rebuilt with real
+  brand logos where available and brand-matched fonts (open-source Google Fonts + Windows
+  fonts) instead of one generic Arial style; billboard layouts vary between split, centered
+  and band templates.
 
 ### Known issues / limitations
 
-- 3D landmarks are experimental: never confirmed in-game, no real collision, no
-  heading on spawn, stock specular/bump slots, patched `.ztyp` bounds; addons were
-  still being polished when v0.1 was packaged.
+- 3D landmarks are experimental: verified loading, registering and spawning in game,
+  but there is no real collision, no heading on spawn, models spawn at player height
+  (they float if the player is on a roof), specular/bump slots are stock and the `.ztyp`
+  uses patched bounds.
 - Not every texture was checked in-game (structural + visual verification only).
 - RCO covers 1,070 slots; RFO has ~2,880 — the rest stays stock (or RFO, if RFO is
   left enabled). Do not run RFO and RCO together.

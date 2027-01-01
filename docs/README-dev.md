@@ -21,7 +21,7 @@ The page links to GitHub for the READMEs, `CREDITS.md`, `LICENSE`, `DISCLAIMER.m
 | Odricanje | `#odricanje` | Fan-project disclaimer |
 | Footer | — | Checker strip, links, © 2027 RCO contributors · MIT code / CC BY-SA artwork |
 
-The map image (`assets/map.png`) is the earlier concept map with five working macro-counties (Gorsko-podravska, Kvarnersko-savska, Zadarsko-turopoljska, Splitsko-dalmatinska, Kupsko-neretvanska). In the mod, the 16 county label slots carry real Croatian counties (13 counties + Grad Zagreb); the captions and the county chips under `#mapa` say so. If the map image is ever regenerated with real counties, update those captions.
+The map image (`assets/map.png`) is the concept map with real Croatian county plates (Varaždinska, Zadarska, Primorsko-goranska, Splitsko-dalmatinska, Dubrovačko-neretvanska). In the mod, the 16 county label slots carry 13 real counties + Grad Zagreb; the captions and the county chips under `#mapa` match that.
 
 ## Where the images in `assets/` come from
 

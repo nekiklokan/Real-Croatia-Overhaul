@@ -270,10 +270,12 @@ Thank you to the open-source tools that built RCO (none are bundled unless noted
 - **7-Zip** — archive extraction of reference downloads (private only);
 - **GitHub CLI (`gh`)** — repository preparation.
 
-**Fonts** used to draw text into textures: Arial / Arial Black / Arial Narrow,
-Bahnschrift, Georgia, Bookman Old Style, Impact and Segoe Script — Windows system
-fonts. No font files are redistributed; only rendered lettering appears in the
-textures.
+**Fonts** used to draw text into textures: Windows system fonts (Arial, Arial Black,
+Georgia, Segoe UI, Segoe Script, Impact, Bahnschrift and others) and open-source fonts
+from the Google Fonts repository, mostly under the SIL Open Font License 1.1 (Roboto
+Slab, Permanent Marker, Satisfy and Yellowtail under Apache 2.0). Brand-matched typography
+is covered in `assets_src/fonts/README.md`. Font files are not redistributed with the
+mod; only rendered lettering appears in the textures.
 
 ---
 

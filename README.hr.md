@@ -52,7 +52,7 @@ Sve u `mods\textures\real-croatia\` — 1.070 `.dgtex`, 506,8 MB.
 | `police-cars` | 197 | 67,5 MB | Vozila, oznake, svjetla i naljepnice MUP-a RH / Policije RH |
 | `billboards` | 112 | 98,7 MB | 52 glavna oglasa 2048×1024 (HNS, Croatia Airlines, HTZ, ZABA, PBZ, Erste, OTP, Addiko, Raiffeisen, HPB, INA, Konzum, Lidl, SPAR, Plodine, Studenac, dm, Petrol, Cockta, Karlovačko, Badel 1862, Jamnica, Podravka, Rimac Nevera, Toyota, Škoda, Hyundai, Porsche, HOO, Dinamo, Hajduk, MUP RH, HZJZ, HRT, Nova TV, RTL, Hrvatski Crveni križ, Končar…), 40 udaljenih LOD-ova i 20 plakata po mjeri |
 | `storefronts` | 108 | 54,3 MB | 83 prozirne izreze logotipa + 25 neprozirnih ploča, panoa i kolaža |
-| `brands` | 102 | 40,4 MB | Benzinske postaje (INA, Lukoil, Petrol, Tifon, Shell), banke i bankomati (ZABA, PBZ, Erste, OTP, Addiko, Raiffeisen, HPB, Ågram, Imex), trgovine, hrana i piće, pošta, telekom, energija, prijevoz |
+| `brands` | 102 | 40,4 MB | Benzinske postaje (INA, Lukoil, Petrol, Tifon, Shell), banke i bankomati (ZABA, PBZ, Erste, OTP, Addiko, Raiffeisen, HPB, Agram, Imex), trgovine, hrana i piće, pošta, telekom, energija, prijevoz |
 | `map` | 106 | 6,4 MB | 10 blipova i avatara (Split oružarna, značka Split PD, Klub Riva, Klub Bačvice, Poljud, KBC Split, Spaladium Arena…) + 96 logotipa kvartova (48 imena × base/glow) |
 | `plates` | 93 | 8,4 MB | HR tablice (ZG, ST, RI, OS, ZD, PU, DU, ČK… s EU trakom i grbom) i tematske tablice |
 | `phone` | 64 | 11,0 MB | Sučelje telefona, ikone aplikacija, ZABA/PBZ/OTP/HNB banke, HAK, HRT, DHMZ, profili, jadranske pozadine, pozadine za iPhone 18 |
@@ -71,11 +71,11 @@ Sve u `mods\textures\real-croatia\` — 1.070 `.dgtex`, 506,8 MB.
 | `dioklecijanova_palaca` | Dioklecijanova palača (Split) — zidine, četvera vrata, peristil | 6.564 | ~132 × 112 × 24 m |
 | `sv_marko` | Crkva sv. Marka (Zagreb) — krov s grbovima | 1.147 | ~36 × 43 × 41 m |
 
-Četiri addon modela s proceduralnom geometrijom, LOD-ovima 0–3 i teksturama iz fotografija. **Nisu potpuno testirani u igri:** kolizija je praktički nikakva, pri postavljanju nema smjera (orijentacija može biti ukrivo), a specular/bump slotovi su stock. **F9** redom postavlja modele ~15 m ispred igrača; skripte mogu poslati event `real_croatia_landmarks:spawn` s `{ model = "sv_marko" }`. Ako ih ne želiš, ne pritišći F9 ili nakon instalacije obriši `mods\stream\real-croatia` i `mods\textures\real-croatia\landmarks`.
+Četiri addon modela s proceduralnom geometrijom, LOD-ovima 0–3 i teksturama iz fotografija. **Testirani u igri:** sva četiri se učitavaju, registriraju i postavljaju na Suspect Native 3.3.0 + VISE 1.2.6. I dalje su eksperimentalni: kolizija je praktički nikakva, pri postavljanju nema smjera (orijentacija može biti ukrivo), a specular/bump slotovi su stock. **F9** redom postavlja modele ~15 m ispred igrača na visini igrača; skripte mogu poslati event `real_croatia_landmarks:spawn` s `{ model = "sv_marko" }`. Ako ih ne želiš, ne pritišći F9 ili nakon instalacije obriši `mods\stream\real-croatia` i `mods\textures\real-croatia\landmarks`.
 
 ## Karta
 
-<p align="center"><img src="docs/assets/map.png" width="330" alt="Koncept karta Leonide preimenovane u Hrvatsku (stariji prijedlog s pet makrožupanija), s gradovima od Zagreba do Dubrovnika, otocima i autocestama A1–A11"><br><sub>Koncept karta iz prvog prijedloga (pet makrožupanija). U modu 16 županijskih oznaka nosi imena stvarnih hrvatskih županija — vidi dolje.</sub></p>
+<p align="center"><img src="docs/assets/map.png" width="330" alt="Koncept karta Leonide preimenovane u Hrvatsku: županijske ploče Varaždinska, Zadarska, Primorsko-goranska, Splitsko-dalmatinska i Dubrovačko-neretvanska, gradovi od Zagreba do Dubrovnika, otoci i autoceste A1–A11"><br><sub>Koncept karta: županijske ploče nose stvarne hrvatske županije (Varaždinska, Zadarska, Primorsko-goranska, Splitsko-dalmatinska, Dubrovačko-neretvanska). Svih 16 županijskih oznaka u modu nosi stvarne županije — vidi dolje.</sub></p>
 
 RCO prilagođava, ne preslikava: Leonida ostaje poluotok, a hrvatska imena dobivaju se prema veličini, ulozi i položaju. Svih 16 županijskih oznaka nosi imena **stvarnih hrvatskih županija** — 13 županija i Grad Zagreb: Istarska, Primorsko-goranska, Ličko-senjska, Zadarska, Šibensko-kninska, Splitsko-dalmatinska, Dubrovačko-neretvanska, Karlovačka, Sisačko-moslavačka, Zagrebačka, Grad Zagreb, Krapinsko-zagorska, Varaždinska i Osječko-baranjska. Valuta je euro (€), kao u Hrvatskoj od 2023.
 
@@ -125,8 +125,8 @@ Svi pregledi generirani su iz RCO tekstura i modela — nema snimki iz igre. Kli
 <br><b>Izlozi 6</b> — Kraš, zastava i pleter, dm, Plodine, H&amp;M, logotipi banaka (ZABA, PBZ, OTP, Raiffeisen, HPB, Addiko), Konzumov uzorak, nama, Tommy, Hervis, Studenac.
 </td>
 <td width="50%" valign="top">
-<a href="docs/assets/brands_3.png"><img src="docs/assets/brands_3.png" alt="Brendovi 3: Ågram Banka, Konzum, Lidl, Plodine, Kaufland, SPAR, Tommy, dm, nama, emmezeta, Lesnina, Cockta, Jamnica, Cedevita, Ožujsko i Karlovačko." width="100%"></a>
-<br><b>Brendovi 3</b> — Ågram Banka, Konzum, Lidl, Plodine, Kaufland, SPAR, Tommy, dm, nama, emmezeta, Lesnina, Cockta, Jamnica, Cedevita, Ožujsko, Karlovačko.
+<a href="docs/assets/brands_3.png"><img src="docs/assets/brands_3.png" alt="Brendovi 3: Agram Banka, Konzum, Lidl, Plodine, Kaufland, SPAR, Tommy, dm, nama, emmezeta, Lesnina, Cockta, Jamnica, Cedevita, Ožujsko i Karlovačko." width="100%"></a>
+<br><b>Brendovi 3</b> — Agram Banka, Konzum, Lidl, Plodine, Kaufland, SPAR, Tommy, dm, nama, emmezeta, Lesnina, Cockta, Jamnica, Cedevita, Ožujsko, Karlovačko.
 </td>
 </tr>
 <tr>
@@ -180,7 +180,7 @@ Svi pregledi generirani su iz RCO tekstura i modela — nema snimki iz igre. Kli
 <tr>
 <td width="50%" valign="top">
 <a href="docs/assets/landmarks.png"><img src="docs/assets/landmarks.png" alt="Softverski prikazi četiriju 3D modela: Arena Pula, Zagrebačka katedrala, Dioklecijanova palača i crkva sv. Marka." width="100%"></a>
-<br><b>3D znamenitosti (eksperimentalno)</b> — Arena Pula, Zagrebačka katedrala, Dioklecijanova palača, crkva sv. Marka. Softverski prikazi, ne snimke iz igre; nisu potvrđeni u igri.
+<br><b>3D znamenitosti (eksperimentalno)</b> — Arena Pula, Zagrebačka katedrala, Dioklecijanova palača, crkva sv. Marka. Softverski prikazi, ne snimke iz igre; sve četiri su testirane u igri.
 </td>
 <td width="50%" valign="top">
 <a href="docs/assets/phone_wallpapers.png"><img src="docs/assets/phone_wallpapers.png" alt="Dvanaest pozadina za telefon: Jadransko more, Zlatni rat, Hvar, Krčki most, Zadar Pozdrav Suncu, Splitska Riva, Dubrovnik, Rijeka Korzo, Korčula, Hvar, Vis i Mljet." width="100%"></a>
@@ -230,7 +230,7 @@ Pokreni `Install.cmd` ponovno i odaberi **U** (ili `Install.ps1 -Uninstall -Targ
 
 ## Ograničenja
 
-- **3D znamenitosti su eksperimentalne i opcionalne.** Nisu potpuno testirane u igri: kolizija je praktički nikakva (donor je kamerin objekt), pri postavljanju nema smjera (orijentacija može biti ukrivo), specular/bump slotovi su stock, a `.ztyp` addona ima ručno prilagođene granice. Ako zapneš, nemoj ih koristiti ili obriši `mods\stream\real-croatia`.
+- **3D znamenitosti su eksperimentalne i opcionalne.** Sve četiri su testirane u igri (učitavanje, registracija, F9 postavljanje, vidljivost), ali kolizija je praktički nikakva (donor je kamerin objekt), pri postavljanju nema smjera (orijentacija može biti ukrivo), modeli se postavljaju na visini igrača, specular/bump slotovi su stock, a `.ztyp` addona ima ručno prilagođene granice. Ako zapneš, nemoj ih koristiti ili obriši `mods\stream\real-croatia`.
 - **Nije svaka tekstura provjerena u igri.** Svih 1.070 `.dgtex` provjereno je strukturno (ključ, pool, dimenzije, format, mipovi, `action=Replace`, bez duplikata) i vizualno kroz dekodirane preglede; brands paket ranije je potvrđen u igri. Pojedini detalji mogu tražiti doradu.
 - **RCO pokriva 1.070 slotova; RFO ~2.880.** Slotovi koje RCO ne zamjenjuje ostaju stock GTA VI.
 - **Prilagođena geografija, ne 1:1.** Leonida je poluotok, Hrvatska nije; imena prate veličinu, ulogu i položaj.
